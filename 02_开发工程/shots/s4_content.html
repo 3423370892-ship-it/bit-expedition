@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_deck.css"><style>
+.cover{display:grid;grid-template-columns:auto 1fr;gap:24px;flex:1;margin-top:16px;min-height:0}
+.sheetbox{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.2);background:#0b1420;width:300px;height:100%;min-height:0}
+.sheetbox img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.right{display:flex;flex-direction:column;gap:12px;min-height:0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.cat{background:rgba(10,20,30,.5);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 13px}
+.cat h3{margin:0 0 5px;font-family:"Noto Serif SC",serif;font-size:15.5px;color:#f7f4ec;display:flex;justify-content:space-between}
+.cat h3 span{font-family:Consolas,monospace;font-size:11px;color:#f2c14e;letter-spacing:.08em}
+.cat p{margin:0;font-size:12.2px;line-height:1.55;color:#d6dcd7}
+.note{font-size:13.5px;line-height:1.6;color:#dfe5e0;border-left:3px solid #f2c14e;padding:6px 0 6px 14px}
+</style></head><body>
+<div class="bg" style="background-image:url('sheet7.png')"></div><div class="scrim"></div>
+<div class="wrap">
+  <div class="top"><span>BIT EXPEDITION · 九境探索版</span><span class="r">游戏内容 / 知识地图</span></div>
+  <h2>27 个实验覆盖九门主题<small>27 QUESTS × 9 THEMES</small></h2>
+  <div class="cover">
+    <div class="sheetbox"><img src="sheet7.png"></div>
+    <div class="right">
+      <div class="grid3">
+        <div class="cat"><h3>数据存储<span>3</span></h3><p>逻辑门 · 补码 · 浮点数</p></div>
+        <div class="cat"><h3>计算机架构<span>5</span></h3><p>冯·诺依曼 · 存储程序 · 指令周期 · 系统架构 · 进程切换</p></div>
+        <div class="cat"><h3>操作系统<span>2</span></h3><p>迭代（查找）· 递归</p></div>
+        <div class="cat"><h3>算法<span>2</span></h3><p>效率 · 参数传递</p></div>
+        <div class="cat"><h3>程序设计语言<span>2</span></h3><p>语言实现 · 数组</p></div>
+        <div class="cat"><h3>数据结构<span>5</span></h3><p>链表 · 栈 · 队列 · 二叉树</p></div>
+        <div class="cat"><h3>文件结构<span>3</span></h3><p>顺序文件（归并）· 部分索引 · 哈希分桶</p></div>
+        <div class="cat"><h3>人工智能<span>3</span></h3><p>机器智能 · 图像理解 · 搜索启发式（八数码）</p></div>
+        <div class="cat"><h3>计算理论<span>3</span></h3><p>图灵机 · 不可计算函数 · 问题复杂度</p></div>
+      </div>
+      <div class="note">左侧是 27 个实验的场景总览：每一格都是一台可操作的装置。同一知识点的不同侧面被拆成独立关卡，比如「链表」一课里要区分插入、删除、引用与副本。</div>
+      <div class="chips">
+        <span class="chip">真值表 · XOR</span><span class="chip">补码与浮点</span><span class="chip">CPU 单步</span><span class="chip">表达式求值</span><span class="chip">八数码 A*</span><span class="chip">图灵机纸带</span><span class="chip">n³ 与 2ⁿ</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>比特远征 · 计算机科学冒险岛</span><span>6 / 13</span></div>
+</div>
+</body></html>

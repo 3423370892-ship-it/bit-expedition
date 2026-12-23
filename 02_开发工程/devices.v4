@@ -1,0 +1,73 @@
+function devices(){
+let a=run,n=a.n,id=Q.id,u=a.time,v=Q.solution.split(','),D=a.drag;
+a.objects=[];a.zones=[];a.guide=talks[id][1];a.next=null;
+function obj(x,y,k,label,w=74,h=38,good=false,draw=true){let o={x,y,k,label,w,h};a.objects.push(o);if(draw)sign(x,y,label,w,good?mint:sun);return o}
+function zone(x,y,k,label,w=86,h=42,draw=true){a.zones.push({x,y,k,label,w,h});if(draw){box(x,y,w,h,'#1a2b42',mint);textAt(label,x,y,14,mint)}}
+function expect(from,to){a.next=[from,to]}
+function order(items,seq,verb,kind){let count=items.length,x=k=>300+(k-(count-1)/2)*123;
+for(let j=0;j<count;j++){let X=x(j),used=seq.slice(0,n).includes(j);if(kind==='gear'){wheel(X,87,31,used?u:0,used?mint:sun);textAt(items[j],X,87,15);if(!used)obj(X,87,j,items[j],86,64,false,false)}else if(!used)obj(X,88,j,items[j],112);if(n>j){if(kind==='gear')wheel(x(j),195,33,u*(j%2?1:-1),mint);else box(x(j),195,112,44,'#2d6069',mint);textAt(items[seq[j]],x(j),195,14)}else if(j===n)zone(x(j),195,j,verb,100,52);else{oval(x(j),195,19,19,night);textAt(j+1,x(j),195,14)}}
+expect(seq[n],n)}
+if(id===0){
+for(let j=0;j<4;j++){let x=100+j*133,lit=a.bits[j]==='1';rect(x-5,97,10,62,night);orb(x,81,lit?mint:'#97a5bd',22);textAt(['00','01','10','11'][j],x,82,17);box(x,139,38,28,night,lit?mint:ice);orb(x,139,lit?mint:ice,6);if(lit)stroke(300,218,x,139,mint,4);else zone(x,126,j,'',78,110,false)}
+obj(300,217,0,'⚡ 电池',108,46);expect(0,a.bits[1]==='0'?1:2);a.guide='XOR · 把电池连向两位输入不同的灯座。'}
+if(id===1||id===7){let x=300,y=145;wheel(x,y,87,a.angle,sun);oval(x,y,70,70,'#1b253b');
+if(id===1){textAt(a.bits,x,y-8,30,mint);textAt(n?'顺时针 +1':'逆时针取反',x,y+23,15);a.guide='把 +3 编成 −3。沿金色齿盘'+(n?'顺时针':'逆时针')+'转过四分之一圈。'}
+else{for(let j=0;j<4;j++){let th=j*Math.PI/2;sign(x+Math.cos(th)*143,y+Math.sin(th)*88,['中断','保存 A','恢复 B','运行 B'][j],86,n>j?mint:sun)}
+textAt(['A 运行','已中断','已存档','B 就绪'][n],x,y,17);a.guide='把分针顺时针转过四个刻度，观察进程的交接。'}
+let theta=id===7?-Math.PI/2+n*Math.PI/2+a.angle:a.angle;stroke(x,y,x+65*Math.cos(theta),y+65*Math.sin(theta),ember,6);orb(x+65*Math.cos(theta),y+65*Math.sin(theta),sun,10);expect(0,0)}
+if(id===2){
+let b=a.bits,exp=parseInt(b.slice(1,4),2)-4,val=(b[0]==='1'?-1:1)*parseInt(b.slice(4),2)*2**exp/16;
+for(let j=0;j<8;j++){let x=85+j*60,on=+b[j],y=on?91:160;box(x,126,25,115,night,'#69849a');rect(x-3,91,6,70,'#777685');obj(x,y,j,b[j],43,40,!!on);textAt(j===0?'符号':j<4?'阶码':'尾数',x,51,13,j<4?sun:ice)}
+sign(300,218,'当前值 '+val+'　目标 2.75',298);let k=[...b].findIndex((x,j)=>x!==Q.solution[j]);expect(k,0);a.guide='上下推拉拨杆，向上为 1，向下为 0。目标是 0 / 110 / 1011。'}
+if(id===3||id===14||id===21||id===25){
+let [xs,seq,labels]=id===3?[[[120,80],[405,190],[208,190],[487,80]],[[0,2],[2,1],[1,3]],['键盘','运算器','主存','屏幕']]:id===14?[[[127,102],[477,102],[302,211]],[[2,1],[0,2]],['A','B','X']]:id===21?[[[132,114],[296,114],[469,114],[294,215]],[[0,1],[3,1],[1,2]],['遮挡帘','匿名电台','评委','答卷']]:[[[138,80],[138,199],[466,80],[466,199]],[[0,3],[1,2]],['预测会停','预测不停','停机','循环']];
+let link=(p,q,k)=>{let [x,y]=xs[p],[X,Y]=xs[q];stroke(x,y,X,Y,night,10);stroke(x,y,X,Y,k,4);orb(x+(X-x)*(u%1),y+(Y-y)*(u%1),ice,5)};
+if(id===14)link(0,1,'#eea760');for(let j=0;j<n;j++)link(...seq[j],mint);
+xs.forEach(([x,y],j)=>{if(id===14){oval(x,y+12,51,19,'#754a43');oval(x,y+6,51,18,'#89c856')}
+if(id===21){wheel(x,y-10,22,u*.7);rect(x-4,y-55,8,30,night)}
+obj(x,y,j,labels[j],94,49);zone(x,y,j,'',105,64,false)});
+a.next=seq[n];if(id===21)a.guide=['拉遮挡帘到电台，遮住双方身份。','把文字答卷送进匿名电台。','将匿名反馈拖给评委。'][n];if(id===25)a.guide='从“'+labels[n]+'”拉线到能推翻预测的行为。';if(id===3)a.guide='从键盘开始拖线，连接主存、运算器、屏幕。'}
+if(id===4||id===6){
+let item=[v[2],v[0],v[3],v[1]][n],x=300+Math.sin(u*.86)*162;
+if(id===4){box(300,126,510,26,'#282338','#cb7e44');for(let j=0;j<15;j++)wheel(57+j*35,126,10,u*3,'#977266')}
+else{for(let j=0;j<2;j++){let x=143+j*314;for(let k of [-69,69]){rect(x+k,147,5,82,night);rect(x+k,148,31,18,ember)}}stroke(x-68,119,x+68,119,'#f4fffe',6)}
+obj(x,89,0,item,169,48);zone(143,207,0,id===4?'硬件架':'外壳',127,57);zone(457,207,1,id===4?'主存':'内核',127,57);expect(0,n%2)}
+if(id===5)order(['执行','取指','译码'],[1,2,0],'装齿轮','gear')
+if(id===8){
+let j=Math.floor(u/1.65)%4;for(let k=0;k<4;k++){let x=124+k*118;orb(x,144,j===k?mint:ice,24);textAt(v[k],x,144,21)}
+rect(65,94,470,6,night);let x=124+j*118;box(x,73,66,39,'#713842',sun);wheel(x-20,94,9,u*2);wheel(x+20,94,9,u*2);stroke(x,94,x,124,mint,5);textAt('探测',x,73,14);
+obj(300,213,j,'拉下刹车 ↓',140);a.scan=j;a.guide='扫描头顺序检查矿石。对准 6 时按空格或下拉刹车。';expect(2,0)}
+if(id===9||id===24){
+if(id===9){let level=Math.min(n,6-n);for(let j=0;j<4;j++){box(310,65+j*49,158,40,'#3b2134',j===level?mint:'#b97e53');textAt('F('+(3-j)+')',310,65+j*49,18)}wheel(126,81,35,u*.4);stroke(164,81,164,65+level*49,sun);obj(164,65+level*49,0,'吊笼');a.guide=n<3?'向下拉吊笼，递归到 F(0)。':'向上拉吊笼，逐层乘回。当前返回值 '+[1,1,2,6][n-3];expect(0,n<3?1:-1)}
+else{box(300,149,485,177,'#473c48','#cbab79');for(let j of [103,497])wheel(j,138,38,u*(n===2?0:1),'#bd9877');rect(148,117,304,52,'#e3ce9c');for(let j=0;j<3;j++){rect(150+100*j,117,3,51,night);textAt(j<n||j===2?1:0,200+j*100,142,23)}let x=200+n*100;obj(x,99,0,'读写头',85,35,true);stroke(x,116,x,126,mint,4);textAt('遇 0 右划改写　遇 1 下划停机',300,211,15);expect(0,n===2?1:2)}}
+if(id===10){let ar=['4321','3421','3241','2341','2314','2134'][n],k=[1,2,1,3,2,1][n];
+for(let j=0;j<4;j++){let x=129+j*114,h=+ar[j]*34;crate(x,216-h/2,ar[j],ice,88,h);if(j===k){rect(x-44,212-h,88,6,sun);obj(x,216-h/2,j,ar[j],100,h+17,false,false)}zone(x,148,j,'',106,175,false)}
+textAt('插入排序　·　已比较 '+n+' 次',300,239,14);expect(k,k-1)}
+if(id===11){for(let j=0;j<2;j++){let x=160+j*285;rect(x-4,149,8,61,mint);for(let k=0;k<6;k++)oval(x+Math.cos(k*1.047+u*.3)*27,150+Math.sin(k*1.047+u*.3)*27,17,17,j?'#ff8fbc':'#edbb54');orb(x,150,sun,19);textAt(j?'5':5+n,x,150,19);textAt(j?'引用 → 母株':'副本',x,219,16);zone(x,150,j,'',111,111,false)}
+obj(300,73,0,'水滴 +1',88);textAt('母株 5',300,187,16);expect(0,n)}
+if(id===12){for(let j=0;j<3;j++){let x=133+j*166;wheel(x,106,42,u*(j%2?1:-1),'#d4a0c0');zone(x,107,j,['语法分析','代码生成','词法分析'][j],106,49)}
+obj(300,219,0,['源代码','记号序列','语法树'][n],110);expect(0,[2,0,1][n])}
+if(id===13){rect(60,54,480,8,night);let x=D?Math.min(500,Math.max(100,D.x)):100+100*a.aim;stroke(x,65,x,159,sun,4);wheel(x,60,15,u);obj(x,139,0,'吊钩',76,52);for(let j=0;j<5;j++){crate(100+100*j,209,[18,7,25,42,9][j]);textAt('['+j+']',100+100*j,242,14)}
+expect(0,3);a.guide='拖吊钩横移，松手抓 42 号箱。也可按左右键和空格。'}
+if(id===15||id===16){
+v.slice(n).forEach((x,j)=>{let X=id===15?165:79+j*100,Y=id===15?222-(3-n-j)*48:153;crate(X,Y,x,ice,78,42);obj(X,Y,j,x,84,46,false,false);if(id===16){wheel(X-22,179,9,u);wheel(X+22,179,9,u)}});if(id===16)rect(22,191,542,6,night);zone(502,152,0,id===15?'卸货区':'发车区',110,59);expect(0,0)}
+if(id===17){let tree=[[1,300,56],[2,198,113],[3,427,113],[4,108,170],[5,276,170],[10,207,226],[11,371,226]];
+for(let [k,x,y] of tree.slice(1)){let [,X,Y]=tree.find(([p])=>p===Math.floor(k/2));stroke(X,Y,x,y,a.history.includes(k)?mint:'#724232',10)}
+for(let [k,x,y] of tree){orb(x,y,a.history.includes(k)||k===1?mint:sun,21);textAt(k,x,y,16);obj(x,y,k,k,56,55,false,false);zone(x,y,k,'',62,59,false)}
+expect([1,2,5][n],[2,5,10][n])}
+if(id===18){for(let j=0;j<2;j++){
+let X=125+j*350,Y=112+Math.sin(u*2+j)*5;for(let b=0;b<23;b++)rect(X-104+b,Y+12+b,208-2*b,2,b<4?'#ffbd67':b<16?'#893d38':'#472d44');for(let f=0;f<3;f++)rect(X-76+f*66,Y+38,35,2,'#c3f4ff');textAt(j?'乙':'甲',X,Y+23,14);v.slice(j*3,j*3+3).filter(x=>!a.history.includes(x)).forEach((x,k)=>{crate(X-64+64*k,Y-8,x);obj(X-64+64*k,Y-8,x,x,61,55,false,false)})}
+zone(300,211,0,'码头 '+a.history.join(' '),224,52);expect(answer()[n],0)}
+if(id===19){for(let j=0;j<3;j++){let x=128+j*172;rect(x-20,83,40,86,'#ec9568');rect(x-20,112,40,20,ice);orb(x,72,n>j?mint:sun,21);textAt((n<2?'CFL':'DEF')[j],x,73,18);zone(x,100,j,'',92,149,false)}obj(300,216,0,'探照灯',95);expect(0,[0,1,1][n]);a.guide=n<2?'从 C 开始检查段尾，找到覆盖 E 的第一段。':'进入第二段，把探照灯拖到记录 E。'}
+if(id===20){for(let j=0;j<40;j++){let x=101+57*(j%8),y=95+35*Math.floor(j/8);box(x,y,51,29,'#604436',n&&j===3?mint:sun);textAt(j,x,y,14);zone(x,y,j,'',57,35,false)}
+obj(300,51,0,n?'信件 123':'信件 83',122);expect(0,3)}
+if(id===22){let pix=['00000000','01000010','01111110','01111110','01011010','01111110','00111100','00000000'];for(let i=0;i<64;i++){let x=220+i%8*23,y=55+Math.floor(i/8)*23;rect(x,y,22,22,a.clean.has(i)||n?pix[Math.floor(i/8)][i%8]==='1'?mint:night:'#677291')}
+if(!n){a.guide='在雾面上来回擦拭，扫描至少 24 格。已扫描 '+a.clean.size+' 格。';obj(310,146,0,'',194,194,false,false)}
+else{obj(108,133,0,'取景框');zone(310,149,0,'',134,131,false);a.guide='把取景框拖到亮起的猫脸中央。'}expect(0,0)}
+if(id===23){[...a.slide].forEach((ch,j)=>{let x=231+j%3*69,y=81+Math.floor(j/3)*64;if(ch!=='0'){box(x,y,62,57,'#343066',+ch===j+1?mint:sun);textAt(ch,x,y,22);obj(x,y,j,ch,64,59,false,false)}else zone(x,y,j,'',68,64,true)});expect(a.recommend,a.slide.indexOf('0'))}
+if(id===26){let m=a.aim+3;
+for(let j=0;j<4;j++){let val=[m*m,2**m,3*m+1,3**m][j],x=112+Math.min(295,val*1.9),y=60+j*43;stroke(108,y,414,y,'#819994',4);textAt(['n²','2ⁿ','3n+1','3ⁿ'][j],65,y,14);if(a.history.includes(j))textAt('✓',x,y,17,mint);else obj(x,y,j,val,52,32)}
+zone(509,124,0,'检修区',83,139);stroke(120,230,374,230,sun,6);obj(120+63*a.aim,230,8,'n='+m,70);expect(n?(a.history[0]===0?2:0):0,0)}
+if(D&&D.k!=='walk'&&![1,7,13,22].includes(id)){stroke(D.sx,D.sy,D.x,D.y,night,6);stroke(D.sx,D.sy,D.x,D.y,sun,3);orb(D.x,D.y,sun,8);if(D.label)textAt(D.label,D.x,D.y-24,16)}
+}
+

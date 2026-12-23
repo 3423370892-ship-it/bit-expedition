@@ -1,0 +1,43 @@
+let t=0,dest=null;const boardSave6='bitQuest-Mainboard1',B6={phase:0,history:[],traces:{},loc:null,file:null,result:null,pair:null,prog:[],verified:false,runs:0};
+try{Object.assign(B6,JSON.parse(localStorage.getItem(boardSave6)||'{}'))}catch{}
+const main6=[3,4,5,6,-1],names6=['输入一组加数','把程序装入内存','让 CPU 执行指令','将结果写入文件','从硬盘读回结果'];
+let notify6=0,pending6=null,session6={},noticeTimer6;
+const owner6=i=>nodes6.find(n=>n.ids.includes(i)),primary6=i=>main6.slice(0,4).includes(i);
+function store6(){B6.loc={...me6};try{localStorage.setItem(boardSave6,JSON.stringify(B6))}catch{say6('此浏览器无法保存主板状态')}}
+function target6(){if(B6.phase<5)return B6.phase;let open=order5.find(i=>!S.done.includes(i));return open===undefined?8:owner6(open).i}
+function say6(txt,len=2700){$('feed6').textContent=txt;$('feed6').style.opacity=1;clearTimeout(noticeTimer6);noticeTimer6=setTimeout(()=>$('feed6').style.opacity=0,len)}
+function toast(s){say6(s)}
+function hud(){if(zone7>=0){$('score6').textContent='实验 '+S.done.length+'/27';$('cash6').textContent='🪙 '+S.coins;land7.refresh();return}
+let j=target6(),p=B6.phase;
+$('score6').textContent='实验 '+S.done.length+'/27';$('cash6').textContent='🪙 '+S.coins;
+$('objective6').innerHTML='<span>◆</span><span>'+(p<5?'主线 '+(p+1)+'/5　'+names6[p]:S.done.length<27?'拓展探索 · '+nodes6[j].name:'主板全通 · 终焉魔王')+'<small>'+(j==null?'打开主板图':nodes6[j].code+'　点击自动寻路 ›')+'</small></span>';
+$('signal6').innerHTML='<b class="light6">总线　</b>'+(B6.history.at(-1)||'等待键盘输入')+'<small>'+(p===0?'跟随小兔，沿主板线路完成一次加法。':p===1?'RAM[10] = '+B6.pair[0]+'　 RAM[11] = '+B6.pair[1]:p===2?'RAM[00–03]　LOAD → ADD → STORE → HALT':p===3?'RAM[12] = '+B6.result+'　尚未写入磁盘':p===4?'已写入 /home/result.txt，走到 SSD 核对。':'已验证 '+B6.pair.join(' + ')+' = '+B6.result+'　·　可重回键盘运行新一轮')+'</small>'}
+function dispatch6(src,dst,label,msg,bonus=true,via=null){land7.exit();
+trail6=via===null?path6(nodes6[src],nodes6[dst]):[...path6(nodes6[src],nodes6[via]),...path6(nodes6[via],nodes6[dst]).slice(1)];
+if(trail6.length>1)flash6={path:trail6,label,time:performance.now(),len:via===null?1950:3100,end:msg};
+combo6=0;loot6=bonus&&trail6.length>1?[.24,.52,.78].map(k=>along6(trail6,k)):[];
+B6.history.push(msg);B6.history=B6.history.slice(-18);store6();hud();tone(790)}
+function read6(j){
+let m=B6,xy=m.pair?.join(' + ')||'未输入';
+return [
+'键盘缓冲区　'+xy,
+'RAM[10,11]　'+(m.pair?.join('，')||'空')+'<br>RAM[00–03]　'+(m.prog.join(' → ')||'等待装载')+'<br>RAM[12]　'+(m.result??'未写回'),
+'PC　'+(m.result!=null?'04　HALT':'00')+'　·　ACC　'+(m.result??'—')+'<br>程序　'+(m.prog.join(' → ')||'等待 RAM'),
+'申请保存　'+(m.result??'等待 CPU')+'<br>文件状态　'+(m.phase>=4?'已提交写入':'尚未提交'),
+'/home/result.txt　'+(m.file??'尚无文件')+(m.file!==null&&m.phase<4?'　·　上一轮文件':''),
+'算术逻辑单元　'+(m.result!=null?xy+' = '+m.result:'等待运算'),
+'图像缓冲区　'+(m.traces[22]||'未处理'),
+'编译输出　'+(m.traces[12]||'未编译'),
+'指令跟踪　'+(m.traces[24]||'等待纸带输入')
+][j]}
+function compiled6(){if(!B6.source)return;B6.pair=B6.source;B6.source=null;B6.prog=[];B6.phase=1;B6.result=null;B6.verified=false;B6.inbox={1:'已载入编译后的操作数 '+B6.pair.join(' + ')};B6.history.push(B6.inbox[1]);hud();store6();enter5(4)}
+function verify6(){
+if(B6.phase!==4||B6.file!==B6.result)return;B6.phase=5;B6.verified=true;S.coins+=B6.runs?0:20;B6.runs++;
+save();let msg='SSD → OS　已读回 '+B6.file+'，与 RAM[12] 一致';B6.history.push(msg);store6();hud();
+show('读取成功 · 数据闭环','<div class="bus6">键盘　'+B6.pair.join(' + ')+'<br>内存　'+B6.prog.join(' → ')+'<br>CPU　ACC = '+B6.result+'<br>系统　write('+B6.result+')<br>硬盘　result.txt → '+B6.file+'</div><p>本轮写入的数据已保存。开始新一轮时，旧文件会保留到下一次写入。</p>'+(B6.runs===1?'<p>首次完成主线，获得 20 金币。</p>':'')+'<div class="actions">'+btn('继续探索','closePop();dispatch6(4,3,String(B6.file),"SSD → OS　读取完成",false)','primary')+btn('回键盘再试','travel6(0)')+'</div>')}
+function inspect6(){show('主板数据流','<div class="bus6">'+[0,1,2,3,4].map(i=>read6(i)).join('<br>')+'</div><h3>最近传输</h3>'+(B6.history.length?B6.history.slice(-7).reverse().map(s=>'<p>'+s+'</p>').join(''):'先去键盘写入第一组数据。')+btn('追踪目标','follow6()','primary'))}
+function mapBook6(){if(zone7>=0)return land7.book();boardBook7()}function boardBook7(){show('主板图 · 点击设备寻路','<canvas id="atlas6" width="810" height="458" style="width:100%;border-radius:9px"></canvas><div class="tiles">'+nodes6.map(n=>btn(n.name+'<small>'+n.code+'　'+n.ids.filter(i=>S.done.includes(i)).length+'/'+n.ids.length+'</small>','travel6('+n.i+')',target6()===n.i?'accent':'')).join('')+'</div><div class="actions">'+btn('学习记录','log5()')+btn('声音 '+(muted?'关':'开'),'muted=!muted;tone();mapBook6()')+(S.done.length===27&&B6.phase===5?btn('终局试炼','travel6(8)','primary'):'')+'</div>');
+let old=c;c=$('atlas6').getContext('2d');c.drawImage(base6,0,0);for(let n of nodes6){tile(n.x-55,n.y-81,110,34,ink);print6(n.code,n.x,n.y-64,21,n.i===target6()?amber:ice)}stamp(hero,me6.x-21,me6.y-43,3);c=old}
+function tips6(){show('主板探险指南','<p>用方向键或 WASD 沿发光线路移动。到设备前按 E 互动，也可以点击设备自动走过去。经过金色圆点时可以转向。按 M 查看主板图。</p><p>从键盘开始，依次前往内存、CPU、系统终端和硬盘。传输时跟着光点走，拾取金色信号碎片。下方「数据流」可随时核对运行状态。</p><p>9 个设备通往不同地区。在区域内自由行走，点小地图上的标记或左上角任务可寻路。按 Esc 退回主板。终端代表运行中的软件，主板布局和指令是教学模型。文件只写入浏览器模拟磁盘，不会更改真实系统。</p><p>「围巾」开启可选支线。九台织机共享同一个字节，做完可穿戴自己设计的围巾。完成主线与全部实验后，前往调试器挑战魔王。金币可以在协会升级装备。</p>'+btn('知道了','closePop()','primary'))}
+function log5(){show('学习记录　'+S.done.length+'/27',route5.map(([s,...ids])=>'<details><summary>'+s+'　'+ids.filter(i=>S.done.includes(i)).length+'/'+ids.length+'</summary>'+ids.map(i=>'<p><b>'+quests[i].name+'</b>　'+lessons5[i][4]+'</p>'+btn('前往'+owner6(i).name,'travel6('+owner6(i).i+')')).join('')+'</details>').join(''))}
+

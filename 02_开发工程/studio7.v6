@@ -1,0 +1,13 @@
+function props7(p,t){
+let id=p.q.id,X=p.x+51,Y=p.y-35;
+c.save();c.translate(X,Y);
+oval(0,22,27,6,'#10234166');box(0,14,46,14,'#3b4559','#0c2436');for(let j=0;j<4;j++)rect(-15+9*j,12,5,3,(j+Math.floor(t*3))%4?mint:sun);
+let k=S.done.includes(id)?mint:sun;
+if(id===5||id===9||id===12||id===7){wheel(-7,-5,16,t,k);wheel(16,-15,9,-2*t,ice)}
+else if(id===18||id===24){box(0,-5,52,29,night,'#a69169');for(let x of [-14,14])wheel(x,-5,10,t,k);stroke(-14,4,14,4,ice,2)}
+else if(id===14||id===17||id===25){for(let x of [-16,16]){stroke(x,0,0,-20,night,5);stroke(x,0,0,-20,k,2);orb(x,0,mint,6)}orb(0,-20,k,7)}
+else if([13,16,4,3,8,19,20].includes(id)){box(0,-7,50,27,night,'#abc8df');for(let i=0;i<4;i++){let x=-19+10*i;rect(x,-15,8,17,'#315365');rect(x,-14,8,13,i===Math.floor(t*2)%4?k:'#508581');rect(x,-15,8,3,ice)}if(id===3)for(let i=0;i<7;i++)rect(i*6-20,3,4,5,i===Math.floor(t*6)%7?sun:ice)}
+else if([1,10,11,15,26].includes(id)){for(let i=-2;i<3;i++){let h=13+Math.round(Math.sin(i+t*3)*6)+3*i;box(8*i,5-h/2,6,h,'#54708a',i===2?k:ice)}}
+else{box(0,-8,48,32,'#0b2940','#94cbe0');for(let j=0;j<7;j++)rect(-18+j*5,-8+Math.round(6*Math.sin(t*3+j)),5,4,k);rect(-19,-21+Math.round((t*12)%24),38,2,'#78e3d866')}
+c.restore()}
+

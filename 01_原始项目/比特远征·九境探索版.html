@@ -1,0 +1,1012 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>比特远征 · 主板奇旅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#192845;color:#fff9df;font:16px/1.6 "Microsoft YaHei",sans-serif;overflow:hidden}button,input,textarea,select{font:inherit;color:inherit}button{font-weight:bold;cursor:pointer;border:2px solid #282542;background:#fff3cb;color:#302947;padding:8px 14px;border-radius:9px;box-shadow:0 3px #302744,inset 0 -4px #0001;transition:.12s}button:hover{filter:brightness(1.1);translate:0 -2px}button:active{translate:0 2px}button:disabled{opacity:.55;cursor:default}canvas{image-rendering:pixelated}#game{width:100%;height:100dvh;display:block;touch-action:none;cursor:crosshair}.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud canvas{pointer-events:auto}.glass{background:#19233ded;border:2px solid #16172e;box-shadow:inset 0 0 0 2px #68738a,0 4px #14213a66;border-radius:12px;padding:12px;color:#fff6dc}.left{position:absolute;top:18px;left:20px}.top{display:flex;align-items:center;gap:12px}.left strong{font-size:19px}.gold{color:#ffda65;font-weight:bold}#brief{display:block;width:100%;margin-top:9px;text-align:left;background:#ffe38e;font-size:14px}#miniBox{position:absolute;top:18px;right:20px;padding:7px}#mini{width:168px;display:block;border-radius:7px;cursor:pointer}#zone{text-align:center;font-size:14px;margin-top:4px}.foot{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;text-align:center;max-width:98%}.foot button{margin:3px;padding:10px 15px}.foot .keys,#toast{background:#15203cda;border-radius:20px;padding:5px 16px;width:fit-content;margin:8px auto;font-size:13px}#toast{position:absolute;top:20%;left:50%;transform:translateX(-50%);font-size:16px;text-align:center;opacity:0;transition:opacity .3s}.pad{position:absolute;left:24px;bottom:24px;display:grid;grid-template-columns:repeat(3,40px);gap:3px}.pad button{padding:4px;background:#223355b8;border-color:#fff8;box-shadow:none;color:white;touch-action:none}
+dialog{width:min(660px,95%);max-height:92dvh;background:#fff7dc;color:#342945;border:4px solid #27223d;border-radius:16px;box-shadow:inset 0 0 0 4px #f5c985,0 7px #231d37;padding:22px}dialog::backdrop{background:#0e183788}h2,h3,p{margin:8px 0 12px}h2{font-size:22px}.row,.actions,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row{justify-content:space-between}.actions{margin:15px 0 4px}.primary{background:#a6e785}.accent{background:#ffd465}.board{background:#233457;color:white;border:3px solid #151d39;border-radius:11px;padding:16px;margin:12px 0}.board button{background:#cde5fa}.board button.on,.on{background:#ffda66}.board input,.board textarea,.board select{color:#27213d;padding:7px;background:white;border-radius:6px;max-width:100%}textarea{width:100%;height:155px;font-family:monospace}.note{color:#746044;font-size:14px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}.tiles button{padding:10px 5px}.tiles small{display:block;font-weight:normal}.bits{display:flex;gap:4px;justify-content:center}.bits button{flex:1;padding:10px 0;font:bold 22px monospace}.puzzle{max-width:226px;margin:8px auto}.puzzle button{font-size:22px}.bar{height:14px;background:#452440;border-radius:8px;overflow:hidden}.bar div{background:#fc6c60;height:100%;transition:width .4s}#msg{color:#8d4223;font-weight:bold}.tag{font-size:13px;color:#257059;font-weight:bold}.line{margin:9px 0}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}#labels{position:absolute;inset:0}#labels span{position:absolute;transform:translate(-50%,-100%);font-size:14px;background:#1d203be8;color:white;padding:3px 10px;border-radius:7px;border:1px solid #fff7;white-space:nowrap;font-weight:bold}#labels .target{background:#ffda66;color:#28203b;border:2px solid #352541}.foot button:first-child{background:#ffda66}
+@media(max-width:850px),(max-height:580px){.left{left:7px;top:7px;padding:8px}.top{gap:6px}.left strong{font-size:15px}.left small,.top{font-size:12px}#brief{font-size:12px;padding:6px;margin-top:4px}#miniBox{top:7px;right:7px;padding:5px}#mini{width:107px}#zone{font-size:11px}.foot{bottom:6px}.foot button{padding:8px 7px;font-size:13px;margin:1px}.pad{bottom:68px;left:10px;grid-template-columns:repeat(3,34px)}.keys{display:none}#labels span{font-size:11px;padding:2px 5px}dialog{padding:14px;font-size:14px}.tiles{gap:7px}.tiles button{font-size:13px}.board{padding:10px}#toast{width:max-content;max-width:92%;font-size:13px}.actions button{padding:7px 10px}}
+#enemy{animation:float 1.4s steps(4) infinite}@keyframes float{50%{transform:translateY(-8px)}}.hit{animation:hit .45s steps(4)}@keyframes hit{30%{transform:translateX(-9px);filter:brightness(1.5)}60%{transform:translateX(7px)}}.runes{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.runes span{border:2px solid #92abc9;padding:4px 10px;border-radius:5px;color:#ffe79b}.runes small{color:#fff;display:block}#pop.stage{inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;box-shadow:none;padding:0;background:#10172e;color:#effbff;animation:arrive .38s ease-out}#pop.stage>.row{position:relative;z-index:2;padding:12px 4vw;margin:0;background:#0e162bce;border-bottom:1px solid #6990bd44}#pop.stage h2{font-size:18px;margin:0}.stage>.row button,.arena button,.cab button{color:#def7ff;background:#233350;border:2px solid #486083;box-shadow:0 4px #0a1227,inset 0 -3px #172441}.stage>.row button{padding:4px 12px}.stage #body{min-height:calc(100% - 68px);display:grid;align-content:center;position:relative}.arena{isolation:isolate;display:grid;grid-template-columns: minmax(235px,1fr) minmax(430px,1.9fr);gap:4vw;align-items:center;padding:28px 5vw 54px;width:min(1400px,100%);margin:auto}.scenery{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.arena h1{font-size:clamp(25px,3.1vw,52px);line-height:1.24;margin:14px 0 20px;letter-spacing:1px}.arena p{color:#d0dff2;line-height:1.8}.arena small,.arena .cyan{color:#6af4e3}.arena .goal{border-left:3px solid #ffcd5d;background:#15233ecc;padding:12px;color:#fff1cb}.arena .console{background:linear-gradient(140deg,#495779,#222e51 50%,#182340);border:3px solid #7483a2;padding:14px;border-radius:20px;box-shadow:inset 0 3px #b0c6df55,inset 0 -6px #131c31,0 10px #080f22,0 20px 65px #050820c9;position:relative}.screen{background:radial-gradient(#273b52 1px,transparent 1.5px) 0 0/16px 16px,#0a192d;border:4px solid #0c1124;border-radius:10px;box-shadow:0 2px #626e8a,inset 0 0 35px #010d1f;min-height:clamp(270px,39vh,430px);padding:18px 12px;display:flex;flex-direction:column;justify-content:center;gap:16px;align-items:stretch;text-align:center}.machine{display:flex;justify-content:space-between;align-items:center;font:bold 13px monospace;padding:0 6px 12px;letter-spacing:1px}. led{color:white}.machine i{display:inline-block;border-radius:50%;width:8px;height:8px;background:#78ffcd;box-shadow:0 0 10px #69ffbd;margin:0 7px}.rack{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.rack button{min-width:46px;min-height:44px}button.lit,.arena button.primary{background:#5bf0d2;color:#0a3641;border-color:#a9fff1;box-shadow:0 4px #147c7c,0 0 16px #5dffe344}.arena button.accent,.rack button.gold{background:#ffd265;color:#332339;border-color:#ffec9f;box-shadow:0 4px #ac692b}.arena .actions{gap:9px}.arena .actions button{font-size:14px;padding:7px 12px}.readout{padding:13px 5px 4px;min-height:52px;color:#ffe3a2;font-size:15px}.rack em,.unit{font-style:normal;padding:8px 13px;background:#183653;border:1px solid #427395;border-radius:7px;display:inline-block;color:#b5efff}.port{font:bold 21px monospace}.rail{letter-spacing:4px;color:#77f1db;font:bold 20px monospace}.stacker{display:flex;flex-direction:column;align-items:center;gap:6px;margin:auto;border-bottom:5px solid #6686b6;min-width:50%}.crate{background:#b06942!important;box-shadow:inset 0 0 0 4px #623e36,0 4px #251c34!important;border:3px solid #f7b865!important;font:bold 19px monospace;min-width:64px;color:#fff5c4!important}.stacker button{width:85%}.flow{animation:come .35s ease-out}.ghost{opacity:.36}.meter{height:6px;background:#111a30;border-radius:4px;margin-bottom:8px}.meter div{height:100%;background:#6ff9dc;transition:width .35s}.wire{stroke-dasharray:6 6;animation:current 1s linear infinite}.stage svg{max-height:240px;width:100%;display:block;margin:auto;overflow:visible}.stage svg [onclick]{cursor:pointer}.stage svg [onclick]:hover{filter:brightness(1.45)}.stage svg text{font:bold 16px monospace;text-anchor:middle;dominant-baseline:middle}.pixelGrid{display:grid;gap:2px;grid-template-columns:repeat(8,1fr);width:min(100%,270px);margin:auto}.pixelGrid button{padding:0;aspect-ratio:1;border:0;border-radius:2px;box-shadow:none}.stage .puzzle{width:min(220px,100%)}.cab{margin:auto;padding:20px;width:min(630px,96%);background:#192743f5;border:2px solid #526587;border-radius:12px}.cab .tag,.cab .note{color:#a6e7ed}.cab .board{background:#0c182c}.cab #msg{color:#ffc675}.cab .primary{background:#a7edca;color:#16223a}.cab textarea{color:#0d203b}#warp{position:fixed;inset:0;display:grid;place-content:center;z-index:100;background:#0e172d;animation:veil 1.16s both;color:#fff;font-size:clamp(24px,4vw,52px);text-align:center;overflow:hidden}#warp canvas{margin:auto;animation:hop .3s steps(2) infinite}#warp small{color:#ffdf81;font-size:16px}#warp:after{content:"";height:5px;background:#6af4e3;animation:load 1s forwards;margin:18px auto}#brief small{font-size:12px;display:block;color:#725523}.maps canvas{display:block;width:100%;border-radius:5px;margin-bottom:4px}.maps button{padding:6px}button:disabled{filter:saturate(.35)}@keyframes come{from{translate:0 -8px;opacity:.3}}@keyframes current{to{stroke-dashoffset:-24}}@keyframes hop{50%{translate:0 -8px}}@keyframes load{from{width:0}to{width:100%}}@keyframes veil{0%{clip-path:inset(0 100% 0 0)}25%,73%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}@keyframes arrive{from{opacity:0;scale:1.06}}@media(max-width:830px){.arena{display:block;padding:14px 4vw 26px}.arena h1{font-size:23px;margin:5px 0}.arena p{font-size:14px;margin:7px 0}.arena .goal{padding:7px}.arena .console{margin-top:16px;padding:9px}.screen{min-height:234px;padding:12px 6px;gap:10px;font-size:14px}.rack{gap:7px}.rack button{padding:7px 9px;min-width:32px;min-height:36px}.machine{font-size:11px}.readout{font-size:13px}.arena .actions button{padding:6px 8px;font-size:13px}.arena .actions{margin:9px 0}.stage #body{align-content:start}#pop.stage>.row{padding:8px 4vw}#pop.stage h2{font-size:15px}#brief small{font-size:10px}.arena .scenery{opacity:.55}.arena .console{border-radius:12px}}.screen .buckets button{padding:8px 0;font: bold 16px monospace;min-width:0}.arena>*{min-width:0}.maps button:disabled{opacity:.75;filter:none}.maps canvas{max-height:11vh;object-fit:cover}.arena .scenery,.cab+.scenery{object-fit:cover}.arena .scenery{object-position:21% bottom}.arena .console:before{content:"";position:absolute;inset:0;border-radius:20px;background:linear-gradient(110deg,#ffffff08,transparent 45%);pointer-events:none}.screen .crate{animation:drop .32s ease-out}.screen .sortcol{animation:rise .33s ease-out;transform-origin:bottom}.arena .gold{color:#ffd560}.arena .console{animation:boot .22s ease-out}.arena .readout{font-size:14px}.arena .screen .line{justify-content:center}.stage .cab{position:relative;margin:35px auto}.stage .cab .gold{color:#ffd560}.cab .bar{margin-bottom:15px}.stage .cab pre{line-height:1.4}.cargo{cursor:grab;touch-action:none;user-select:none;display:inline-block;min-width:104px;padding:9px 14px;border:2px solid #ffcd72;box-shadow:0 4px #7c4938;border-radius:6px;color:#ffe8b3;background:#7b4332;font-weight:bold}.belt{background:repeating-linear-gradient(110deg,#172e43 0 9px,#36516b 10px 15px);height:16px;border:2px solid #536981;animation:movebelt .9s linear infinite}.bin{flex:1;padding:22px 6px 12px;font-size:16px;border-top:6px solid #69eadb!important}.hotbin{background:#437781!important}.ring{animation:ping .9s infinite alternate}.stage .screen svg g[onclick]{touch-action:manipulation}.stage .screen .wire{filter:drop-shadow(0 0 3px #83ffe071)}@keyframes movebelt{to{background-position:32px}}@keyframes ping{to{filter:drop-shadow(0 0 5px #6dffe2)}}@keyframes boot{from{opacity:.75}}@keyframes drop{from{translate:0 -12px}}@keyframes rise{from{scale:1 .55}}@media(max-width:650px){.maps canvas{max-height:72px}.screen .buckets button{font-size:13px;padding:8px 0}.arena .screen .crate{min-width:38px;font-size:15px}.arena .console{padding:7px}.stage .puzzle button{padding:6px}.screen .rack{gap:6px}.screen .rack em{padding:5px 8px}.arena .screen{padding:12px 5px}.arena .actions{gap:6px}.arena .actions button{font-size:12px}.stage .cab{width:93%;padding:11px}.arena h1{font-size:22px}.arena .scenery{object-position:20% bottom}#brief{max-width:48vw;white-space:normal}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important}}
+.dialogue{display:flex;gap:18px;align-items:center}.dialogue canvas{background:#a1d5be;border:3px solid #28344a;border-radius:10px;width:85px;flex:none}.live{width:min(96vw,calc((100dvh - 188px)*1.76),1450px);margin:0 auto;padding:4px 0 12px}.tools4{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:10px}.tools4 button{font-size:14px;padding:5px 11px;margin-left:5px}.battlefield{position:relative;border:3px solid #7481a1;border-radius:12px;overflow:hidden;box-shadow:0 6px #070d20}#fieldV4{display:block;touch-action:none;width:100%;cursor:grab}#fieldV4:active{cursor:grabbing}#paused{position:absolute;inset:0;padding:4%;background:#0e193be8;overflow:auto}#paused div{max-width:600px;margin:5% auto}#shields{color:#78f4db;font-size:14px}.message4{padding:10px 0;font-size:16px}.message4 b{color:#ffda75}#result4{color:#d6e7ff;font-size:14px}#pop.stage:has(.live){background:radial-gradient(ellipse at 50% 55%,#31405a,#10182b 72%)}@media(max-width:900px),(max-height:550px){.live{width:98vw}.tools4{font-size:13px;padding:3px 6px}.tools4 button{font-size:12px;padding:4px 8px}.message4{font-size:14px;padding:10px}.dialogue canvas{width:60px}.dialogue{gap:8px}#paused{font-size:12px;padding:6px}#paused div{margin:0 auto}}@media(orientation:portrait) and (max-width:600px){.battlefield{overflow:auto}#fieldV4{width:100%;height:auto}.tools4{margin-top:12px}.tools4:after{content:"横屏可放大操作区";color:#afc8da;font-size:12px}}
+@media(max-width:610px) and (orientation:portrait){.battlefield{background:#15233b}.message4{padding:18px 15px;line-height:1.9}#result4{margin-top:10px;padding:14px;border-left:3px solid #62dfcf;background:#21324a}.live{align-self:center;margin-top:5vh}.tools4:after{content:"拖地面闪避 · 横屏操作更宽"}#paused{padding:9px}#paused div{font-size:13px}}
+@media(max-height:535px) and (orientation:landscape){#pop.stage:has(.live)>.row{position:absolute;right:0;top:0;padding:2px 8px;background:none;border:none}#pop.stage:has(.live) h2{display:none}#pop.stage:has(.live) #body{min-height:100%}.live{display:grid;grid-template-columns:min(72vw,170dvh) 1fr;gap:5px;padding:0 3px;align-content:center;height:100dvh}.tools4{grid-column:2;grid-row:1;align-self:start;display:block;padding:4px;line-height:1.5;margin:0}.tools4 div{margin-top:8px}.tools4 span{display:block}.tools4 button{margin:2px;font-size:11px;padding:4px}.battlefield{grid-column:1;grid-row:1;align-self:center}.message4{grid-column:2;grid-row:1;align-self:end;font-size:12px;max-height:50dvh;overflow:auto}.message4 #result4{font-size:11px}}
+</style>
+<style>
+#station{--navy:#192b42;--sea:#00765e;--acid:#9ef3bb;--sand:#ffda76;--rule:#ccdad7;position:fixed;inset:0;z-index:12;overflow:auto;background:#f3f5ee;color:var(--navy);font:15px/1.65 "Microsoft YaHei",sans-serif;scrollbar-color:#8baca5 #edf0eb}#station *{box-sizing:border-box}#station button{border:1px solid #c7d3d3;color:var(--navy);background:#fff;box-shadow:0 2px #16233712;border-radius:8px;font:inherit;font-weight:700;padding:7px 13px;cursor:pointer}#station button:hover:enabled{translate:0 -1px;filter:brightness(.96)}#station button:disabled{cursor:default;opacity:.55}#station button:focus-visible{outline:3px solid #e58435;outline-offset:2px}#station h1,#station h2,#station h3,#station p{margin:0}#station .stbar{background:#152b3b;color:white;display:flex;align-items:center;gap:16px;padding:12px 3.2vw;flex-wrap:wrap}#station .stbar strong{font-size:21px;letter-spacing:1px}#station .stbar button{background:#253f51;color:#e3f7f2;border:1px solid #466073;font-size:13px}#station .mut{font-size:13px;color:#61716f}#station .stbar .mut{color:#aec4ce}#station .space{flex:1}#station .progress5{height:7px;border-radius:6px;background:#45606c;width:105px;overflow:hidden}#station .progress5 i{display:block;height:100%;background:#91fdc6}#station .layout{max-width:1530px;display:grid;grid-template-columns:222px minmax(0,1fr);margin:0 auto;gap:34px;padding:26px 3.2vw 44px}#station .routes{position:relative;align-self:start}#station .routes h3{font-size:14px;letter-spacing:2px;margin-bottom:13px}#station .routes button{display:flex;align-items:center;gap:12px;background:transparent;box-shadow:none;border:0;text-align:left;width:100%;padding:9px 7px}#station .routes button b{z-index:1;text-align:center;width:34px;line-height:34px;background:#e2ece5;border:1px solid #bdcfc5;color:#477065;font:bold 14px/33px monospace;border-radius:9px}#station .routes button small{margin-left:auto;font:13px monospace;color:#627670}#station .routes button.sel{color:white;background:#195548;box-shadow:0 3px #10372d}#station .routes .sel b{background:#b2f1ba;color:#155043}#station .routes .sel small{color:#caf9df}#station .routes:before{content:"";position:absolute;top:54px;bottom:28px;left:23px;width:2px;background:#afcaba}#station .work{min-width:0}#station .tabs,#station .flex{display:flex;flex-wrap:wrap;align-items:center;gap:9px}#station .tabs button{background:transparent;box-shadow:none;border:0;padding:4px 9px;font-size:14px;color:#4a6264}#station .tabs button.sel{color:#006d51;background:#ceeedb}#station .intro{margin:17px 0}#station h1{font-size:clamp(24px,2.4vw,37px);line-height:1.26;letter-spacing:-.5px}#station .intro p{font-size:16px;margin:7px 0;color:#42565e}#station .goal5{color:#224235;background:#e3f0d8;border:1px solid #bfd9ba;padding:10px 14px;border-radius:10px;margin-bottom:14px}#station .goal5 b{color:#006044;margin-right:10px}#station .bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,29%);align-items:stretch;gap:15px}#station .device{display:flex;flex-direction:column;background:#10293a;border-radius:16px;overflow:hidden;box-shadow:0 4px #0e2430;min-width:0;color:#e3faf8}#station .devtop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 18px;font-size:13px;color:#c2e0e5;border-bottom:1px solid #426170;background:#1a3849}#station .led{color:var(--acid);font:bold 12px monospace;letter-spacing:1px}#station .device button{background:#234660;color:#f8fbff;border:1px solid #5683a0;box-shadow:0 3px #081c2a;padding:7px 12px;font-size:14px}#station .device button:hover:enabled{background:#36617a}#station .device button.active,#station .device .lit{background:#94eac2;color:#0d3a32;border-color:#c6ffdb;box-shadow:0 3px #3f9d83}#station button.go5{background:#ffd372!important;color:#342907!important;border:1px solid #edb64d;box-shadow:0 3px #bd8636}#station button.next5{background:#006450;color:#fff;border-color:#006450;box-shadow:0 2px #004638}#station .apparatus{display:flex;flex:1;flex-direction:column;gap:16px;justify-content:center;padding:20px 18px;min-height:326px;background:radial-gradient(#7494a43b .9px,transparent 1.2px) 0 0/15px 15px;font-size:15px;text-align:center}#station .apparatus .flex{justify-content:center}#station .apparatus small{color:#abd0da;display:block;font-size:13px}#station .device select,#station .device input{font:inherit;color:#153344;background:#f1f8ec;border:1px solid #b5cebe;border-radius:6px;padding:6px;max-width:100%}#station .device input[type=number]{width:88px}#station .device input[type=range]{accent-color:#75eece;width:63%}#station .device code,#station .mono{font: bold 17px/1.7 Consolas,monospace;color:#96f6c3}#station .device .slot{display:inline-grid;align-items:center;min-width:50px;min-height:48px;padding:6px 11px;background:#18394c;border:1px solid #4b7088;border-radius:7px;font-weight:700}#station .device .focus5{color:#ffe89e;border:2px solid #f7ce65;box-shadow:0 0 14px #ffda6630}#station .device .ok5{color:#98f3bf;border-color:#70d8b0;background:#164d46}#station .device .fade5{opacity:.42}#station .output5{padding:13px 17px;background:#19394d;color:#e1faf5;text-align:left;border-top:1px solid #456573;font-size:14px}#station .output5 b{color:#94f1bc;margin-right:8px}#station .aside5,#station .real{padding:18px;background:#fffefa;border:1px solid var(--rule);border-radius:15px;box-shadow:0 2px #172f3210;min-width:0}#station .aside5{display:flex;flex-direction:column;gap:12px}#station .aside5 h3,#station .real h3{color:var(--sea);font-size:15px}#station .aside5 p{font-size:14px}#station .aside5 ol{padding:0 0 0 20px;font-size:13px;margin:0;color:#50616c}#station .aside5 .actions5{margin-top:auto}#station .aside5 button{font-size:13px;padding:6px 9px}#station .real{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:14px}#station .real p{margin-top:4px}#station .done5{background:#daf2e4;color:#155743;padding:12px;border-radius:10px;font-size:14px}#station .devtop button{padding:4px 10px;font-size:13px}#station .circuit5{display:block;width:100%;max-height:177px;overflow:visible}#station .circuit5 text{fill:#e1f7ff;font:700 15px Consolas,monospace;dominant-baseline:middle;text-anchor:middle}#station .pulse5{stroke-dasharray:8 6;animation:current 1.5s linear infinite}#station table{border-collapse:collapse;width:100%;border-radius:9px;font:15px/1.5 Consolas,monospace}#station td,#station th{padding:4px;border:1px solid #385971}#station .scroll5{overflow:auto;max-width:100%}#station tr.on5{background:#21564e;color:#a4ffd4}#station .stack5{margin:auto;display:flex;flex-direction:column;gap:4px;min-width:120px;border:3px solid #5b879a;border-top:0;padding:5px}#station .bars5{height:135px;display:flex;align-items:end;justify-content:center;gap:14px}#station .bars5 span{display:block;width:16%;border-radius:6px 6px 0 0;background:#62bdad;font:bold 19px/1.7 monospace;color:#112d42;transition:height .3s}#station .device .pixels5{display:grid;gap:2px;grid-template-columns:repeat(8,1fr);width:min(200px,100%);margin:0 auto}#station .pixels5 i{aspect-ratio:1;border-radius:2px}#station .grid5{display:grid;gap:6px;grid-template-columns:repeat(3,1fr);width:200px;margin:auto}#station .grid5 button{font-size:20px;padding:10px}#station .label5{border:1px solid #97b8af;border-radius:6px;padding:3px 8px;color:#386358;font:13px monospace}#station details{margin:0}#station summary{font-size:13px;color:#316959}#station .apparatus pre{text-align:left;white-space:pre-wrap;padding:8px 12px;background:#0b2030;border-radius:8px;line-height:1.6;margin:0;color:#b8efd2}#station .device .flex{gap:7px}#station .live5{color:#ffda76}#station .device button.pin5{font:bold 23px/1.3 monospace;padding:10px 15px}
+@media(max-width:1140px){#station .layout{grid-template-columns:175px minmax(0,1fr);gap:18px;padding:22px 2vw}#station .routes button{gap:6px;font-size:14px}#station .bench{grid-template-columns:minmax(0,1fr) 232px}#station .apparatus{padding:14px 10px}}
+@media(max-width:960px){#station .layout{display:block;padding:15px 3vw}#station .routes{display:flex;overflow:auto;gap:7px;padding-bottom:10px;margin-bottom:6px}#station .routes:before,#station .routes h3,#station .routes button small{display:none}#station .routes button{min-width:max-content;padding:4px 7px}#station .routes button b{font-size:12px;line-height:26px;width:27px}#station .stbar{gap:9px}#station .stbar strong{font-size:18px}#station .stbar .progress5{display:none}}
+@media(max-width:720px){#station .bench,#station .real{grid-template-columns:1fr}#station .real{gap:14px}#station .stbar .mut{display:none}#station .stbar button{padding:5px 7px;font-size:12px}#station .tabs{gap:4px}#station .tabs button{padding:4px 5px;font-size:13px}#station .intro p{font-size:14px}#station .apparatus{padding:13px 8px;font-size:14px;min-height:255px}#station .device button{padding:6px 8px;font-size:13px}#station .device .slot{min-width:34px;padding:5px 7px;font-size:13px}#station .device button.pin5{padding:8px;font-size:18px}#station .devtop{padding:9px;font-size:12px}#station .devtop .led{display:none}#station .device .flex{gap:5px}#station .goal5{font-size:14px}#station .stbar canvas{width:27px}#station .stbar strong{font-size:16px}#station .aside5{gap:8px;padding:14px}#station .apparatus input{font-size:14px}}
+#station button.try5{background:#ffe5cd;color:#a04528}#station .routes button.sel b{box-shadow:0 0 0 3px #aaf9b533}#station .routes{max-width:100%}#station .aside5 ol{word-break:break-word}#station .aside5{gap:9px}#station .device input{font-family:Consolas,monospace}#station .device .output5 code{font-size:15px}#station .aside5 h3{display:flex;gap:7px;align-items:center}#station .aside5 h3:before{content:"";height:13px;width:4px;background:#43b291;border-radius:3px}
+@media(min-width:960px) and (max-height:825px){#station .layout{padding-top:16px}#station .intro{margin:10px 0}#station h1{font-size:28px}#station .goal5{padding:7px 12px}#station .apparatus{padding:12px;gap:12px}#station .aside5{padding:14px;gap:7px}#station .routes button{padding-block:6px}#station .device .slot{min-height:36px;padding-block:4px}#station .aside5 p{line-height:1.5}#station .real{margin-top:14px}}
+</style><main id="station" hidden></main><style>
+:root{--lime:#98f9bd;--amber:#ffd064;--deep:#091c27}
+body{background:#071c24;font:15px/1.5 "Microsoft YaHei",sans-serif}
+#unit6{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#0d242e;color:#e8fcf8;user-select:none}
+#unit6 button,#station .hud6btn{font:inherit;font-weight:700;color:#dcf5ef;background:#173945;border:1px solid #3c6670;box-shadow:inset 0 -3px #0b202a66;border-radius:9px;padding:8px 13px}
+#unit6 button:hover{color:var(--amber);background:#224a51}#unit6 button.bright6{background:#ffcf63;color:#342713;border:1px solid #ffdf81;box-shadow:inset 0 -4px #df9949}
+#unit6 .deck6{display:flex;align-items:center;gap:11px;padding:12px 2vw;background:#0e222e;border-bottom:2px solid #365058}
+.brand6{display:flex;gap:10px;align-items:center;font-weight:900;font-size:22px;color:#fff6d6;letter-spacing:1px;white-space:nowrap}
+#unit6 .meter6{border-left:1px solid #466470;padding-left:16px;margin-left:8px;color:#a9cbc7;font-size:14px;white-space:nowrap}
+.sp6{flex:1}.yellow6{color:#ffd265;font-weight:bold}.light6{color:var(--lime)}
+#map6{position:relative;min-height:0;overflow:hidden;background:#09282a}
+#game{position:absolute;inset:0;width:100%;height:100%;touch-action:none;image-rendering:pixelated;cursor:crosshair}
+#tags6{position:absolute;inset:0;pointer-events:none}
+#unit6 .marker6{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);font:bold 14px/1.5 "Microsoft YaHei",sans-serif;color:#ebfffb;background:#0a222eea;border:1px solid #6a9f9d;padding:3px 10px;border-radius:6px;box-shadow:0 3px #05232e91;white-space:nowrap}
+#unit6 .marker6.target6{background:#ffdb78;color:#302616;border:2px solid #412d11;box-shadow:0 0 14px #ffc93455}
+#unit6 .marker6.done6{border-color:#7ce7aa;color:#a4ffbc}
+#unit6 .marker6 small{margin-left:7px;font:bold 11px monospace;opacity:.78}
+#unit6 #objective6{max-width:380px;min-width:240px;display:flex;align-items:center;gap:12px;text-align:left;padding:6px 14px;background:#163e42;border-color:#407067;line-height:1.55}
+#objective6 span:first-child{font-size:19px;color:var(--amber)}#objective6 small{display:block;color:#a7dec8;font-size:12px;font-weight:400}
+#unit6 footer{display:flex;align-items:center;padding:10px 2vw;border-top:2px solid #2a5661;gap:12px;min-height:68px}
+#signal6{line-height:1.5;flex:1;font-size:14px}#signal6 small{font-size:12px;color:#97c8c3;display:block}#feed6{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);padding:8px 16px;background:#0b2938f5;color:#b0ffdb;border:1px solid #5de7ae;border-radius:9px;opacity:0;pointer-events:none;transition:.3s;max-width:95%;width:max-content}
+#drive6{position:absolute;left:12px;bottom:12px;display:none;grid-template-columns:repeat(3,38px);gap:3px}#unit6 #drive6 button{padding:6px;background:#0a2138bb;touch-action:none}
+#unit6 .tips6{font-size:13px;color:#9dbbbc}#unit6 .compact6{display:none}
+#station[hidden],#unit6 [hidden]{display:none!important}
+#station{background:#071f2aad;backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:3vh 3vw}
+#station .instrument6{width:min(1020px,100%);background:#eaf1e9;border:4px solid #0e2533;border-radius:20px;overflow:hidden;box-shadow:0 12px 55px #031219cc;margin:auto;animation:come .25s ease-out}
+#station .work{padding:18px 22px 23px}#station .stbar{padding:12px 18px;gap:12px}#station .stbar strong{font-size:18px}#station .stbar button{margin-left:auto}#station .intro{margin:10px 0}#station .intro h1{font-size:26px}#station .intro p{font-size:14px;margin:4px 0}#station .goal5{margin-bottom:10px}#station .apparatus{min-height:260px}#station .real{margin-top:14px}#station .aside5{gap:6px;padding:14px}#station .aside5 p{line-height:1.55}#station .commit6{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#154a3d;color:#c3fadd;padding:12px 18px;position:sticky;bottom:0;z-index:3}#station .commit6 button{white-space:nowrap}#station .commit6 b{color:white}
+#pop{color:#153044;background:#f7f5e7;border-color:#102834;min-width:min(430px,93vw)}#pop .port6{display:flex;align-items:center;width:100%;gap:12px;margin:10px 0;text-align:left;background:white;box-shadow:0 2px #9eb5b4;border:1px solid #94b1af;color:#163849}#pop .port6 b{color:#13765d}#pop .port6 small{display:block;color:#527174;font-weight:400}#pop .port6:hover{background:#d9f8e4}#pop .bus6{background:#0c3042;color:#a1ffcf;border-radius:8px;padding:12px 16px;margin:14px 0}#pop .bus6 small{color:#ddf7ff}#pop .tag6{font-size:13px;color:#2e6559}
+#pop.stage{color:#fff}#pop.stage .row button{color:#12253e;background:#dfefef}
+@media(max-width:1110px){#unit6 .tips6,#unit6 .meter6{display:none}#unit6 .deck6{gap:7px}#unit6 button{font-size:13px;padding:8px 10px}}
+@media(max-width:820px){#unit6 .brand6{font-size:16px}#unit6 .brand6 canvas{width:28px}#unit6 .compact6{display:inline}#unit6 .full6{display:none}#unit6 .deck6{padding:7px 10px;flex-wrap:wrap}#unit6 #objective6{min-width:0;max-width:100%;flex:1 1 190px;padding:4px 8px;gap:5px}#unit6 .marker6{font-size:12px;padding:2px 5px}#unit6 footer{gap:6px;padding:7px;min-height:58px}#signal6{font-size:12px}#unit6 button{padding:6px 8px}#drive6{display:grid}#feed6{bottom:25%}#station{padding:0}#station .work{padding:12px}#station .intro h1{font-size:20px}#station .stbar{padding:8px;gap:6px}#station .stbar strong{font-size:15px}#station .instrument6{border:0;border-radius:0}#station .commit6{font-size:13px;padding:9px}#station .tabs{font-size:12px}}
+@media(max-width:630px){#unit6 #objective6{order:10;flex-basis:100%}#unit6 #objective6 small{display:inline;margin-left:8px}#unit6 .deck6{gap:5px}#signal6 small{display:none}#unit6 .brand6{letter-spacing:0;gap:3px}#unit6 .marker6 small{display:none}.yellow6{font-size:12px}}
+#labels,#mini,.field7 #tags6{display:none}.field7 #labels,.field7 #mini{display:block}#mini{position:absolute;top:12px;right:12px;border:3px solid #ffe195;border-radius:7px;box-shadow:0 3px 0 #132439;cursor:pointer;width:min(25vw,164px)}#labels span{position:absolute;translate:-50% -100%;white-space:nowrap;font:bold 14px sans-serif;color:#fff6db;background:#14253de8;padding:5px 10px;border-radius:5px;border:2px solid #b2f6df;cursor:pointer}#labels span.target{background:#ffd463;border-color:#5d3128;color:#302537}#game{image-rendering:pixelated}#unit6 [hidden]{display:none!important}.dialogue{display:flex;align-items:center;gap:14px}.dialogue canvas{flex-shrink:0;image-rendering:pixelated}
+#station .instrument6{width:min(1240px,100%);background:#101e30;color:#eff5ff;border-color:var(--trim7);animation:none}#station .bench{grid-template-columns:minmax(0,1fr) 28%;align-items:start}#station .aside5{background:#152b3b;color:#d4e9ec;border:1px solid #3e627a;padding:16px}#station .aside5 h3,#station .aside5 ol,#station .aside5 p{color:#bdd5e1}#station .aside5 h3{color:#77ebc6}#station .aside5 .done5{color:#16384b}#station .aside5 h2{color:#ffe189;font-size:20px;margin:0 0 8px}#station .stbar strong{flex:1;font-size:17px}#station .stbar{padding:10px 17px}#station details{background:#172e43;color:#e3f4ff;border-color:#41607b;margin-top:12px}#station summary{color:#b8f7eb}#station .instrument6 .work{padding:14px}#station #labpad{display:block;width:100%;touch-action:none;cursor:grab}#labpad:active{cursor:grabbing}#station .devtop{padding:8px 15px}#station .assist7{padding:10px 15px;background:#1d364e;color:#ffe7a2;font-size:15px}#station .assist7 .flex{justify-content:center}#station .assist7 input{min-width:0}#station .device details{margin:0}#station .device summary{padding:10px 14px;font-size:14px;cursor:pointer}#station .apparatus{min-height:0}#station .actions5{flex-wrap:wrap}#station .aside5 p{font-size:14px}#station .aside5 small{color:#a0bdc9}#station .aside5 .actions5{margin:10px 0}#station .stbar button{padding:6px}#station .aside5 li{color:#c3dae8}#station .aside5 .done5{color:#0d3543;background:#bfe6da}#station{background:#071426ee}
+@media(max-width:850px){#station .bench{grid-template-columns:100%}#station .instrument6 .work{padding:6px}#station .stbar strong{font-size:14px}#station .devtop{font-size:13px}#station .assist7{font-size:13px}#station .assist7 input[type=number]{width:56px}#station .devtop b{flex:1}#station .stbar canvas{display:none}#station .device .assist7 button{font-size:12px}#station .device #edit5{width:150px}}
+#station .device summary,#station .work details summary{color:#b7e8ea;padding:8px 12px}#station .aside5 h3{color:#68ebbc}#station .actions5 button{color:#152b3b}#station .device details{padding:0}#station .device input#edit5{width:min(320px,100%)}#station .instrument6{max-width:min(1240px,152vh)}#station .aside5{min-height:100%}
+#unit6 #return7{color:#ffd46b}@media(max-width:850px){#unit6 .brand6{font-size:0}#unit6 #score6{display:none}#unit6 .deck6{padding:5px;gap:4px}#unit6 .deck6 button{font-size:13px;padding:5px 7px}}#body button:disabled{opacity:.42;cursor:default}
+</style>
+<div id="unit6">
+<div class="deck6"><div class="brand6"><canvas width="15" height="15" id="badge6" style="width:34px"></canvas>比特远征</div><span class="meter6" id="score6"></span><button id="objective6" onclick="follow6()"></button><span class="sp6"></span><span id="cash6" class="yellow6"></span><button hidden id="return7" onclick="land7.exit()">回主板</button><button onclick="mapBook6()">地图</button><button onclick="trail7()">围巾</button><button onclick="guild()">协会</button><button onclick="tips6()">?</button></div>
+<div id="map6"><canvas id="game"></canvas><div id="brief" hidden></div><div id="labels"></div><canvas width="164" height="104" id="mini"></canvas><div id="tags6"></div><div id="drive6"><i></i><button data-dir="w">▲</button><i></i><button data-dir="a">◀</button><button data-dir="s">▼</button><button data-dir="d">▶</button></div><div id="feed6" role="status"></div></div>
+<footer><div id="signal6"></div><span class="tips6">WASD / 方向键移动　·　点击设备寻路</span><button onclick="inspect6()">数据流</button><button class="bright6" onclick="interact6()" id="engage6">互动 E</button></footer>
+</div>
+<dialog id="pop"><div class="row"><h2 id="title"></h2><button onclick="closePop()" aria-label="关闭">✕</button></div><div id="body"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),game=$('game'),ctx=game.getContext('2d'),pop=$('pop'),key='bitQuest-v1';
+let S={r:0,coins:0,done:[],guild:[],loot:[],gear:[0,0,0],win:false},muted=true;
+try{Object.assign(S,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{say6('浏览器禁止存档')}hud()}
+let toastTimer,autoTimer,ac;
+function tone(n=720){if(muted)return;try{ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=n;o.connect(g);g.connect(ac.destination);g.gain.value=.13;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.22);o.start();o.stop(ac.currentTime+.23)}catch{}}
+function toast(s){$('toast').textContent=s;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,2700)}
+function show(t,h){if(!h.includes('id="backdrop"'))pop.classList.remove("stage");clearTimeout(autoTimer);keys.clear();dest=null;$('title').textContent=t;$('body').innerHTML=h;if(!pop.open)pop.showModal();pop.scrollTop=0}
+function closePop(){clearTimeout(autoTimer);pop.close()}
+pop.oncancel=()=>clearTimeout(autoTimer);
+const btn=(s,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+s+'</button>';
+const regions=[
+['数据存储','比特原野','01','草甸','#80c959','#55a247','#277851','#36aec3'],
+['计算机架构','齿轮熔炉','02','熔炉','#c08e63','#996448','#813f3c','#df6942'],
+['操作系统','时钟雪镇','03','雪镇','#d3edf5','#9acbe3','#39789a','#469dcc'],
+['算法','迭代枫谷','04','枫谷','#edbc62','#cc8438','#b74732','#489cab'],
+['程序设计语言','译码花园','05','花园','#9ad394','#71b275','#9c5686','#488dbb'],
+['数据结构','数据结构冒险岛','07','海岛','#91cf65','#5ba858','#217d60','#239fc4'],
+['文件结构','档案港','09','港口','#ceb77d','#b39359','#52794e','#377eb0'],
+['人工智能','星算幻境','10','幻境','#897ac3','#675fa3','#433682','#3866a0'],
+['计算理论','无穷遗迹','11','遗迹','#98b5a2','#699485','#365f65','#407d91']];
+const quests=`
+0|1.1 逻辑门|7–17|每盏灯代表一位，亮为 1。AND 要两盏全亮，OR 至少一盏亮，XOR 恰好一盏亮。|修复城门的 XOR 电路。按 00、01、10、11 设置四个输出。|bits|0110|两位不同时才点亮输出。逻辑门将布尔运算落实为电路。|输入 1 和 1，XOR 输出多少？|0/1
+0|1.6 补码|42–46|用四位补码存负数，先写出绝对值，再逐位取反并加一。|把 −3 写进四位寄存器，左边是最高位。|bits|1101|3 是 0011，取反为 1100，加一得到 1101。四位补码范围为 −8 到 7。|四位补码 1111 表示什么？|−1/15/−7
+0|1.7 浮点数|47–51|课件的八位格式用一位符号、三位移码阶码、四位尾数。实际指数是阶码值减 4，尾数小数点在最左。|把正数 2.75 编码。二进制 10.11 等于 .1011 × 2²。|bits|01101011|正号为 0，指数 2 加 4 得 110，尾数 1011。这个格式是课件教学模型。|同一格式中，阶码 011 对应哪个指数？|−1/3/1
+1|2.1 冯·诺依曼架构|32–35|输入设备送入数据，内存保存数据和指令，CPU 的算术逻辑单元负责计算，输出设备展示结果。|给计算器接线。键盘送入数，先暂存到主存，再计算，最后显示。|order|键盘,主存,算术逻辑单元,显示器|控制单元协调执行，运算器负责计算。这里省略了寄存器间的数据搬运。|哪个部件执行加法？|算术逻辑单元/显示器/控制单元
+1|2.2 存储程序|47–54|程序指令也能编码为比特，和待处理的数据一起存进主存。|选出这次要写入主存的两种内容。|set|加法指令,操作数,键盘硬件,电源线|程序和数据同在主存。更换程序不需要重新布线。|要让同一台机器换一套计算步骤，应当怎么做？|装入新程序/更换运算器
+1|2.3 指令周期|55–58|程序计数器 PC 提供下一条指令的地址，指令寄存器 IR 保存当前指令。|恢复一个指令周期，按先后启动三座机组。|order|取指,译码,执行|先按地址取出指令，再解释操作码，最后执行指定操作。|哪个寄存器保存下一条指令的地址？|PC/IR
+2|3.2 系统架构|30–34|外壳提供命令行或图形界面，内核管理进程、设备、内存与文件。|把两项内核职责派给值班员。|set|分配内存,管理进程,绘制命令提示符,接收用户键入的命令行|外壳是用户接触系统的入口。资源管理由内核承担。|命令行界面属于哪一层？|外壳/内存管理器
+2|3.3 进程切换|50–51|时间片用完会触发中断。切换进程前要存好旧进程的现场，再恢复新进程。|进程 A 正运行。按顺序将处理器交给 B。|order|定时器中断,保存 A 的现场,恢复 B 的现场,运行 B|进程控制块保存必要状态，进程下次能从暂停处继续。|若直接覆盖 A 的寄存器而不保存，会有什么风险？|无法正确续跑 A/时间片自动增加
+3|4.4 迭代|62–66|顺序查找用循环逐项比较。找到目标或走到结尾就停止。|巡查序列 8、2、6、9。按访问顺序选出查找 6 时读过的数，命中即停。|path|8,2,6,9|从首项出发，每次失败就向后移动一格。第三次命中，无需访问 9。|这个序列若查找不存在的 5，要比较几次？|4/3/1
+3|4.5 递归|73–79|阶乘满足 F(n)=n×F(n−1)，F(0)=1。每次调用都要接近终止条件。|修复递归法阵，从 F(3) 开始按调用顺序铺好符文，直到最底层。|order|F(3),F(2),F(1),F(0)|到 F(0) 后逐层返回 1、1、2、6。没有终止条件就可能无限递归。|求 F(4) 时，最后一次乘法是什么？|4 × 6/4 × 3/4 × 4
+3|4.6 效率|93–96|直接插入排序把下一项插进已排好序的前缀。逆序时，每次都要比到最前面。|四个不同数字完全逆序。填出三轮关键字比较次数的总和。|num|6|第 2、3、4 个数分别比较 1、2、3 次，合计 6 次。已升序时只需 3 次。|5 个不同数已升序，直接插入排序需要几次关键字比较？|4/5/10
+4|5.3 参数传递|52–58|按值传递操作副本，按引用传递可以修改原变量。|变量 i 初值是 5。先按值调用一次加一，再按引用调用一次加一。最终 i 是多少？|num|6|第一步只改变副本，第二步改变原变量，所以原变量只加了一次。|若两次都按引用传递，最终 i 是多少？|7/6/5
+4|5.4 语言实现|62–68|编译器把源程序翻译成目标代码。识别单词、检查结构和生成指令各有分工。|按课件的简化编译流程排列加工站。|order|词法分析,语法分析,代码生成|词法分析产生记号，语法分析识别结构，代码生成阶段产生目标代码。|把 355 识别成数字记号的是哪一步？|词法分析/语法分析/代码生成
+5|7.1 数组|10–20|同类元素按序存放。本关采用从 0 开始的下标。|货架为 18、7、25、42、9。输入值 42 的下标。|num|3|第四格离开头三格。知道下标就能直接定位。|下标为 1 的货物是什么？|7/18/25
+5|7.2 链表|26–34|连续表中间插入常要移动元素。链表用指针表示顺序，已知前驱时可以改接链接。|在 A 和 B 中间接入 X，不用额外临时指针。按顺序操作。|order|申请新节点 X,令 X.next 指向 A.next,令 A.next 指向 X|先保住原后继 B，再改 A 的链接。查找前驱本身可能要逐个走访。|链表按位置找第十个节点，只有头指针时要访问多少个节点？|10/1/9
+5|7.3 栈|41–45|只能在栈顶压入或弹出，最后进入的先离开。|A、B、C、D 依次压栈。按弹出顺序卸下四箱货。|order|D,C,B,A|栈顶先出，适合保存嵌套的过程调用和返回信息。|最后压入的是 X，下一次弹出谁？|X/栈底元素
+5|7.4 队列|47–52|队尾加入，队头离开。循环队列可以绕回前面腾出的空位。|视频缓冲区依次收到帧 3、1、4、2。按到达顺序发送。|order|帧 3,帧 1,帧 4,帧 2|普通队列按到达次序处理，不根据帧编号大小重排。|新帧从哪端进入？|队尾/队头
+5|7.5 二叉树|54–61|按层存储，根在下标 1。节点 k 的左孩子在 2k，右孩子在 2k+1。|从根先向左、再向右、最后向左。终点下标是多少？|num|10|路径是 1 → 2 → 5 → 10。细长树的连续存储会产生许多空位。|下标 10 的父节点下标是多少？|5/9/20
+6|顺序文件|26–30|两个文件已分别升序。归并时比较两边最前面的未读记录，先输出较小者。|甲文件为 2、6、9，乙文件为 1、4、8。按归并顺序取走所有记录。|merge|2,6,9,1,4,8|输出一条只推进对应的读头。每条记录只读一次，适合批处理。|甲剩 6、9，乙剩 8，下一条输出什么？|6/8/9
+6|部分索引|32–34|有序文件每段只记录末尾的键，先找第一个不小于目标的段尾。|三段的末尾分别是 C、F、L。查找 E，按顺序点出看过的段尾。|path|C,F,L|先看 C，太小。再看 F 就能定位第二段，还需要段内查找。|查找 G 时应进入哪段？|第 3 段/第 2 段/第 1 段
+6|哈希分桶|38–50|课件用 40 个桶，编号为 0 到 39。将员工号除以 40，余数就是桶号。|给员工号 83 和 123 找到共同的桶。输入桶号。|num|3|83=40×2+3，123=40×3+3。同桶叫冲突，可以用链表保留不同记录。|员工号 80 对应哪个桶？|0/40/2
+7|机器智能|42–47|图灵测试通过交流考察机器能否表现出类似人的行为。|按一次模仿游戏的流程布置考场。|order|隔开评审和答题者,通过文字问答,评审判断谁是机器|评审依据交流行为做判断。测试本身不能证明机器具有人类意识。|模仿游戏主要根据什么作判断？|对话表现/处理器频率
+7|图像理解|56–57|先进行图像处理，提取边缘和区域等特征；再进行图像分析，解释画面内容。|从画面中选出属于特征提取的两个操作。|set|增强边缘,找出区域,判断画面是猫,解释人物动作|提取轮廓不等于理解对象。图像分析要进一步解释这些特征。|判断画面里是什么物体，属于哪一阶段？|图像分析/只做边缘增强
+7|搜索与启发式|59–74|八数码每次只能把与空格上下左右相邻的数字移入空格。每个局面是搜索树的一个状态。|让数字按 1 到 8 从左到右排列，空格在右下。点相邻数字移动。|slide|123456780|估算各块到目标位置的横纵距离之和可以指导搜索。估计值帮助选方向，不保证每步都最优。|选取更有希望的搜索分支靠什么？|启发式估价/随机删掉所有分支
+8|11.2 图灵机|13–18|读写头读取当前符号，结合机器状态决定写入、移动和下一状态。|纸带 001，读头从左端开始。规则是读 0 改为 1 并右移，读 1 保留并停机。设置最终纸带。|bits|111|前两格由 0 改成 1，第三格本来就是 1，进入停机状态。|除了当前符号，选择规则还需要什么？|当前状态/纸带总长度
+8|11.4 不可计算函数|21–42|停机问题问能否用一个总会结束的程序，正确判断任意程序在任意输入上会不会停机。|复原反证法的推理链。反向程序在预测会停时循环，在预测不停时停机。|order|假设存在通用判定器,构造反向程序,让反向程序以自身为输入,得到矛盾|无论预测哪种结果，反向程序都与预测相反。不存在适用于所有输入的通用判定器。|停机问题不可判定意味着什么？|没有万能判定程序/所有具体程序都无法分析
+8|11.5 问题复杂度|44–47|多项式时间上界可以写成固定次数的多项式。指数函数 2ⁿ 最终增长得比任意固定次数多项式都快。|选出两种多项式增长的时间开销。|set|n²,3n + 1,2ⁿ,3ⁿ|n² 和 3n+1 的次数固定。指数开销即使在小规模时较低，也可能迅速增长。|哪一种增长不受任何固定次数多项式约束？|2ⁿ/n³/7n
+`.trim().split('\n').map((s,id)=>{let [r,name,page,info,goal,type,solution,hint,exam,opts]=s.split('|');return {id,r:+r,name,page,info,goal,type,solution,hint,exam,opts:opts.split('/')}});
+function rect(x,y,w,h,k){c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
+function oval(x,y,w,h,k){for(let a=-h;a<=h;a++){let b=Math.round(w*Math.sqrt(1-a*a/h/h));rect(x-b,y+a,2*b+1,1,k)}}
+function stamp(s,x,y,z=1,flip=false){let a=s.split('/'),pal={x:ink,w:'#fff8e7',d:'#bac8d8',r:'#ec4656',p:'#ffaaa0',g:'#7bdc78',b:'#4a94d9',y:'#ffdf58',o:'#e78437',u:'#a874db',t:'#87533c'};a.forEach((row,j)=>[...row].forEach((v,k)=>{if(pal[v])rect(x+(flip?row.length-1-k:k)*z,y+j*z,z,z,pal[v])}))}
+function keyOf(e){return ({ArrowUp:'w',ArrowLeft:'a',ArrowRight:'d',ArrowDown:'s'})[e.key]||e.key.toLowerCase()}
+const hero='...xxx..xxx..../..xwwx..xwwx.../..xpwx..xpwx.../..xpwx..xpwx.../..xwwxxxxwwx.../.xwwwwwwwwwwx../xwwwwwwwwwwwwx./xdwwwxwwwwxwwx./xdwpwxwwwwxwpx./.xdwwwwxpwwwx../..xddddwwwwx.../xxrrrrrrrrrrx../xrxxbbbbbbxx.../xxxdwybbwywdx../..xxxbbbbxxx...',
+demon='xx...........xx/xrx.........xrx/xrrx.xxxxx.xrrx/.xoxxuuuuuxxox./..xuuuuuuuuuux./.xuuxxxxxxxuux./.xuxryxxxyrxux./..xuxxxxxxxux../xx.xuwxwxwux.xx/xuxxuuuruuuxxux/xuuxxxrrrxxxuux/.xxuxxyyyxxuxx./...xuxxxxxux.../..xxxx...xxxx..',
+boxPic='.xxxxxxxxxxx./xtoooooooootx/xyyyytttyyyyx/xytttyyytttyx/xxxxxxyxxxxxx/xyttxyoyxttyx/xyttxyyyxttyx/xytttxxxtttyx/xyyyyyyyyyyyx/xxxxxxxxxxxxx',
+star='....xx..../...xyyx.../...xyyx.../xxxyyyyxxx/xyyyyyyyyx/.xoyyyyox./..xyyyyx../.xyyxxyyx./.xxx..xxx.';
+
+function source(q){return 'Chap'+regions[q.r][2]+(q.r===6?'（内页第 8 章）':'')+' · PDF 第 '+q.page+' 页'}
+const shuffle=a=>{let b=[...a];for(let k=b.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[b[k],b[j]]=[b[j],b[k]]}return b};
+function answer(){let v=Q.solution.split(",");return Q.type==='path'?v.slice(0,-1):Q.type==='set'?v.slice(0,2):Q.type==='merge'?v.slice().sort():v}
+function slideMoves(s){let k=s.indexOf('0');return [k-3,k+3,k%3?k-1:-1,k%3===2?-1:k+1].filter(n=>n>=0&&n<9)}
+function shiftTile(s,k){let a=s.split(''),j=s.indexOf('0');a[j]=a[k];a[k]='0';return a.join('')}
+function bestSlide(s){let nodes=[[s,null]],seen=new Set([s]);for(let [p,f] of nodes){if(p===Q.solution)return f;for(let k of slideMoves(p)){let b=shiftTile(p,k);if(!seen.has(b)){seen.add(b);nodes.push([b,f??k])}}}}
+let Q,run,auto=false,inExam=false,transition=false;
+const titles='异或灯塔|负数熔炉|浮点星轨|电流接力|内存装配线|指令引擎|内核分拣站|时间片交接|巡轨探矿车|阶乘深井|插入工坊|镜像实验室|翻译流水线|货架起重机|断桥接线员|栈顶卸货|帧列车站|树冠寻踪|双港汇流|索引信标|余数落仓|匿名电台|夜视扫描仪|星盘复位|纸带漫游|悖论回路|增长竞速'.split('|');
+const listOf=s=>s.split('|'),line=(...a)=>'<div class="rack">'+a.join('')+'</div>',chip=x=>'<em>'+x+'</em>',lamp=x=>'<strong class="rail flow">'+x+'</strong>',tag=(x)=>'<small>'+x+'</small>';
+function sky(){
+let el=$('backdrop');if(!el)return;let old=c;c=el.getContext('2d');let r=inExam?1:Q?.r??S.r,color=regions[r][6],gr=c.createLinearGradient(0,0,0,240);gr.addColorStop(0,'#10152c');gr.addColorStop(1,color);rect(0,0,480,270,gr);
+for(let j=1;j<110;j++)rect((j*217)%480,j*j%170,j%4?1:2,1,'#c1f4ff77');
+oval(385,67,31,31,'#fff0bc55');oval(385,67,25,25,'#fff3c38c');
+for(let j=0;j<3;j++)for(let x=0;x<480;x+=3){let y=162+31*j+Math.round(11*Math.sin(x*.09+j)+21*Math.cos(x*.036+j));rect(x,y,3,270-y,['#1b295788','#131e39bb','#101a30'][j]);if(x%27===0){rect(x,y-18,8,24,'#18213d');rect(x+2,y-15,2,4,'#ffcf72')}}
+if(r===1||r===6){for(let j=0;j<8;j++){rect(16+j*58,201-j%3*25,17,54+j%3*25,'#14203c');for(let a=0;a<3;a++)rect(19+j*58,205+a*7-j%3*25,11,3,'#fa8d45')}}
+if([0,2,3,4].includes(r)){for(let j=0;j<16;j++){let x=j*33,y=205+(j*137)%36;for(let a=0;a<26;a++){let d=Math.floor(a*.58);rect(x-d,y+a,d*2+1,2,r===2&&a<8?'#eaffff':'#122a38')}}}
+if(r===5||r===6){rect(0,215,480,37,'#205b7a');for(let i=0;i<60;i++)rect(i*77%480,217+i*11%34,15,1,'#75d4ec')}
+rect(0,0,480,270,'#06102475');rect(0,252,480,18,'#090f20');rect(0,252,480,2,'#60748b');stamp(hero,35,234);if(inExam)stamp(demon,416,224,2);c=old}
+const bgTag='<canvas id="backdrop" class="scenery" width="480" height="270"></canvas>';
+function stage(t,h){pop.classList.add('stage');show(t,h);sky()}
+function cabinet(t,h){inExam=false;stage(t,bgTag+'<section class="cab">'+h+'</section>')}
+
+const people='灯匠·弦月|铸造师·赤铜|领航员·星梨|机师·拓|仓管·阿砾|钟表匠·焰心|雪橇手·冬麦|守钟人·霜叶|矿工·岩豆|探井员·松露|木匠·枫糖|园丁·双枝|织造师·青梭|吊车手·海盐|修桥人·绳结|搬运工·贝壳|站长·潮汐|林哨·雀羽|船长·浪花|看灯人·雾笛|投递员·小锚|报务员·回声|观测员·弦光|占星师·北斗|纸带匠·墨砚|守门人·悖影|赛道长·砂时'.split('|');
+const talks=[
+['山谷的四盏信号灯全灭了，错一盏商队就会迷路。','把下方电池的两根线分别拖到输入不同的灯座。'],
+['锻炉里装着正三，我需要一块负三的配重。','沿圆盘逆时针摇动让四位取反，再顺时针摇动一次加一。'],
+['飞船的升力表坏了，帮我调到 2.75。','上下拖动开关，观察阶码和尾数怎样改变读数。'],
+['计算器里的传动带断了，算式还困在键盘里。','从键盘接到主存，再连运算器，最后接显示器。'],
+['装配线在吐出各种零件，千万别把硬件塞进主存。','抓住移动的货物，拖进硬件架或主存。'],
+['三枚齿轮被震散了，指令卡在机器里。','把齿轮依次拖进空轴，带动取指、译码和执行。'],
+['内核和外壳的雪道被暴风雪埋了。','左右移动雪橇，把任务送过对应的旗门。'],
+['A 的时间用尽了，B 却一直等不到处理器。','拖动表针，经过中断后，先存 A、再恢复 B，最后运行 B。'],
+['矿脉里有一块 6 号晶石，矿车会反复经过它。','在扫描头对准 6 时按空格或拉下刹车。'],
+['这口井越往深处数字越小，底层藏着阶乘的起点。','向下拉绞盘到 F(0)，再反向上拉，带回每层的返回值。'],
+['四块木板乱了序，木栈桥铺不起来。','从第二块开始，把有金边的木板往左拖过相邻的较高木板。'],
+['两朵花看起来相同，一朵是副本，另一朵和母株共用根。','把水滴先拖给副本，再拖给引用，看看母株的数值。'],
+['源代码要穿过三台织机才能变成机器指令。','把线团送入词法、语法、代码生成三座织机。'],
+['42 号宝物得赶在涨潮前吊起来。','左右拖吊钩瞄准箱子，松手下钩。键盘可用方向键和空格。'],
+['要把 X 岛接到 A 和 B 之间，不能让 B 岛失联。','从 X 拉绳到 B，再从 A 拉绳到 X。'],
+['货物从 A 叠到 D，下面的箱子还抽不动。','把最顶上的箱子拖到右侧甲板，直到货堆清空。'],
+['列车按到达时间发车，不能按号码插队。','从左端逐辆把车厢拖到绿色发车区。'],
+['这片树冠按层编号，根在一号位置。','从根出发，沿树枝拖出左、右、左的路线。'],
+['甲乙两船都按编号装好了货物。','每次只能拉出一条船的第一箱，把更小的那箱送进中间码头。'],
+['一封写着 E 的信夹在三段档案中。','拖灯光照向段尾，找到能覆盖 E 的第一段，再照亮 E。'],
+['港里有四十个桶。两封信碰巧可能要去同一个地方。','拖动投递口对准员工号除以 40 的余数，松手投递。'],
+['评委还看得见答题者的身份，测试可不公平。','把帘幕拉下遮住身份，再把信封送到电台，最后送回评委。'],
+['星雾里藏着一张小动物的脸。','来回擦亮画面，显出边缘，再把取景框拖到目标脸上。'],
+['星盘的轨道错位了，右下方应该是空格。','把邻近星块滑进空格，让数字按 1 至 8 排好。'],
+['遗迹里的磁带机还在转，读写头却不听使唤。','遇到 0 向右划写 1 并前进，遇到 1 向下划停机。'],
+['预言机说自己永远不会猜错。我们来构造反例。','把预测接到相反行为的插口，再试另一种预测。'],
+['赛场上四辆车的速度都受输入规模影响。','拖动下方滑杆增大 n，再将两台多项式引擎拖进检修区。']];
+
+const board6=$('game'),screen6=board6.getContext('2d'),W6=810,H6=458,base6=document.createElement('canvas');base6.width=W6;base6.height=H6;
+let c=base6.getContext('2d'),ink='#081925',seed6=719,t6=0,face6=1;
+function rand6(n){seed6=seed6*16807%2147483647;return seed6%n}
+function r(x,y,w,h,k){c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,d,k){for(let j=-d;j<=d;j++){let z=Math.floor(Math.sqrt(d*d-j*j));r(x-z,y+j,z*2+1,1,k)}}
+function tile(x,y,w,h,k,e='#0c1a22',hi='#ffffff30'){r(x-1,y+1,w+2,h+2,e);r(x+1,y-1,w-2,h+5,e);r(x,y,w,h,k);r(x+1,y,w-2,2,hi);r(x,y+1,2,h-2,hi);r(x+1,y+h-2,w-1,2,'#03141a66')}
+function trace6(path,k,w=1){c.beginPath();c.lineJoin='bevel';c.lineWidth=w;c.strokeStyle=k;for(let [x,y] of path)c.lineTo(x+.5,y+.5);c.stroke()}
+function print6(txt,x,y,size=8,col='#a1ddd0'){c.fillStyle=col;c.font='bold '+size+'px Consolas,monospace';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x,y)}
+function screw(x,y,d=4){dot(x,y,d+2,'#071822');dot(x,y,d,'#789394');dot(x-1,y-1,d-1,'#cbdbce');r(x-d+1,y-1,d*2-2,2,ink);r(x-1,y-d+1,2,d*2-2,ink)}
+function cap(x,y,d=6){dot(x+2,y+5,d+1,'#031821');r(x-d,y,2*d+1,6,'#122334');dot(x,y,d+1,'#0a1c23');dot(x,y,d,'#6a888d');dot(x,y-1,d-1,'#a4c1bb');r(x-2,y-3,1,5,'#e7f5d4');r(x+1,y-3,2,6,'#4e6d73')}
+function chip6(x,y,w,h,k='#213949'){for(let j=4;j<w-2;j+=5)for(let b of [-4,h-1])r(x+j,y+b,2,6,'#d7c490');for(let j=3;j<h-2;j+=5)for(let b of [-4,w-1])r(x+b,y+j,5,2,'#c2c3a0');tile(x,y,w,h,k,ink,'#446071');r(x+3,y+3,3,3,'#93a0a4')}
+function diode(x,y,k){r(x-2,y-1,9,5,ink);r(x,y,5,3,k);r(x+1,y,2,1,'white')}
+const amber='#ffd15c',lime='#7dfbbd',cyan='#6eeaff',lav='#c5a3ff',snow='#e5f4df';
+const nodes6=[
+[151,275,'键盘','I/O',[3],'输入设备把操作数写入内存。'],
+[401,133,'内存','RAM',[4,13,14,15,16,17],'在地址中存放程序和数据，检查不同组织方式。'],
+[401,275,'处理器','CPU',[5,8,9,10],'取出程序，执行运算并写回结果。'],
+[661,275,'系统终端','OS',[6,7],'操作系统管理文件写入和处理器时间。'],
+[661,420,'固态硬盘','SSD',[18,19,20],'持久化结果，组织文件和索引。'],
+[151,133,'逻辑单元','ALU',[0,1,2],'用逻辑门构造加法，检查比特编码。'],
+[661,133,'图形卡','GPU',[22,23,21],'图像实验在这里运行。其他 AI 任务是软件模拟。'],
+[401,420,'开发终端','DEV',[12,11],'把加法源码编译为教学指令。'],
+[151,420,'调试器','DBG',[24,25,26],'用纸带机研究程序的能力和边界。']
+].map(([x,y,name,code,ids,info],i)=>({x,y,name,code,ids,info,i}));
+const col6=[45,151,266,401,536,661,764],row6=[133,275,420],xs6=[45,266,536,764];
+function build6(){seed6=801;c=base6.getContext('2d');r(0,0,W6,H6,'#0d433f');
+for(let y=0;y<H6;y+=4)for(let x=0;x<W6;x+=4)r(x,y,4,4,['#073d3e','#0a4441','#0c4845','#0c4342','#0b4140'][rand6(5)]);
+for(let j=0;j<470;j++){let x=rand6(810),y=rand6(460),u=rand6(2)?1:-1,k=rand6(2)?1:-1,L=rand6(58)+12;for(let a=0;a<1+rand6(4);a++){let Y=y+4*a;trace6([[x,Y],[x+L*u,Y],[x+(L+10)*u,Y+k*10],[x+(L+30)*u,Y+k*10]],['#1e6258','#1a5b54','#0a3637','#28705d'][rand6(4)]);dot(x,Y,1,'#478471')}}
+for(let i=0;i<4;i++){let d=4+i*3;trace6([[d,d],[810-d,d],[810-d,458-d],[d,458-d],[d,d]],i===0?'#c79147':'#24675b',i===0?3:1)}
+for(let x of [20,790])for(let y of [20,438])screw(x,y,8);
+for(let j=0;j<145;j++){let x=rand6(800),y=rand6(438);if(row6.some(z=>Math.abs(y-z)<25)||xs6.some(z=>Math.abs(x-z)<24))continue;
+let k=rand6(4);if(!k)chip6(x-10,y-5,20,11);else if(k===1)cap(x,y,4);else for(let u=0;u<3;u++){r(x,y+4*u,9,2,'#acac8c');r(x+2,y+4*u,5,2,'#26353c')}}
+for(let j=0;j<37;j++){r(14,42+10*j,9,6,'#d39c48');r(15,42+10*j,7,2,'#ffe198');r(785,42+10*j,9,6,'#e1aa4e')}
+for(let j=0;j<40;j++){let x=298+5*j;r(x,440,4,16,'#d39744');r(x,442,3,13,'#f4d475')}
+for(let x of xs6)for(let k of [-12,-9,9,12])trace6([[x+k,18],[x+k,438]],'#9b8952');
+for(let y of row6)for(let k of [-12,-9,9,12])trace6([[34,y+k],[775,y+k]],'#ad9652');
+for(let [w,k] of [[15,'#071f29'],[12,'#407f70'],[10,'#13424a'],[5,'#276560'],[1,'#62b49c']]){
+for(let x of xs6)trace6([[x,133],[x,420]],k,w);for(let y of row6)trace6([[45,y],[764,y]],k,w)}
+for(let y of row6)for(let x of col6){dot(x,y,9,ink);dot(x,y,7,'#b99852');dot(x,y,5,'#305855');dot(x,y,2,'#ffdc85')}
+for(let node of nodes6){let {x,y,i}=node;
+c.save();c.translate(x,y-62);
+r(-62,24,128,8,'#061c2766');r(-59,31,120,4,'#03172277');
+for(let z=-2;z<=2;z++)r(z*5,27,2,27,'#b79658');
+for(let side of [-1,1]){cap(side*(i===2?76:79),-15,6);cap(side*(i===2?76:79),4,6);diode(side*76-2,26,'#50c795')}
+if(i===0){tile(-63,-29,126,58,'#63859a');tile(-61,-32,122,57,'#bed3ce',ink,'#e7ffdf');
+for(let row=0;row<4;row++)for(let j=0;j<11;j++){let X=-55+j*10,Y=-25+row*10;tile(X,Y,8,7,j===10&&row>1?'#f69542':j===0&&!row?'#f66957':'#233e55');r(X+3,Y+2,2,2,'#a6dccf')}
+for(let j=0;j<5;j++)tile([-55,-41,-26,25,40][j],15,[12,12,49,12,13][j],6,j===2?'#3f7484':'#244355')}
+if(i===1){for(let y of [-32,2]){tile(-67,y,134,28,'#152532');tile(-61,y-2,122,26,'#38a073');for(let k=0;k<7;k++){tile(-57+k*17,y+1,14,16,'#1b3446');r(-55+k*17,y+3,8,2,'#496375')}for(let k=0;k<38;k++)r(-56+k*3,y+20,2,5,amber);for(let j of [-67,61])tile(j,y+1,6,20,'#d1ded4')}}
+if(i===2){for(let s of [-1,1])for(let k=-44;k<=44;k+=5){r(k,34*s-5,2,15,'#ffd067');r(51*s-5,k*.76,14,2,'#ffd067')}
+tile(-55,-38,110,79,'#738a9e');tile(-51,-41,102,77,'#b5d3d6');tile(-44,-36,88,67,'#3e5f77');tile(-39,-31,78,57,'#163044');
+for(let j of [-1,1])for(let k of [-1,1])screw(j*49,k*32-2,3);
+for(let j=0;j<4;j++)for(let k=0;k<3;k++)tile(-34+j*18,-26+k*16,15,13,'#286779',ink,'#4ea497');tile(-23,-14,46,24,'#112c46');print6('CPU',0,-2,15,cyan)}
+if(i===3){tile(-24,22,48,9,'#909fac');r(-10,8,20,19,'#738a93');tile(-53,-37,106,57,'#99acb1');tile(-48,-33,96,46,'#071c2b');print6('> SYSTEM',-10,-21,10,lime);diode(35,15,lime)}
+if(i===4){tile(-63,-25,126,52,'#638694');tile(-60,-28,120,50,'#203745');for(let j=0;j<4;j++){tile(-55+19*j,-23,15,38,'#0c2432');r(-53+19*j,-19,10,2,'#487277')}tile(23,-22,30,37,'#8bc7ae');print6('SSD',38,-9,10,ink);for(let j=0;j<9;j++)r(26+3*j,1,1,9,ink);for(let j=0;j<8;j++)r(59,j*5-20,9,3,amber)}
+if(i===5){chip6(-42,-28,84,55,'#265563');for(let u of [-26,26]){r(u,-19,3,33,'#5fbda2');for(let j=0;j<4;j++)r(u-5,j*10-19,12,3,'#78d299')}tile(-18,-17,36,30,'#183543');print6('ALU',0,-3,12,sun)}
+if(i===6){tile(-65,-30,130,57,'#314256');for(let u=-60;u<63;u+=5)r(u,-25,3,47,'#718599');for(let u of [-32,32]){dot(u,-2,25,ink);dot(u,-2,22,'#18313d')}for(let j=0;j<23;j++)r(-56+j*5,25,4,7,amber)}
+if(i===7){tile(-55,-33,110,63,'#788ca5');tile(-51,-30,102,56,'#152642');for(let j=0;j<6;j++){let x=-44+(j%3)*6;r(x,j*7-23,20,3,lav);r(x+24,j*7-23,12+(j%3)*8,3,j%2?lime:amber)}print6('{ }',31,0,17,ice)}
+if(i===8){tile(-54,-28,108,57,'#887699');tile(-50,-24,100,45,'#291f44');for(let j=0;j<9;j++)tile(-45+10*j,-9,8,15,j%3===0?'#a382cf':'#eed9a9');r(-3,-16,6,31,ember);print6('READ    WRITE',0,-18,7,snow)}
+c.restore()}
+for(let j of [81,217,305,490,574,709])for(let y of [178,318]){for(let k=0;k<4;k++){r(j-6+3*k,y,2,6,'#b6ac74');r(j-6+3*k,y+1,2,3,ink)}}
+c=screen6}
+
+const me6={x:223,y:275},keys=new Set();let route6=[],arrive6=null,view6={},flash6=null,trail6=[],loot6=[],focused6=null,combo6=0,beep6=0,old6=0,planned6=null;
+const near6=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp6=(x,a,b)=>Math.max(a,Math.min(b,x));
+function spot6(x,y){let best=Infinity,ret;
+function trySpot(u,v){let d=(u-x)**2+(v-y)**2;if(d<best){ret={x:u,y:v};best=d}}
+for(let X of xs6)trySpot(X,clamp6(y,133,420));for(let Y of row6)trySpot(clamp6(x,45,764),Y);return ret}
+function path6(a,b){
+let options=[],ys=row6,vs=xs6;
+function add(...ps){let p=[a,...ps,b].filter((v,j,l)=>!j||near6(v,l[j-1])>.01),d=0;for(let i=1;i<p.length;i++){let m=p[i-1],n=p[i];if(!((m.x===n.x&&vs.includes(n.x))||(m.y===n.y&&ys.includes(n.y))))return;d+=near6(m,n)}options.push({p,d})}
+add();for(let x of vs)add({x,y:a.y},{x,y:b.y});for(let y of ys)add({y,x:a.x},{y,x:b.x});
+for(let y of ys)for(let x of vs){add({x,y:a.y},{x,y},{x:b.x,y});add({x:a.x,y},{x,y},{x,y:b.y})}
+return options.sort((a,b)=>a.d-b.d)[0]?.p||[a]}
+function along6(path,ratio){let full=path.slice(1).reduce((d,v,i)=>d+near6(path[i],v),0)*ratio;for(let j=1;j<path.length;j++){let a=path[j-1],b=path[j],d=near6(a,b);if(full<=d)return {x:a.x+(b.x-a.x)*full/d,y:a.y+(b.y-a.y)*full/d};full-=d}return path.at(-1)}
+function travel6(i,id=null){land7.exit();if(pop.open)pop.close();keys.clear();flash6=null;let p=nodes6[i];route6=path6({...me6},p).slice(1);arrive6=i;planned6=id;if(!route6.length)land6()}
+function land6(){let i=arrive6,j=planned6;arrive6=planned6=null;if(i!==null&&near6(me6,nodes6[i])<6){store6();if(j!==null)enter5(j);else dock6(i)}}
+function follow6(){if(zone7>=0)return land7.track();let n=target6();if(n!==null)travel6(n);else mapBook6()}
+function closest6(){return nodes6.find(n=>near6(me6,n)<=23)}
+function interact6(){if(zone7>=0)return land7.interact();let n=closest6();if(n)dock6(n.i);else follow6()}
+function boardKey6(e){let k=keyOf(e);if(pop.open)return;
+if(!st.hidden){if(k==='escape')back6();return}
+if('wasd'.split('').includes(k)){dest=null;keys.add(k);arrive6=planned6=null;route6=[];flash6=null;e.preventDefault()}
+if(!e.repeat&&k==='e')interact6();if(!e.repeat&&k==='m')mapBook6();if(k==='escape'){land7.exit();route6=[];arrive6=null;flash6=null}}
+function manual6(speed){
+let k=[...keys].at(-1),dx=k==='a'?-1:k==='d'?1:0,dy=k==='s'?1:k==='w'?-1:0;
+if(!k)return;
+let list=dx?row6:xs6,prop=dx?'y':'x',v=me6[prop],target=list.reduce((a,b)=>Math.abs(v-a)<Math.abs(v-b)?a:b);
+if(Math.abs(target-v)>12){let cur=dx?me6.y:me6.x,sign=dx?1:1;let dirs=[...keys];if(dx&&dirs.includes('w')||!dx&&dirs.includes('a'))sign=-1;else if(!(dx&&dirs.includes('s')||!dx&&dirs.includes('d')))sign=Math.sign(target-v);me6[prop]=clamp6(cur+sign*speed,list[0],list.at(-1));return}
+me6[prop]=target;if(dx){face6=dx;me6.x=clamp6(me6.x+dx*speed,45,764)}else me6.y=clamp6(me6.y+dy*speed,133,420)}
+function update6(dt){
+let speed=dt*(156+S.gear[0]*26);if(keys.size)manual6(speed);
+while(route6.length&&speed>0){let end=route6[0],d=near6(me6,end),v=Math.min(speed,d);if(end.x!==me6.x)face6=Math.sign(end.x-me6.x);
+if(v===d){me6.x=end.x;me6.y=end.y;route6.shift();if(!route6.length&&arrive6!==null)land6()}
+else{me6.x+=(end.x-me6.x)*v/d;me6.y+=(end.y-me6.y)*v/d}speed-=v}
+for(let z of loot6)if(!z.got&&near6(z,me6)<14){z.got=true;S.coins++;combo6++;tone(640+100*combo6);save();say6('拾取信号碎片　+'+combo6+' 金币',770)}
+}
+function resize6(){if(zone7>=0)return land7.resize();let w=board6.clientWidth,h=board6.clientHeight,ratio=Math.min(devicePixelRatio,2);board6.width=Math.round(w*ratio);board6.height=Math.round(h*ratio);view6={w,h,ratio,scale:Math.max(Math.min(w/774,h/455),Math.min(w/435,h/342,1.04),.91)}}
+function pointer6(e){if(zone7>=0)return land7.pointer(e);let b=board6.getBoundingClientRect(),{scale,x,y}=view6,u=(e.clientX-b.left-x)/scale,v=(e.clientY-b.top-y)/scale;
+let a=nodes6.find(p=>Math.abs(u-p.x)<71&&v>p.y-115&&v<p.y+13);if(a)return travel6(a.i);
+arrive6=planned6=null;flash6=null;route6=path6({...me6},spot6(u,v)).slice(1)}
+function routeInk6(path,color,weight=2){trace6(path.map(p=>[p.x,p.y]),color,weight)}
+function tag6(){let node=nodes6.map(n=>'<button class="marker6" onclick="travel6('+n.i+')" id="tag6_'+n.i+'"></button>').join('');$('tags6').innerHTML=node}
+function draw6(ms){
+requestAnimationFrame(draw6);let dt=Math.min(.045,(ms-old6)/1000);old6=ms;t6=ms/1000;t=t6;
+if(!st.hidden&&ms-clock7>32){clock7=ms;paint7()}if(!st.hidden||pop.open){if(pop.open&&$('fieldV4'))renderFight(dt);return}
+if(zone7>=0)return land7.draw(dt);update6(dt);
+let {w,h,ratio,scale}=view6;if(!w||!h)return;let jump=flash6?Math.min(1,(ms-flash6.time)/flash6.len):0;
+let packet=flash6?along6(flash6.path,jump):null,cam=packet||me6;
+let ox=w>=810*scale?(w-810*scale)/2:clamp6(w/2-cam.x*scale,w-810*scale,0),oy=h>=458*scale?(h-458*scale)/2:clamp6(h*.6-cam.y*scale,h-458*scale,0);
+view6.x=ox;view6.y=oy;c=screen6;c.setTransform(ratio,0,0,ratio,0,0);c.imageSmoothingEnabled=false;r(0,0,w,h,'#092d31');
+for(let i=0;i<h;i+=12)r(0,i,w,1,'#174345');
+c.save();c.translate(ox,oy);c.scale(scale,scale);c.drawImage(base6,0,0);
+for(let s of [629,693]){c.save();c.translate(s,69);c.rotate(t6*(S.done.some(i=>[22,21,23].includes(i))?6:2));for(let j=0;j<8;j++){c.rotate(Math.PI/4);c.beginPath();c.moveTo(0,-4);c.quadraticCurveTo(1,-16,10,-18);c.lineTo(15,-12);c.lineTo(3,1);c.fillStyle='#66849b';c.fill();r(9,-15,4,2,cyan)}dot(0,0,7,ink);dot(0,0,4,'#92b4bd');c.restore()}
+let p=target6();
+for(let n of nodes6){let u=n.x,v=n.y-62,done=n.ids.every(i=>S.done.includes(i)),power=S.done.some(i=>n.ids.includes(i)),active=n.i===p;
+let el=$('tag6_'+n.i),posX=ox+u*scale,posY=oy+(v-41)*scale;
+el.style.left=posX+'px';el.style.top=Math.max(25,posY)+'px';el.hidden=posX<-30||posX>w+30||posY< -60||posY>h;
+let style='marker6'+(active?' target6':done?' done6':'');if(el.className!==style)el.className=style;
+let name=(active?'◆ ':done?'✓ ':'')+n.name+'<small>'+n.code+'</small>';if(el.dataset.key!==name){el.dataset.key=name;el.innerHTML=name}
+if(active||power){let k=active?amber:lime;diode(u+71,v+25,k);dot(u,n.y,4,k);if(active){let b=Math.round(Math.sin(t6*5)*2);for(let j=0;j<5;j++)r(u-6+j,n.y-17+j+b,13-j*2,1,k);c.strokeStyle=k;c.lineWidth=1.5;c.beginPath();c.arc(u,n.y,11+Math.sin(t6*4)*2,0,7);c.stroke()}}
+}
+print6(B6.file==null?'$ _':'$ '+B6.file+' saved',655,211,10,lime);
+if(B6.result!=null)print6('= '+B6.result,401,227,9,amber);
+if(B6.pair)for(let j=0;j<2;j++)print6(String(B6.pair[j]),401,55+j*34,10,amber);
+if(B6.file!=null)print6(String(B6.file),699,361,8,ice);
+for(let i=0;i<10;i++){let z=(t6*34+i*89)%720;r(45+z,row6[i%3]-1,5,2,'#a4efca')}
+if(trail6.length)routeInk6(trail6,'#52efbd',2);
+if(route6.length){c.setLineDash([4,5]);c.lineDashOffset=-ms/42;routeInk6([me6,...route6],amber,3);c.setLineDash([])}
+for(let z of loot6)if(!z.got){let y=z.y+Math.sin(t6*4+z.x)*2;dot(z.x,y,6,ink);dot(z.x,y,4,amber);r(z.x-1,y-2,2,5,'#fff7af')}
+let px=Math.round(me6.x),py=Math.round(me6.y),b=Math.round(Math.sin(t6*(keys.size||route6.length?19:3))*(route6.length||keys.size?2:1));
+c.fillStyle='#06192899';c.beginPath();c.ellipse(px,py,15,5,0,0,7);c.fill();r(px-9,py-6,7,6+Math.min(b,0),ink);r(px+2,py-6,7,6-Math.max(b,0),ink);stamp(hero,px-15,py-34+b,2,face6<0);scarf7(px-8,py-13+b,2);
+if(S.gear[1]){r(px+14,py-25+b,3,20,cyan);r(px+10,py-11+b,11,3,amber)}
+if(packet){for(let j=0;j<6;j++){let z=along6(flash6.path,Math.max(0,jump-j*.022));dot(z.x,z.y,7-j,'#bcfff1')};dot(packet.x,packet.y,5,amber);let txt=flash6.label,d=Math.max(46,txt.length*8+14),X=clamp6(packet.x,60,748);tile(X-d/2,packet.y-46,d,19,'#142838',amber);print6(txt,X,packet.y-36,10,amber);if(jump===1){say6(flash6.end);flash6=null}}
+c.restore();if(w<610&&h>550){let mw=Math.min(170,w*.41),mh=mw*.565,tx=w-mw-12,ty=h-mh-15;c.drawImage(base6,tx,ty,mw,mh);c.strokeStyle='#77ccb9';c.strokeRect(tx,ty,mw,mh);for(let n of nodes6){dot(tx+n.x*mw/810,ty+n.y*mh/458,n.i===p?4:2,n.i===p?amber:'#f7eab6')}dot(tx+me6.x*mw/810,ty+me6.y*mh/458,4,cyan);textAt('主板定位',tx+mw/2,ty-10,12,ice);textAt('沿线路移动 · 点击芯片互动',w/2,Math.max(16,oy/2),14,ice)}let label=arrive6!==null?'寻路中…':closest6()?'E · '+closest6().code:'追踪目标';if($('engage6').textContent!==label)$('engage6').textContent=label}
+
+let t=0,dest=null;const boardSave6='bitQuest-Mainboard1',B6={phase:0,history:[],traces:{},loc:null,file:null,result:null,pair:null,prog:[],verified:false,runs:0};
+try{Object.assign(B6,JSON.parse(localStorage.getItem(boardSave6)||'{}'))}catch{}
+const main6=[3,4,5,6,-1],names6=['输入一组加数','把程序装入内存','让 CPU 执行指令','将结果写入文件','从硬盘读回结果'];
+let notify6=0,pending6=null,session6={},noticeTimer6;
+const owner6=i=>nodes6.find(n=>n.ids.includes(i)),primary6=i=>main6.slice(0,4).includes(i);
+function store6(){B6.loc={...me6};try{localStorage.setItem(boardSave6,JSON.stringify(B6))}catch{say6('此浏览器无法保存主板状态')}}
+function target6(){if(B6.phase<5)return B6.phase;let open=order5.find(i=>!S.done.includes(i));return open===undefined?8:owner6(open).i}
+function say6(txt,len=2700){$('feed6').textContent=txt;$('feed6').style.opacity=1;clearTimeout(noticeTimer6);noticeTimer6=setTimeout(()=>$('feed6').style.opacity=0,len)}
+function toast(s){say6(s)}
+function hud(){if(zone7>=0){$('score6').textContent='实验 '+S.done.length+'/27';$('cash6').textContent='🪙 '+S.coins;land7.refresh();return}
+let j=target6(),p=B6.phase;
+$('score6').textContent='实验 '+S.done.length+'/27';$('cash6').textContent='🪙 '+S.coins;
+$('objective6').innerHTML='<span>◆</span><span>'+(p<5?'主线 '+(p+1)+'/5　'+names6[p]:S.done.length<27?'拓展探索 · '+nodes6[j].name:'主板全通 · 终焉魔王')+'<small>'+(j==null?'打开主板图':nodes6[j].code+'　点击自动寻路 ›')+'</small></span>';
+$('signal6').innerHTML='<b class="light6">总线　</b>'+(B6.history.at(-1)||'等待键盘输入')+'<small>'+(p===0?'跟随小兔，沿主板线路完成一次加法。':p===1?'RAM[10] = '+B6.pair[0]+'　 RAM[11] = '+B6.pair[1]:p===2?'RAM[00–03]　LOAD → ADD → STORE → HALT':p===3?'RAM[12] = '+B6.result+'　尚未写入磁盘':p===4?'已写入 /home/result.txt，走到 SSD 核对。':'已验证 '+B6.pair.join(' + ')+' = '+B6.result+'　·　可重回键盘运行新一轮')+'</small>'}
+function dispatch6(src,dst,label,msg,bonus=true,via=null){land7.exit();
+trail6=via===null?path6(nodes6[src],nodes6[dst]):[...path6(nodes6[src],nodes6[via]),...path6(nodes6[via],nodes6[dst]).slice(1)];
+if(trail6.length>1)flash6={path:trail6,label,time:performance.now(),len:via===null?1950:3100,end:msg};
+combo6=0;loot6=bonus&&trail6.length>1?[.24,.52,.78].map(k=>along6(trail6,k)):[];
+B6.history.push(msg);B6.history=B6.history.slice(-18);store6();hud();tone(790)}
+function read6(j){
+let m=B6,xy=m.pair?.join(' + ')||'未输入';
+return [
+'键盘缓冲区　'+xy,
+'RAM[10,11]　'+(m.pair?.join('，')||'空')+'<br>RAM[00–03]　'+(m.prog.join(' → ')||'等待装载')+'<br>RAM[12]　'+(m.result??'未写回'),
+'PC　'+(m.result!=null?'04　HALT':'00')+'　·　ACC　'+(m.result??'—')+'<br>程序　'+(m.prog.join(' → ')||'等待 RAM'),
+'申请保存　'+(m.result??'等待 CPU')+'<br>文件状态　'+(m.phase>=4?'已提交写入':'尚未提交'),
+'/home/result.txt　'+(m.file??'尚无文件')+(m.file!==null&&m.phase<4?'　·　上一轮文件':''),
+'算术逻辑单元　'+(m.result!=null?xy+' = '+m.result:'等待运算'),
+'图像缓冲区　'+(m.traces[22]||'未处理'),
+'编译输出　'+(m.traces[12]||'未编译'),
+'指令跟踪　'+(m.traces[24]||'等待纸带输入')
+][j]}
+function compiled6(){if(!B6.source)return;B6.pair=B6.source;B6.source=null;B6.prog=[];B6.phase=1;B6.result=null;B6.verified=false;B6.inbox={1:'已载入编译后的操作数 '+B6.pair.join(' + ')};B6.history.push(B6.inbox[1]);hud();store6();enter5(4)}
+function verify6(){
+if(B6.phase!==4||B6.file!==B6.result)return;B6.phase=5;B6.verified=true;S.coins+=B6.runs?0:20;B6.runs++;
+save();let msg='SSD → OS　已读回 '+B6.file+'，与 RAM[12] 一致';B6.history.push(msg);store6();hud();
+show('读取成功 · 数据闭环','<div class="bus6">键盘　'+B6.pair.join(' + ')+'<br>内存　'+B6.prog.join(' → ')+'<br>CPU　ACC = '+B6.result+'<br>系统　write('+B6.result+')<br>硬盘　result.txt → '+B6.file+'</div><p>本轮写入的数据已保存。开始新一轮时，旧文件会保留到下一次写入。</p>'+(B6.runs===1?'<p>首次完成主线，获得 20 金币。</p>':'')+'<div class="actions">'+btn('继续探索','closePop();dispatch6(4,3,String(B6.file),"SSD → OS　读取完成",false)','primary')+btn('回键盘再试','travel6(0)')+'</div>')}
+function inspect6(){show('主板数据流','<div class="bus6">'+[0,1,2,3,4].map(i=>read6(i)).join('<br>')+'</div><h3>最近传输</h3>'+(B6.history.length?B6.history.slice(-7).reverse().map(s=>'<p>'+s+'</p>').join(''):'先去键盘写入第一组数据。')+btn('追踪目标','follow6()','primary'))}
+function mapBook6(){if(zone7>=0)return land7.book();boardBook7()}function boardBook7(){show('主板图 · 点击设备寻路','<canvas id="atlas6" width="810" height="458" style="width:100%;border-radius:9px"></canvas><div class="tiles">'+nodes6.map(n=>btn(n.name+'<small>'+n.code+'　'+n.ids.filter(i=>S.done.includes(i)).length+'/'+n.ids.length+'</small>','travel6('+n.i+')',target6()===n.i?'accent':'')).join('')+'</div><div class="actions">'+btn('学习记录','log5()')+btn('声音 '+(muted?'关':'开'),'muted=!muted;tone();mapBook6()')+(S.done.length===27&&B6.phase===5?btn('终局试炼','travel6(8)','primary'):'')+'</div>');
+let old=c;c=$('atlas6').getContext('2d');c.drawImage(base6,0,0);for(let n of nodes6){tile(n.x-55,n.y-81,110,34,ink);print6(n.code,n.x,n.y-64,21,n.i===target6()?amber:ice)}stamp(hero,me6.x-21,me6.y-43,3);c=old}
+function tips6(){show('主板探险指南','<p>用方向键或 WASD 沿发光线路移动。到设备前按 E 互动，也可以点击设备自动走过去。经过金色圆点时可以转向。按 M 查看主板图。</p><p>从键盘开始，依次前往内存、CPU、系统终端和硬盘。传输时跟着光点走，拾取金色信号碎片。下方「数据流」可随时核对运行状态。</p><p>9 个设备通往不同地区。在区域内自由行走，点小地图上的标记或左上角任务可寻路。按 Esc 退回主板。终端代表运行中的软件，主板布局和指令是教学模型。文件只写入浏览器模拟磁盘，不会更改真实系统。</p><p>「围巾」开启可选支线。九台织机共享同一个字节，做完可穿戴自己设计的围巾。完成主线与全部实验后，前往调试器挑战魔王。金币可以在协会升级装备。</p>'+btn('知道了','closePop()','primary'))}
+function log5(){show('学习记录　'+S.done.length+'/27',route5.map(([s,...ids])=>'<details><summary>'+s+'　'+ids.filter(i=>S.done.includes(i)).length+'/'+ids.length+'</summary>'+ids.map(i=>'<p><b>'+quests[i].name+'</b>　'+lessons5[i][4]+'</p>'+btn('前往'+owner6(i).name,'travel6('+owner6(i).i+')')).join('')+'</details>').join(''))}
+
+const sun='#ffdc74',mint='#68f7cd',ice='#dff8ff',night='#151d37',ember='#ff785f';
+function textAt(s,x,y,size=14,color=ice,back=true){c.save();c.textAlign='center';c.textBaseline='middle';c.font='900 '+size+'px "Microsoft YaHei", sans-serif';if(back){c.lineWidth=3;c.lineJoin='round';c.strokeStyle='#121d35';c.strokeText(s,x,y)}c.fillStyle=color;c.fillText(s,x,y);c.restore()}
+function stroke(x,y,X,Y,k,w=3){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=k;c.lineWidth=w;c.stroke()}
+function box(x,y,w,h,k=night,line='#6787ac'){rect(x-w/2-2,y-h/2-2,w+4,h+6,night);rect(x-w/2,y-h/2,w,h,line);rect(x-w/2+2,y-h/2+2,w-4,h-4,k);rect(x-w/2+3,y-h/2+3,w-6,2,'#ffffff30')}
+function wheel(x,y,r,a,k=sun){c.save();c.translate(x,y);c.rotate(a);for(let j=0;j<12;j++){c.rotate(Math.PI/6);rect(-r*.13,-r-4,r*.26,8,k)}oval(0,0,r,r,night);oval(0,0,r-2,r-2,k);oval(0,0,r-7,r-7,'#41354a');for(let j=0;j<6;j++){c.rotate(Math.PI/3);rect(-2,0,4,r-3,k)}oval(0,0,6,6,night);rect(-2,-2,5,5,ice);c.restore()}
+function crate(x,y,s,k=sun,w=46,h=38){box(x,y,w,h,'#9a4f30','#e59951');stroke(x-w/2+3,y-h/2+3,x+w/2-3,y+h/2-3,'#d38a50',4);stroke(x+w/2-3,y-h/2+3,x-w/2+3,y+h/2-3,'#d38a50',4);textAt(s,x,y,16,k)}
+function orb(x,y,k,r=8){oval(x,y,r+4,r+4,k+'35');oval(x,y,r+1,r+1,night);oval(x,y,r,r,k);rect(x-3,y-4,4,3,ice)}
+function sign(x,y,s,w=90,k=sun){box(x,y,w,34,'#22314b',k);textAt(s,x,y+1,14,k)}
+function sceneArt(r){
+let layer=document.createElement('canvas');layer.width=600;layer.height=340;c=layer.getContext('2d');let pal=[['#428dc0','#fce995','#336b59','#82c951'],['#341f46','#e47635','#392e45','#fc9e41'],['#344080','#99e2fa','#4d789e','#e7ffff'],['#8e4164','#ffc475','#a14631','#e79a45'],['#6665b8','#f8bbce','#395c64','#9bdc97'],['#178dc0','#ffde8c','#196997','#ffc46b'],['#232c63','#ed8562','#28395d','#a96c46'],['#0b0b32','#783d9b','#2f2564','#bd82fd'],['#152637','#5caba5','#274458','#8cb4a5']][r];
+let gr=c.createLinearGradient(0,0,0,280);gr.addColorStop(0,pal[0]);gr.addColorStop(1,pal[1]);rect(0,0,600,340,gr);oval(485,73,39,39,'#ffecae50');oval(485,73,31,31,'#fff4bc');
+let rng=9814+r,rand=n=>(rng=rng*16807%2147483647)%n;
+for(let j=0;j<98;j++){let x=rand(600),y=rand(134);if([7,8,6,2].includes(r))rect(x,y,2,2,'#ffffffcc');else if(j<12){rect(x-30,y,86,7,'#fffbe477');rect(x-16,y-7,56,7,'#fffbe477');rect(x-5,y-16,22,9,'#fffbe477')}}
+for(let z=0;z<3;z++)for(let x=0;x<600;x+=3){let h=130+z*47+Math.round(28*Math.sin(x*.022+z)+17*Math.sin(x*.053+z));rect(x,h,3,300-h,pal[2]+['44','88','cc'][z]);if(r===2&&z===0)rect(x,h,3,12,'#ffffff99')}
+if([0,2,3,4].includes(r))for(let j=0;j<58;j++){let x=rand(600),y=174+rand(100);rect(x-4,y-37,9,78,'#573a42');if(r===2){for(let i=0;i<3;i++)for(let k=0;k<24;k++)rect(x-k,y-85+i*18+k,k*2+1,1,k<17?'#dbf6ff':'#2d5e74')}else for(let k=0;k<6;k++){let X=x+rand(32)-16,Y=y-40-rand(23);oval(X,Y,20,16,pal[2]);oval(X,Y-7,18,12,[ '#62a949','','','#eb6b35','#ef8dad'][r])}}
+if(r===0){rect(28,70,30,155,night);rect(32,75,22,142,'#f4e8b9');rect(26,52,33,25,night);rect(30,56,25,17,sun);rect(21,45,42,9,ember)}
+if(r===1){for(let i=0;i<14;i++){let x=i*48,y=45+rand(130);box(x,y+106,34,212,'#54384b','#301f3d');for(let j=0;j<6;j++)rect(x-9,y+j*15+16,18,6,'#ff9d3b')}for(let i=0;i<3;i++){rect(0,35+i*12,600,10,night);rect(0,37+i*12,600,4,'#875154')}}
+if(r===5||r===6){rect(0,158,600,130,r===5?'#2fabc0':'#324e82');for(let i=0;i<500;i++)rect(rand(600),159+rand(126),rand(29)+4,2,'#fff7cb4a');for(let x of [26,480,550]){rect(x,139,50,19,'#59353b');rect(x+20,62,4,80,night);for(let j=0;j<59;j++)rect(x+25,77+j,Math.floor(j*.55),1,'#fff1c0')}if(r===6)for(let x of [45,515]){rect(x,35,14,240,night);rect(x-27,38,105,8,night);stroke(x+5,70,x+65,40,night,5)}}
+if(r===7){for(let j=0;j<3;j++){let x=100+j*199,y=49+rand(140);oval(x,y,29,29,'#a778dc');oval(x-6,y-3,23,23,'#7942af');stroke(x-42,y+8,x+44,y-8,'#e1a4ff',5)}}
+if(r===8)for(let i=0;i<7;i++){let x=14+i*91,y=rand(102)+46;box(x,y+109,34,218,'#456273','#192b45');rect(x-23,y-9,46,13,'#689789');rect(x-10,y,6,209,'#89b5b055');for(let j=0;j<6;j++)rect(x-4,y+20+j*29,10,5,'#66e6d8')}
+rect(0,0,600,286,'#0b132849');rect(0,283,600,57,night);rect(0,286,600,54,pal[2]);rect(0,284,600,9,pal[3]);for(let x=0;x<600;x+=26){rect(x,292,2,48,'#10193480');rect(x+5,298,8,3,'#ffffff40');rect(x+5,318,12,4,'#00000033')}
+c=ctx;return layer}
+function ambience(r,u){for(let i=0;i<26;i++){let x=(i*113+u*12)%600,y=(i*73+u*(r===2?21:8))%260;rect(x+Math.sin(u+i)*6,y,r===3?6:2,3,[sun,ember,ice,'#ff894a','#ffb4da',ice,sun,'#dcb0ff',mint][r])}
+if(r===1||r===8){wheel(12,115,37,u*.5,'#ab775b');wheel(583,193,43,-u*.4,r===8?'#59958f':'#ac6d44')}
+if(r===0){c.beginPath();c.moveTo(42,65);c.lineTo(600,100+Math.sin(u)*78);c.lineTo(600,160+Math.sin(u)*78);c.fillStyle='#fffabd30';c.fill()}
+if(r===5||r===6)for(let j=0;j<20;j++)rect((u*30+j*189)%600,176+j*5,23,2,'#ffffff66')}
+function devices(){
+let a=run,n=a.n,id=Q.id,u=a.time,v=Q.solution.split(','),D=a.drag;
+a.objects=[];a.zones=[];a.guide=talks[id][1];a.next=null;
+function obj(x,y,k,label,w=74,h=38,good=false,draw=true){let o={x,y,k,label,w,h};a.objects.push(o);if(draw)sign(x,y,label,w,good?mint:sun);return o}
+function zone(x,y,k,label,w=86,h=42,draw=true){a.zones.push({x,y,k,label,w,h});if(draw){box(x,y,w,h,'#1a2b42',mint);textAt(label,x,y,14,mint)}}
+function expect(from,to){a.next=[from,to]}
+function order(items,seq,verb,kind){let count=items.length,x=k=>300+(k-(count-1)/2)*123;
+for(let j=0;j<count;j++){let X=x(j),used=seq.slice(0,n).includes(j);if(kind==='gear'){wheel(X,87,31,used?u:0,used?mint:sun);textAt(items[j],X,87,15);if(!used)obj(X,87,j,items[j],86,64,false,false)}else if(!used)obj(X,88,j,items[j],112);if(n>j){if(kind==='gear')wheel(x(j),195,33,u*(j%2?1:-1),mint);else box(x(j),195,112,44,'#2d6069',mint);textAt(items[seq[j]],x(j),195,14)}else if(j===n)zone(x(j),195,j,verb,100,52);else{oval(x(j),195,19,19,night);textAt(j+1,x(j),195,14)}}
+expect(seq[n],n)}
+if(id===0){
+for(let j=0;j<4;j++){let x=100+j*133,lit=a.bits[j]==='1';rect(x-5,97,10,62,night);orb(x,81,lit?mint:'#97a5bd',22);textAt(['00','01','10','11'][j],x,82,17);box(x,139,38,28,night,lit?mint:ice);orb(x,139,lit?mint:ice,6);if(lit)stroke(300,218,x,139,mint,4);else zone(x,126,j,'',78,110,false)}
+obj(300,217,0,'⚡ 电池',108,46);expect(0,a.bits[1]==='0'?1:2);a.guide='XOR · 把电池连向两位输入不同的灯座。'}
+if(id===1||id===7){let x=300,y=145;wheel(x,y,87,a.angle,sun);oval(x,y,70,70,'#1b253b');
+if(id===1){textAt(a.bits,x,y-8,30,mint);textAt(n?'顺时针 +1':'逆时针取反',x,y+23,15);a.guide='把 +3 编成 −3。沿金色齿盘'+(n?'顺时针':'逆时针')+'转过四分之一圈。'}
+else{for(let j=0;j<4;j++){let th=j*Math.PI/2;sign(x+Math.cos(th)*143,y+Math.sin(th)*88,['中断','保存 A','恢复 B','运行 B'][j],86,n>j?mint:sun)}
+textAt(['A 运行','已中断','已存档','B 就绪'][n],x,y,17);a.guide='把分针顺时针转过四个刻度，观察进程的交接。'}
+let theta=id===7?-Math.PI/2+n*Math.PI/2+a.angle:a.angle;stroke(x,y,x+65*Math.cos(theta),y+65*Math.sin(theta),ember,6);orb(x+65*Math.cos(theta),y+65*Math.sin(theta),sun,10);expect(0,0)}
+if(id===2){
+let b=a.bits,exp=parseInt(b.slice(1,4),2)-4,val=(b[0]==='1'?-1:1)*parseInt(b.slice(4),2)*2**exp/16;
+for(let j=0;j<8;j++){let x=85+j*60,on=+b[j],y=on?91:160;box(x,126,25,115,night,'#69849a');rect(x-3,91,6,70,'#777685');obj(x,y,j,b[j],43,40,!!on);textAt(j===0?'符号':j<4?'阶码':'尾数',x,51,13,j<4?sun:ice)}
+sign(300,218,'当前值 '+val+'　目标 2.75',298);let k=[...b].findIndex((x,j)=>x!==Q.solution[j]);expect(k,0);a.guide='上下推拉拨杆，向上为 1，向下为 0。目标是 0 / 110 / 1011。'}
+if(id===3||id===14||id===21||id===25){
+let [xs,seq,labels]=id===3?[[[120,80],[405,190],[208,190],[487,80]],[[0,2],[2,1],[1,3]],['键盘','运算器','主存','屏幕']]:id===14?[[[127,102],[477,102],[302,211]],[[2,1],[0,2]],['A','B','X']]:id===21?[[[132,114],[296,114],[469,114],[294,215]],[[0,1],[3,1],[1,2]],['遮挡帘','匿名电台','评委','答卷']]:[[[138,80],[138,199],[466,80],[466,199]],[[0,3],[1,2]],['预测会停','预测不停','停机','循环']];
+let link=(p,q,k)=>{let [x,y]=xs[p],[X,Y]=xs[q];stroke(x,y,X,Y,night,10);stroke(x,y,X,Y,k,4);orb(x+(X-x)*(u%1),y+(Y-y)*(u%1),ice,5)};
+if(id===14)link(0,1,'#eea760');for(let j=0;j<n;j++)link(...seq[j],mint);
+xs.forEach(([x,y],j)=>{if(id===14){oval(x,y+12,51,19,'#754a43');oval(x,y+6,51,18,'#89c856')}
+if(id===21){wheel(x,y-10,22,u*.7);rect(x-4,y-55,8,30,night)}
+obj(x,y,j,labels[j],94,49);zone(x,y,j,'',105,64,false)});
+a.next=seq[n];if(id===21)a.guide=['拉遮挡帘到电台，遮住双方身份。','把文字答卷送进匿名电台。','将匿名反馈拖给评委。'][n];if(id===25)a.guide='从“'+labels[n]+'”拉线到能推翻预测的行为。';if(id===3)a.guide='从键盘开始拖线，连接主存、运算器、屏幕。'}
+if(id===4||id===6){
+let item=[v[2],v[0],v[3],v[1]][n],x=300+Math.sin(u*.86)*162;
+if(id===4){box(300,126,510,26,'#282338','#cb7e44');for(let j=0;j<15;j++)wheel(57+j*35,126,10,u*3,'#977266')}
+else{for(let j=0;j<2;j++){let x=143+j*314;for(let k of [-69,69]){rect(x+k,147,5,82,night);rect(x+k,148,31,18,ember)}}stroke(x-68,119,x+68,119,'#f4fffe',6)}
+obj(x,89,0,item,169,48);zone(143,207,0,id===4?'硬件架':'外壳',127,57);zone(457,207,1,id===4?'主存':'内核',127,57);expect(0,n%2)}
+if(id===5)order(['执行','取指','译码'],[1,2,0],'装齿轮','gear')
+if(id===8){
+let j=Math.floor(u/1.65)%4;for(let k=0;k<4;k++){let x=124+k*118;orb(x,144,j===k?mint:ice,24);textAt(v[k],x,144,21)}
+rect(65,94,470,6,night);let x=124+j*118;box(x,73,66,39,'#713842',sun);wheel(x-20,94,9,u*2);wheel(x+20,94,9,u*2);stroke(x,94,x,124,mint,5);textAt('探测',x,73,14);
+obj(300,213,j,'拉下刹车 ↓',140);a.scan=j;a.guide='扫描头顺序检查矿石。对准 6 时按空格或下拉刹车。';expect(2,0)}
+if(id===9||id===24){
+if(id===9){let level=Math.min(n,6-n);for(let j=0;j<4;j++){box(310,65+j*49,158,40,'#3b2134',j===level?mint:'#b97e53');textAt('F('+(3-j)+')',310,65+j*49,18)}wheel(126,81,35,u*.4);stroke(164,81,164,65+level*49,sun);obj(164,65+level*49,0,'吊笼');a.guide=n<3?'向下拉吊笼，递归到 F(0)。':'向上拉吊笼，逐层乘回。当前返回值 '+[1,1,2,6][n-3];expect(0,n<3?1:-1)}
+else{box(300,149,485,177,'#473c48','#cbab79');for(let j of [103,497])wheel(j,138,38,u*(n===2?0:1),'#bd9877');rect(148,117,304,52,'#e3ce9c');for(let j=0;j<3;j++){rect(150+100*j,117,3,51,night);textAt(j<n||j===2?1:0,200+j*100,142,23)}let x=200+n*100;obj(x,99,0,'读写头',85,35,true);stroke(x,116,x,126,mint,4);textAt('遇 0 右划改写　遇 1 下划停机',300,211,15);expect(0,n===2?1:2)}}
+if(id===10){let ar=['4321','3421','3241','2341','2314','2134'][n],k=[1,2,1,3,2,1][n];
+for(let j=0;j<4;j++){let x=129+j*114,h=+ar[j]*34;crate(x,216-h/2,ar[j],ice,88,h);if(j===k){rect(x-44,212-h,88,6,sun);obj(x,216-h/2,j,ar[j],100,h+17,false,false)}zone(x,148,j,'',106,175,false)}
+textAt('插入排序　·　已比较 '+n+' 次',300,239,14);expect(k,k-1)}
+if(id===11){for(let j=0;j<2;j++){let x=160+j*285;rect(x-4,149,8,61,mint);for(let k=0;k<6;k++)oval(x+Math.cos(k*1.047+u*.3)*27,150+Math.sin(k*1.047+u*.3)*27,17,17,j?'#ff8fbc':'#edbb54');orb(x,150,sun,19);textAt(j?'5':5+n,x,150,19);textAt(j?'引用 → 母株':'副本',x,219,16);zone(x,150,j,'',111,111,false)}
+obj(300,73,0,'水滴 +1',88);textAt('母株 5',300,187,16);expect(0,n)}
+if(id===12){for(let j=0;j<3;j++){let x=133+j*166;wheel(x,106,42,u*(j%2?1:-1),'#d4a0c0');zone(x,107,j,['语法分析','代码生成','词法分析'][j],106,49)}
+obj(300,219,0,['源代码','记号序列','语法树'][n],110);expect(0,[2,0,1][n])}
+if(id===13){rect(60,54,480,8,night);let x=D?Math.min(500,Math.max(100,D.x)):100+100*a.aim;stroke(x,65,x,159,sun,4);wheel(x,60,15,u);obj(x,139,0,'吊钩',76,52);for(let j=0;j<5;j++){crate(100+100*j,209,[18,7,25,42,9][j]);textAt('['+j+']',100+100*j,242,14)}
+expect(0,3);a.guide='拖吊钩横移，松手抓 42 号箱。也可按左右键和空格。'}
+if(id===15||id===16){
+v.slice(n).forEach((x,j)=>{let X=id===15?165:79+j*100,Y=id===15?222-(3-n-j)*48:153;crate(X,Y,x,ice,78,42);obj(X,Y,j,x,84,46,false,false);if(id===16){wheel(X-22,179,9,u);wheel(X+22,179,9,u)}});if(id===16)rect(22,191,542,6,night);zone(502,152,0,id===15?'卸货区':'发车区',110,59);expect(0,0)}
+if(id===17){let tree=[[1,300,56],[2,198,113],[3,427,113],[4,108,170],[5,276,170],[10,207,226],[11,371,226]];
+for(let [k,x,y] of tree.slice(1)){let [,X,Y]=tree.find(([p])=>p===Math.floor(k/2));stroke(X,Y,x,y,a.history.includes(k)?mint:'#724232',10)}
+for(let [k,x,y] of tree){orb(x,y,a.history.includes(k)||k===1?mint:sun,21);textAt(k,x,y,16);obj(x,y,k,k,56,55,false,false);zone(x,y,k,'',62,59,false)}
+expect([1,2,5][n],[2,5,10][n])}
+if(id===18){for(let j=0;j<2;j++){
+let X=125+j*350,Y=112+Math.sin(u*2+j)*5;for(let b=0;b<23;b++)rect(X-104+b,Y+12+b,208-2*b,2,b<4?'#ffbd67':b<16?'#893d38':'#472d44');for(let f=0;f<3;f++)rect(X-76+f*66,Y+38,35,2,'#c3f4ff');textAt(j?'乙':'甲',X,Y+23,14);v.slice(j*3,j*3+3).filter(x=>!a.history.includes(x)).forEach((x,k)=>{crate(X-64+64*k,Y-8,x);obj(X-64+64*k,Y-8,x,x,61,55,false,false)})}
+zone(300,211,0,'码头 '+a.history.join(' '),224,52);expect(answer()[n],0)}
+if(id===19){for(let j=0;j<3;j++){let x=128+j*172;rect(x-20,83,40,86,'#ec9568');rect(x-20,112,40,20,ice);orb(x,72,n>j?mint:sun,21);textAt((n<2?'CFL':'DEF')[j],x,73,18);zone(x,100,j,'',92,149,false)}obj(300,216,0,'探照灯',95);expect(0,[0,1,1][n]);a.guide=n<2?'从 C 开始检查段尾，找到覆盖 E 的第一段。':'进入第二段，把探照灯拖到记录 E。'}
+if(id===20){for(let j=0;j<40;j++){let x=101+57*(j%8),y=95+35*Math.floor(j/8);box(x,y,51,29,'#604436',n&&j===3?mint:sun);textAt(j,x,y,14);zone(x,y,j,'',57,35,false)}
+obj(300,51,0,n?'信件 123':'信件 83',122);expect(0,3)}
+if(id===22){let pix=['00000000','01000010','01111110','01111110','01011010','01111110','00111100','00000000'];for(let i=0;i<64;i++){let x=220+i%8*23,y=55+Math.floor(i/8)*23;rect(x,y,22,22,a.clean.has(i)||n?pix[Math.floor(i/8)][i%8]==='1'?mint:night:'#677291')}
+if(!n){a.guide='在雾面上来回擦拭，扫描至少 24 格。已扫描 '+a.clean.size+' 格。';obj(310,146,0,'',194,194,false,false)}
+else{obj(108,133,0,'取景框');zone(310,149,0,'',134,131,false);a.guide='把取景框拖到亮起的猫脸中央。'}expect(0,0)}
+if(id===23){[...a.slide].forEach((ch,j)=>{let x=231+j%3*69,y=81+Math.floor(j/3)*64;if(ch!=='0'){box(x,y,62,57,'#343066',+ch===j+1?mint:sun);textAt(ch,x,y,22);obj(x,y,j,ch,64,59,false,false)}else zone(x,y,j,'',68,64,true)});expect(a.recommend,a.slide.indexOf('0'))}
+if(id===26){let m=a.aim+3;
+for(let j=0;j<4;j++){let val=[m*m,2**m,3*m+1,3**m][j],x=112+Math.min(295,val*1.9),y=60+j*43;stroke(108,y,414,y,'#819994',4);textAt(['n²','2ⁿ','3n+1','3ⁿ'][j],65,y,14);if(a.history.includes(j))textAt('✓',x,y,17,mint);else obj(x,y,j,val,52,32)}
+zone(509,124,0,'检修区',83,139);stroke(120,230,374,230,sun,6);obj(120+63*a.aim,230,8,'n='+m,70);expect(n?(a.history[0]===0?2:0):0,0)}
+if(D&&D.k!=='walk'&&![1,7,13,22].includes(id)){stroke(D.sx,D.sy,D.x,D.y,night,6);stroke(D.sx,D.sy,D.x,D.y,sun,3);orb(D.x,D.y,sun,8);if(D.label)textAt(D.label,D.x,D.y-24,16)}
+}
+const counts=[2,2,5,3,4,3,4,4,1,6,6,2,3,1,2,4,4,3,6,3,2,3,2,3,3,2,2];
+const mobs=['电弧蜂','熔铁灵','霜巨灵','枫火狐','蔷薇妖','潮汐蟹','幽船长','星尘兽','石像卫士'];
+function briefing(id,exam=false){
+Q=quests[id];inExam=exam;auto=false;let a=run={time:0,n:0,angle:0,aim:0,px:90,tx:90,hp:3,warn:7,mark:90,bits:id===1?'0011':id===2?'00000000':'0000',slide:exam?'123746058':'123506478',history:[],clean:new Set(),art:sceneArt(Q.r),autoAt:1,burst:0,total:counts[id],note:'',hits:0,dodges:0,paused:false,ended:false,projectiles:[]};if(id===23)a.recommend=bestSlide(a.slide);
+pop.classList.add('stage');show((exam?'终焉魔王 · '+fight.queue.length*10+' HP':'远征 · '+regions[Q.r][1])+'　/　'+titles[id],'<section class="live"><div class="tools4"><span class="gold">'+Q.name+'</span><span id="shields"></span><div>'+btn('暂停','pauseGame()')+btn('情报','intel()')+(exam?'':btn('演示','autoplay()'))+(S.gear[1]&&(!exam||S.gear[1]===2&&fight.used<3)?btn('AI 剑','winLab(true)'):'')+'</div></div><div class="battlefield"><canvas id="fieldV4" width="1200" height="680"></canvas><div id="paused" hidden></div></div><div class="message4"><b id="orders"></b><div id="result4"></div></div></section>');pop.classList.add('stage');
+let el=$('fieldV4');el.onpointerdown=grab;el.onpointermove=moveDrag;el.onpointerup=drop;el.onpointercancel=()=>a.drag=null;el.oncontextmenu=e=>e.preventDefault();renderFight(0)}
+function intel(){pauseGame(true)}
+function pauseGame(read=false){let a=run;if(a.ended)return;a.drag=null;a.paused=!a.paused;keys.clear();$('paused').hidden=!a.paused;$('paused').innerHTML='<div><b>'+people[Q.id]+' · '+source(Q)+'</b><p>'+Q.info+'</p><p>'+(read?Q.hint:talks[Q.id][1])+'</p>'+btn('返回现场','pauseGame()','primary')+'</div>'}
+function autoplay(){if(inExam||run.ended)return;auto=!auto;run.autoAt=run.time+.65;run.drag=null;document.querySelector('.tools4 button:nth-child(3)').textContent=auto?'接管':'演示'}
+function pos(e){let b=$('fieldV4').getBoundingClientRect();return [(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*340/b.height]}
+function inside(o,x,y){return Math.abs(o.x-x)<=o.w/2+3&&Math.abs(o.y-y)<=o.h/2+3}
+function grab(e){let a=run;if(auto||a.paused||a.ended||a.drag)return;let [x,y]=pos(e);e.currentTarget.setPointerCapture(e.pointerId);let o=a.objects.find(o=>inside(o,x,y));
+if(y>=251){o={k:'walk'};a.tx=x}
+if([1,7].includes(Q.id)&&Math.hypot(x-300,y-145)<120&&y<248)o={k:0};
+if(Q.id===22&&!a.n&&inside(a.objects[0],x,y))o={k:0};
+if(o)a.drag={...o,x,y,sx:x,sy:y,p:e.pointerId}}
+function moveDrag(e){let d=run.drag;if(!d||d.p!==e.pointerId)return;let [x,y]=pos(e),a=run;
+if(d.k==='walk')a.tx=x;
+else if(Q.id===1||Q.id===7){let diff=Math.atan2(y-145,x-300)-Math.atan2(d.y-145,d.x-300);a.angle+=Math.atan2(Math.sin(diff),Math.cos(diff))}
+else if(Q.id===22&&!a.n){let j=Math.floor((x-220)/23),k=Math.floor((y-55)/23);if(j>=0&&j<8&&k>=0&&k<8)a.clean.add(j+8*k)}
+else if(Q.id===26&&d.k===8)a.aim=Math.max(0,Math.min(4,Math.round((x-120)/63)));
+d.x=x;d.y=y}
+function drop(e){let a=run,d=a.drag;if(!d||d.p!==e.pointerId)return;moveDrag(e);a.drag=null;if(d.k==='walk')return;
+let x=d.x,y=d.y,dx=x-d.sx,dy=y-d.sy,k=d.k,id=Q.id,to=a.zones.find(o=>inside(o,x,y))?.k;
+if(id===1||id===7){let ok=a.angle*(id===1&&a.n===0?-1:1)>1.23;a.angle=0;if(!ok)return feedback('沿齿盘外沿按提示方向转过四分之一圈。');to=0}
+else if(id===2){if(Math.abs(dy)<14)return;let b=dy<0?'1':'0';a.bits=a.bits.slice(0,k)+b+a.bits.slice(k+1);to=0}
+else if(id===8){if(dy<=14)return;to=0}
+else if(id===9){if(Math.abs(dy)<18)return;to=Math.sign(dy)}
+else if(id===13){to=a.aim=Math.max(0,Math.min(4,Math.round((x-100)/100)))}
+else if(id===22&&!a.n){if(a.clean.size<24)return;to=0}
+else if(id===24)to=dx>24&&dx>dy?2:dy>22?1:undefined;
+else if(id===26&&k===8)return;
+if(to===undefined||Math.hypot(dx,dy)<6&&id!==13)return feedback('请拖到目标位置后再放手。');
+resolveMove(k,to)}
+function feedback(s){run.note=s;run.until=run.time+2.95}
+function resolveMove(k,to){let a=run,id=Q.id;if(a.ended)return;
+let valid=k===a.next[0]&&to===a.next[1];
+if(id===0)valid=(to===1||to===2)&&a.bits[to]==='0';
+if(id===2)valid=true;
+if(id===23)valid=slideMoves(a.slide).includes(k);
+if(id===26)valid=[0,2].includes(k)&&!a.history.includes(k);
+if(!valid){tone(168);if(inExam){a.ended=true;return strike(1)}
+a.hp=Math.max(0,a.hp-1);a.hit=a.time+.24;return feedback('再试一次 · '+(id===18?'只搬队首中较小的货箱。':id===8?'拉动刹车时，扫描头还没对准 6。':Q.hint))}
+if(id===0)a.bits=a.bits.slice(0,to)+'1'+a.bits.slice(to+1);
+if(id===1)a.bits=a.n?'1101':'1100';
+if(id===2){if(auto)a.bits=a.bits.slice(0,k)+Q.solution[k]+a.bits.slice(k+1);a.n=[...a.bits].filter((v,j)=>v==='1'&&v===Q.solution[j]).length}
+else if(id===23){a.slide=shiftTile(a.slide,k);a.recommend=bestSlide(a.slide);a.n++;a.total=a.slide===Q.solution?a.n:a.n+1}
+else a.n++;
+a.history.push(k);a.hp=Math.min(3,a.hp+1);a.projectiles.push({x:a.px,start:a.time});tone(520+a.n*55);feedback(['线路导通','寄存器 '+a.bits,'读数已更新','传动接通','物件已入库','齿轮已咬合','投递成功','时钟推进','命中 6','吊笼抵达','木板已插入','水滴已吸收','加工完成','抓取成功','索桥连接成功','卸货成功','发车成功','已点亮节点 '+to,'入库 '+k,'光束命中','投进 3 号桶','信号送达','扫描完成','星块已移动','纸带已改写','预测被推翻','多项式归位'][id]+'　◆　反击命中');
+if(id===2?a.bits===Q.solution:id===23?a.slide===Q.solution:a.n>=a.total){a.ended=true;a.finish=a.time+.77}else{a.autoAt=a.time+1;renderFight(0)}}
+function renderFight(dt){
+let a=run;if(a.paused)return;a.time+=dt;let u=a.time,r=Q.r;let el=$('fieldV4');c=el.getContext('2d');c.setTransform(2,0,0,2,0,0);c.imageSmoothingEnabled=false;c.drawImage(a.art,0,0);ambience(r,u);
+if(!a.ended)devices();else{textAt('破阵成功',300,128,33,sun);textAt(Q.name,300,176,19);for(let j=0;j<36;j++){let v=1-(a.finish-u)/.77;rect(300+Math.sin(j*2)*v*225,140+Math.cos(j*2)*v*120,5,5,j%2?mint:sun)}}
+if(keys.has('a')||keys.has('d'))a.tx=a.px+(keys.has('d')?80:-80);
+a.tx=Math.max(25,Math.min(502,a.tx));a.px+=Math.sign(a.tx-a.px)*Math.min(Math.abs(a.tx-a.px),dt*210);
+if(!a.ended&&u>a.warn-2.6){
+if(!a.warned){a.mark=a.px;a.warned=true;if(auto)a.tx=a.px>245?a.px-115:a.px+115}
+let p=1-(a.warn-u)/2.6;rect(a.mark-40,284,80,54,'#f732568a');textAt('⚠',a.mark,302,22,sun);orb(548+(a.mark-548)*p,258-70*Math.sin(p*Math.PI),ember,9);
+if(p>=1){if(Math.abs(a.px-a.mark)<40){a.hp=Math.max(0,a.hp-1);a.hit=u+.25;a.hits++;tone(138);feedback(a.hp?'受击！拖动地面或按 A / D 离开红区。':'护盾破裂，正在恢复。进度保留。');if(!a.hp)a.recover=u+2}else{a.hp=Math.min(3,a.hp+1);if(!auto)a.dodges++;feedback('闪避成功 · 护盾恢复'+(!auto&&!inExam&&!S.done.includes(Q.id)?'，首通奖励 +'+Math.min(a.dodges*2,6)+' 金币':''))}a.warn=u+(inExam?5:7);a.warned=false}}
+if(!a.hp&&(!a.recover||u>a.recover)){a.hp=2;a.recover=0}
+for(let o of a.projectiles){let f=(u-o.start)*1.9;if(f<=1){let x=o.x+(550-o.x)*f;stroke(x-27,263,x,263,mint,4);orb(x,263,sun,6)}else if(f<1.38)textAt('−1',546,227-(f-1)*34,18,sun)}
+a.projectiles=a.projectiles.filter(o=>u-o.start<1);
+let px=Math.round(a.px);oval(px,284,16,4,'#16203a99');stamp(hero,px-15,252+Math.round(Math.sin(6*u)*2),2);if(a.hit>u)rect(px-18,246,36,40,'#ff344c77');if(a.hp===3)orb(px+17,256,mint,4);
+let my=249+Math.round(Math.sin(3*u)*4);if(!inExam){let flap=Math.round(Math.sin(15*u)*5);for(let dir of [-1,1]){let x=550+dir*20;if(r===0||r===4)oval(x,my+flap,10,6,'#fffbda');if(r===1){rect(x-6,my+12,13,16,night);wheel(x,my+15,8,u*dir,ember)}if(r===2||r===7)for(let h=0;h<12;h++)rect(x-h/2,my+h+flap,h+1,2,r===2?ice:'#eac5ff');if(r===3){for(let h=0;h<16;h++)rect(550+dir*12-h/2,my-9+h,h+2,2,'#f99444');oval(x+dir*3,my+21,11,6,ember)}if(r===5){stroke(x,my+21,x+dir*9,my+flap+9,ember,5);oval(x+dir*9,my+flap+7,8,7,ember);rect(x+dir*9-2,my+flap,4,6,night)}if(r===8){box(x,my+17,12,20,'#758d91',night);rect(x-4,my+16,8,3,mint)}}}if(inExam)stamp(demon,534,my,2);else{let tint=['#ffb74b','#ff5934','#8adeff','#ff8c4e','#fc96c3','#fb6861','#b385f5','#a69bff','#81cb91'][r];oval(550,my+14,18,15,night);oval(550,my+13,16,13,tint);rect(535,my+9,28,9,night);rect(539,my+10,5,4,sun);rect(550,my+10,5,4,sun);rect(532,my-3,7,8,tint);rect(560,my-3,7,8,tint)}
+if(!inExam){if(r===6){rect(531,my-3,39,6,night);rect(540,my-11,20,10,night);rect(546,my-10,7,7,ice)}if(r===7)stroke(528,my+26,574,my+1,'#e9b8fe',3);if(r===0)rect(542,my+23,17,3,night);if(r===8)rect(534,my-2,32,7,'#9bb29d')}
+textAt(inExam?'魔王':mobs[r],547,309,13);rect(491,322,96,8,night);rect(493,324,Math.max(0,Math.round(92*(1-Math.min(a.n/a.total,1)))),4,ember);
+textAt('A / D 或拖地面躲开红区',244,311,13,ice);c=ctx;
+$('orders').textContent=a.guide;$('shields').textContent='护盾 '+'◆'.repeat(a.hp)+'◇'.repeat(3-a.hp)+'　'+a.n+' / '+a.total;
+$('result4').textContent=u<a.until?a.note:(auto?'自动演示中 · 随时接管':Q.info);
+if(a.ended){if(u>=a.finish)winLab(false);return}
+if(auto&&u>=a.autoAt){if(Q.id===8&&a.scan!==2)return;resolveMove(...a.next)}}
+function winLab(ai=false){if(!run.rewarded){run.rewarded=true;strike(ai?-1:0)}}
+const gearNames=['疾行靴','AI 之剑','寻宝徽章'],prices=[[0,20,40],[36,60],[18,36]];
+function guild(){show('冒险者协会 · '+S.coins+' 金币','<p>欢迎归队，远征者。完成第一项主线即可接受精英委托。每份委托首通奖励 32 金币。</p><div class="line">'+['双灯逻辑电路','手写查找伪代码','八数码速解'].map((s,i)=>btn((S.guild.includes(i)?'✓ ':'')+s,'contract('+i+')','accent')).join('')+'</div><h3>装备铺 · 购买后自动穿戴</h3>'+gearNames.map((name,j)=>{let l=S.gear[j],cost=prices[j][l];return '<div class="row"><b>'+name+'　Lv.'+l+'</b>'+(cost===undefined?'已满级':cost===0?'首通领取':btn('升级 · '+cost+' 金币','buy('+j+')'))+'</div><p class="note">'+['每级提升移动速度。','一级加速操作演示，二级可在魔王战代答三题。','每级让新完成的主线多得 2 金币。'][j]+'</p>'}).join('')+'<p id="msg"></p>')}
+function buy(j){let cost=prices[j][S.gear[j]];if(!cost||S.coins<cost){$('msg').textContent='金币不足，完成任务或寻找宝箱吧。';return}S.coins-=cost;S.gear[j]++;save();tone();guild()}
+let gates,slide,count;
+function contract(j){if(!S.done.length){$('msg').textContent='先拿下一项主线，证明你的实力。';return}
+if(j===0){gates=['OR','OR','OR'];circuit()}
+if(j===1)cabinet('协会委托 · 失落的查找卷轴','<div class="tag">Chap04 · P62–66　顺序查找</div><p>请写一段伪代码，从下标 0 开始查找第一个等于 x 的元素。找不到返回 −1。协会将用空数组、重复值和缺失值验收。</p><p class="note">采用本卷轴的固定语法，补全问号。n 是长度，i 是下标。可用数字、i、n、x、A[i]、+、&lt;、=。每行一条。</p><textarea id="code" spellcheck="false">i ← ?\nwhile i &lt; ?\n  if A[i] = ? then return ?\n  i ← i + ?\nreturn ?</textarea><div id="msg"></div><div class="actions">'+btn('运行验收','verifyCode()','primary')+btn('提示',"$('msg').textContent='先检查 i 小于长度，再比较当前值。命中返回下标，否则前进一步。'".replaceAll("'","&quot;"))+'</div>');
+if(j===2){slide='123746058';count=0;rapid()}}
+function rapid(){cabinet('协会委托 · 幻境速解','<div class="tag">Chap10 · P61–74　搜索树</div><p>在 4 步内排成 123 / 456 / 78□。试着让数字逐步靠近目标位置。</p><div class="board"><div class="tiles puzzle">'+[...slide].map((s,j)=>btn(s==='0'?'　':s,'moveFast('+j+')')).join('')+'</div>已移动 '+count+' 步　·　距离估计 '+[...slide].reduce((a,v,j)=>v==='0'?a:a+Math.abs(j%3-(v-1)%3)+Math.abs(Math.floor(j/3)-Math.floor((v-1)/3)),0)+'</div>'+btn('重试','contract(2)')+(count>=4?'　步数已用完。':''))}
+function moveFast(j){if(!slideMoves(slide).includes(j)||count>=4)return;slide=shiftTile(slide,j);count++;if(slide==='123456780')award(2);else rapid()}
+function circuit(){let logic=(a,b,op)=>op==='AND'?a&b:op==='OR'?a|b:a^b;
+let rows=[0,1,2,3,4,5,6,7].map(n=>{let a=n>>2,b=n>>1&1,d=n&1,v=logic(logic(a,b,gates[0]),d,gates[1]),w=logic(a,b,gates[2]);return [a,b,d,v,w,(a^b^d)==v&&(a&b)==w]});
+cabinet('协会委托 · 双灯逻辑电路','<div class="tag">Chap01 · P7–13　布尔运算</div><p>警报灯在 A、B、C 中有奇数个 1 时亮。安全灯仅在 A 和 B 都为 1 时亮。切换三个门，让八组输入全部通过。</p><div class="board">'+['A 和 B → 中间信号','中间信号和 C → 警报','A 和 B → 安全'].map((s,i)=>'<div class="row">'+s+btn(gates[i],'cycle('+i+')')+'</div>').join('')+'<pre> A B C   警报  安全\n'+rows.map(([a,b,d,v,w,ok])=>' '+a+' '+b+' '+d+'    '+v+'     '+w+'   '+(ok?'✓':'×')).join('\n')+'</pre></div>'+btn('交付电路',rows.every(r=>r[5])?'award(0)':'circuit();toastFail()','primary')+'<div id="msg"></div>')}
+function cycle(j){gates[j]=({OR:'AND',AND:'XOR',XOR:'OR'})[gates[j]];circuit()}
+function toastFail(){$('msg').textContent='还有输入未通过。异或能记录 1 的个数是奇数还是偶数。'}
+function verifyCode(){
+let a=$('code').value.replaceAll('←','=').replaceAll('<-','=').replaceAll('==','=').replace(/\s/g,'').toLowerCase(),m=a.match(/^i=(-?\d+)whilei<(n|\d+)ifa\[i\]=(x|i|n)thenreturn(i|x|n|-?\d+)i=i\+(\d+)return(-?\d+)$/);
+if(!m){$('msg').textContent='请按模板填写所有问号，保留变量名和五行结构。';return}
+for(let [A,x] of [[[],2],[[4,4],4],[[8,3,5],5],[[2,7,7],7],[[2,3],9]]){let n=A.length,i=+m[1],stop=m[2]==='n'?n:+m[2],res=+m[6],value=v=>({i,x,n})[v]??Number(v);
+while(i<stop){if(i<0||i>=n||+m[5]===0){res='越界或循环无法前进';break}if(A[i]===value(m[3])){res=value(m[4]);break}i+=+m[5]}
+if(res!==A.indexOf(x)){$('msg').textContent='样例 ['+A+'] 查 '+x+'，期望 '+A.indexOf(x)+'，得到 '+res;return}}
+if(m[2]!=='n'){$('msg').textContent='上界需要随数组长度变化。';return}award(1)}
+function award(j){let fresh=!S.guild.includes(j);if(fresh){S.guild.push(j);S.coins+=32}save();tone(1050);show('讨伐报告 · 委托达成','<p>'+['两次异或得到三个输入的奇偶性。与门只在两输入都为 1 时亮。','五组样例通过。先判断边界再访问元素，顺序扫描能找到首个匹配位置。','每移动一格只改变一个数字的位置。各数字横纵距离之和能帮助估计还要走多少步。'][j]+'</p><h3>金币 +'+(fresh?32:0)+'</h3>'+btn('返回协会','guild()'))}
+let fight=null;
+function boss(){if(S.done.length<27)return show('终焉魔王 · 封印中','<p>还差 '+(27-S.done.length)+' 项主线。每项主线对应一道期末试题。集齐 27 枚印记后，训练剑即可挑战。</p>'+btn('查看地图','atlas()'));
+if(fight)return battle();
+cabinet('终焉魔王 · 期末试炼','<p>27 道题，每题首次答对造成 10 点伤害，答错的题回到队尾。错题会持续出现，直到你击破全部护甲。二级 AI 之剑可代答三次，单独记录。</p>'+btn('拔剑迎战','fight={queue:shuffle(quests),miss:[],used:0};battle()','accent'))}
+function battle(){let f=fight,q=f.queue[0];if(!q){let gain=S.win?0:60;S.win=true;S.coins+=gain;save();let mistakes=[...new Set(f.miss)];fight=null;return show('讨伐报告 · 魔王已击败','<h3>首轮独立答对 '+(27-new Set(f.firstMiss).size-f.firstAI)+' / 27　·　金币 +'+gain+'</h3><p>累计错答 '+f.miss.length+' 次，代答 '+f.used+' 次。</p>'+mistakes.map(id=>'<p><b>'+quests[id].name+'</b>　'+quests[id].hint+'</p>').join('')+btn('返回原野','closePop()'))}
+if(!f.firstMiss){f.firstMiss=[];f.firstAI=0;f.attempts=0}
+briefing(q.id,true)}
+function strike(j){let f=fight,q=f.queue.shift();if(j<0){f.used++;if(f.attempts<27)f.firstAI++}if(j>0){f.miss.push(q.id);if(f.attempts<27)f.firstMiss.push(q.id);f.queue.push(q)}f.attempts++;tone(j>0?155:830);pop.classList.remove('hit');void pop.offsetWidth;pop.classList.add('hit');cabinet(j>0?'护甲未破 · 稍后重试':'命中！魔王 −10 HP','<div class="bar"><div style="width:'+f.queue.length/27*100+'%"></div></div><p>'+q.name+'<br><b>'+q.hint+'</b></p><p>'+q.info+'</p><small>'+source(q)+'</small><div class="actions">'+btn(f.queue.length?'继续出击':'领取报告','battle()','primary')+'</div>')}
+
+const route5=[['逻辑电路',0],['处理器',3,4,5],['数据表示',1,2],['操作系统',6,7],['编程语言',11,12],['数据结构',13,14,15,16,17],['算法',8,9,10],['文件存储',18,19,20],['人工智能',21,22,23],['计算理论',24,25,26]],order5=route5.flatMap(x=>x.slice(1));
+const lessons5=`
+一位加法器怎样算出 1 + 1？|输入两个一位二进制数，观察异或门和与门怎样配合。|拨动 A、B 开关，测试 00、01、10、11 四组输入，记下每次的和与进位。|处理器可以用全加器串起多个二进制位。这里是半加器，只处理两个输入，没有来自低位的进位。|两个 1 相加得到二进制 10。个位是 0，进位是 1。
+为什么 1101 也能表示 −3？|同样的四个比特，换一种解释，数值就会变。|从 0011 开始，取反，再加 1。切换到有符号读法，验证结果。|固定宽度的整数可以共用二进制加法电路。是否按补码解释会影响比较和溢出判断。|补码的最高位权重是 −8。1101 = −8 + 4 + 1 = −3。
+小数点存在哪一位？|逐位试验课件的八位浮点格式，再观察每个字段的作用。|设置符号、阶码和尾数，表示 2.75。将符号改为负，观察数值变化。|图形与科学计算常用浮点数。这里的 1 / 3 / 4 位布局是教学模型，实际常见的 IEEE 754 格式有不同的字段与特殊值规则。|尾数 .1011₂ 是 0.6875，乘 2² 得 2.75。改符号位只改变正负。
+按下等号之后，数据去了哪里？|输入两个整数，把加法的两个操作数送入主存。|输入两个 0–99 的整数，采样后依次写入主存地址 10、11。|计算器程序先解析按键，再调用算术指令。这里省略了事件系统和显示驱动的细节。|存储器保存内容，寄存器暂存操作数，算术逻辑单元计算，输出设备呈现结果。
+一段程序怎样装进内存？|把刚才的计算过程拆成四条指令和两个数据单元。|给 00–03 依次装入读数、加法、写回、停止指令，交给 CPU。地址 12 留作结果区。|加载器将程序代码和数据映射到可访问的地址。程序可以被替换，处理器不需要重新接线。|地址 00–03 保存程序，10、11 是输入，12 是结果。存储程序让指令和数据都能被存储。
+CPU 怎样执行一条指令？|单步观察程序计数器 PC、指令寄存器 IR、累加器 ACC 和主存。|依次取指、译码、执行，运行到 HALT。留意 PC 何时前进，内存何时写入。|调试器的单步执行可以让人观察寄存器和内存。本实验按理想顺序演示，实际处理器还可能采用流水线。|取指让指令进入 IR。译码识别操作，执行才改变运算结果或写回内存。
+应用怎样保存计算结果？|把保存命令从命令行传到操作系统，再检查文件内容。|发出保存请求，让内核检查权限。遇到拒绝后，切换到可写目录并重试。|编辑器保存文件时，会通过系统提供的接口请求写入。文件权限由操作系统执行检查。|外壳解析命令，内核检查访问条件并管理文件。应用不能假定写入一定成功。
+两个进程怎样共用一个 CPU？|模拟一次时间片切换，追踪两个进程各自的下一条指令。|让 A 运行两步，保存现场，切换到 B 运行两步，再恢复 A 并继续一步。|操作系统用上下文切换让多个可运行进程轮流使用处理器。切换也消耗时间。|运行上下文跟随进程。恢复 A 时应从 A 的断点继续，不会沿用 B 的 PC。
+循环什么时候应该停？|用逐步执行的顺序查找观察下标和比较次数。|在同一数组中先找 6，再找不存在的 5。比较两次检查了多少个元素。|小列表或未加索引的数据常常需要顺序检查。查找失败时也必须正确处理数组边界。|命中即可退出，未命中要读完。长度 n 的无序数组最坏需要比较 n 次。
+递归到底保存了什么？|每次调用压入一个待完成的乘法，返回时再弹出。|让 F(3) 一直调用到 F(0)，再逐层返回，算出 3!。|许多语言用调用栈保存返回位置和局部状态。递归层数过深可能耗尽栈空间。|3 × 2 × 1 × 1 = 6。基例终止调用，返回过程依次完成等待中的乘法。
+同一种排序，为什么有时更快？|逐次比较相邻元素，用交换实现直接插入排序。|分别运行逆序和升序输入的四个元素，记录两次关键字比较次数。|近乎有序的小数组可以用插入排序处理，移动次数通常较少。|四个不同元素，逆序要 6 次比较，升序只要 3 次。一般分别为 n(n−1)/2 和 n−1。
+函数改了参数，原变量会变吗？|看清副本和引用分别指向哪个存储位置。|让同一个加一过程分别按值、按引用运行一次，对比原变量 i。|C++ 可以用值参数或引用参数。不同语言的参数规则不尽相同，这里采用课件中的两个模型。|传值修改副本，引用模型会改变原变量。i 从 5 变成 6。
+源码怎样变成指令？|编辑一行加法表达式，观察记号、语法结构和目标指令。|先让缺少操作数的程序报错，修复后生成并执行指令。|编译器先识别记号、构建语法结构，再生成目标代码。真实编译器通常还包含更多阶段。|识别出加号不代表整个式子合法。语法分析会发现缺失的右操作数。
+数组为什么能直接跳到一格？|用首地址、下标和元素宽度算出访问地址。|找到值 42，计算它的地址，再用该地址读取并验证。|像素缓冲区可按行偏移和像素宽度定位一个像素。本实验假设连续存储且没有额外填充。|地址 = 首地址 + 下标 × 元素宽度。查下标与按值查找是两件事。
+插入节点时，哪根指针先改？|操作分散在三个地址的节点，观察从表头还能到达谁。|不用其他变量，在 A 与 B 之间插入 X，始终保留从 A 到 B 的路径。|链式结构适合频繁插入或移除已定位的节点。找到前驱仍可能需要走完整条链。|先令 X.next 指向 B，再改 A.next。只改链接，不移动 B 的数据。
+撤销为什么是后进先出？|用栈记录画布上的每一笔。|依次画三个不同图形，然后撤销两次，观察剩下哪个图形。|绘图软件可以把操作记录压栈，撤销时弹出最近的一笔。重做还需要额外的记录。|最后的操作最先撤销。只能直接取栈顶，无法跳过上面的记录。
+打印任务如何排队？|用三个槽模拟环形缓冲区，跟踪队头和下一写入位置。|依次加入 A、B、C，打印 A，再加入 D。继续打印直到队列为空。|音视频缓冲与任务调度常会用队列。读写位置绕回开头，可以复用空间。|物理槽位绕回，逻辑顺序仍然是 A、B、C、D。本模型用计数区分满和空。
+怎样用数组存一棵二叉树？|这是一棵用数组表示的二叉树，根存放在下标 1。|从根依次走左、右、左，再沿父节点返回一层。|完全二叉树常用数组紧凑表示，例如二叉堆。一般文件目录可以多叉，不能直接套用二叉树公式。|下标路径 1 → 2 → 5 → 10，父节点是 5。缺口多时会浪费数组位置。
+两个日志文件怎样合成一个？|两个文件都按时间升序，只能读各自当前记录。|比较两边读头，依次输出较早的一条，生成完整升序日志。|外部排序会分批排好数据，再归并这些有序文件，不必同时把所有记录装进内存。|每次只推进一边的读头。两份文件共 m+n 条记录，归并的时间开销为 O(m+n)。
+索引为什么能少读几页？|让同一个查询分别走全文件扫描和页尾索引。|查找 E。先顺序读到目标，再用页尾键选择数据页，比较读页数。|数据库可用多层索引缩小查找范围。索引需要额外空间，数据变化时也要维护。|本例索引已在内存，统计只含数据页。页尾键只能定位页，仍要检查页内记录。
+两个键进了同一个桶怎么办？|用编号除以 40 的余数定位桶，再在桶内比较原始键。|插入 83 和 123，然后查找 123。观察为什么不能只看桶号。|哈希表常用于缓存和字典。冲突处理保留不同键，键分布差时查找会变慢。|83 和 123 都余 3。链式冲突处理保留两条记录，按键核对才能返回正确数据。
+怎样设计一次公平的模仿游戏？|用两份固定对话样本体验匿名评审。|隐藏身份，对两边发出相同问题，读完两轮回答后写下判断，再揭晓样本标签。|对话系统的盲测可减少身份信息对评价的干扰。这是预写样本演练，不是对真实模型的测试。|一次猜测不证明智能或意识。实验协议和评价依据比猜对一次更重要。
+程序怎样从像素里找到边缘？|把灰度图看成数字矩阵，计算相邻像素的亮度差。|查看原图，再计算差值。调阈值过滤弱噪声，同时保留主体轮廓。|机器视觉常先提取图像特征，再进行解释。这里用相邻差值演示，真实识别系统还需要其他处理。|阈值太低会保留噪声，太高会漏边。得到轮廓还不等于知道物体是什么。
+搜索怎样判断哪一步更近？|八数码里，每次移动都会产生新的候选状态。|把拼图复原。观察每个候选移动的曼哈顿距离，尝试让它降到 0。|路径规划可使用启发式估计。完整 A* 还会考虑已经走过的代价并维护待扩展节点。|距离估计是各数字块离目标的横纵步数之和，不计空格。局部最小不保证整个路径最短。
+一张规则表能控制一台机器吗？|读写头根据当前状态和符号，决定写入、移动和下一个状态。|从纸带 001 最左边开始，按照两条规则逐步执行，直至 HALT。|图灵机用于研究计算的能力与边界。状态加输入决定动作的思路也可见于协议解析。|该规则把两个 0 改为 1，到第一个 1 停止。不同输入可产生不同轨迹。
+为什么没有万能停机检测器？|假设 H 能判断任意程序是否停机，构造一个故意反着做的 D。|分别假设 H(D,D) 预测停机和不停机，运行反向逻辑，观察两次矛盾。|静态分析工具可以发现部分无限循环，但不能总是正确判定任意程序是否终止。这里用有限模拟展示反证。|D 在 H 预测停机时循环，在 H 预测不停时停机。把 D 自己作为输入，两种预测都矛盾。
+为什么输入大一点就跑不动了？|假设一次操作耗时相同，比较四种增长模型。|调节 n，记录 n = 10 和 20 时的次数，比较 n² 和 2ⁿ 的增长倍数。|算法选型需要估算输入规模和资源预算。这些是模型操作次数，不是真实硬件跑分。|n 翻倍时 n² 增为 4 倍。2ⁿ 从 1024 增至 1048576，变为 1024 倍。
+`.trim().split('\n').map(x=>x.split('|'));
+const st=$('station'),bin5=(n,w=4)=>n.toString(2).padStart(w,'0'),flex=(...xs)=>'<div class="flex">'+xs.join('')+'</div>',unit=(v,t='',cl='')=>'<div class="slot '+cl+'">'+(t?'<small>'+t+'</small>':'')+v+'</div>',code5=x=>'<code>'+x+'</code>',small=x=>'<small>'+x+'</small>',escape5=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let index5,lab5,acts5=[],notes5=[],notice5='',passed5=false,demotimer5,help5=false,calc5=[4,3];
+function click5(label,fn,cls='',disabled=false){let i=acts5.push(fn)-1;return '<button '+(disabled?'disabled':'')+' class="'+cls+'" onclick="do5('+i+')">'+label+'</button>'}
+function do5(i){notice5='';let f=acts5[i];if(!f)return;let a=lab5;f();if(a===lab5)render5()}
+function note5(x){notice5=x;notes5.push(x);if(notes5.length>4)notes5.shift()}
+function change5(field,value){lab5[field]=value;render5()}
+function table5(headers,rows,mark=-1){return '<div class="scroll5"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((xs,i)=>'<tr class="'+(mark===i?'on5':'')+'">'+xs.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function range5(field,val,min,max){return '<input type="range" aria-label="调整数值" min="'+min+'" max="'+max+'" value="'+val+'" oninput="this.nextElementSibling.textContent=this.value" onchange="change5(&quot;'+field+'&quot;,+this.value)"><b>'+val+'</b>'}
+function num5(id,val,min=0,max=99){return '<input type="number" aria-label="'+id+'" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'">'}
+const links5=[
+'半加器只处理一位。下一层将这些操作交给 CPU 中的算术逻辑单元，看看 4 + 3 怎么运行。',
+'运算器中的比特不自带正负标签。读取数据的程序决定如何解释这些位。',
+'在 ACC 中看见同一串比特时，只有知道数据格式，才能还原它代表的数。',
+'输入会送往 RAM。随后在 CPU 中执行加法。',
+'装载的三条数据处理指令对应下一关的 LOAD、ADD 和 STORE。','运算结果写回地址 12 后，程序可以请求操作系统把它保存到文件。',
+'保存请求可能让当前进程等待。处理器此时可以切换去执行别的进程。','PC 正是取指时用过的程序计数器。每个进程需要自己的断点。',
+'顺序查找依靠数组下标前进。若想减少磁盘读取，可以比较文件索引实验。',
+'调用链是栈的实际应用。最晚调用的函数最先返回。',
+'插入排序会反复移动数组中的元素。顺序已接近目标时，移动会更少。',
+'引用共享对象，值参数拥有自己的副本。可以联想到链表中多个指针指向同一节点。',
+'下一层把变量组织为数组、链表和树。这里生成的 LOAD、ADD、STORE 与处理器实验相同。',
+'连续地址支持直接定位。下一关把连续空间换成链接，观察插入发生了什么。',
+'链表也可以实现栈和队列。数据怎么存和允许怎样访问是两个问题。',
+'递归的返回顺序与撤销相同。最后进入的调用最早结束。',
+'循环利用槽位能减少搬移。进程调度也可以用就绪队列组织等待运行的进程。',
+'搜索树把候选状态连起来。八数码每轮可生成不止两个后继，因此未必是二叉树。',
+'归并需要两个有序输入，排序实验展示了怎样先把少量数据排好序。',
+'若查的是员工号，下一关还可直接算出桶的位置，不依赖键的有序排列。',
+'同桶记录可以用链表连接。这把文件组织和前面的数据结构串了起来。',
+'问答评测研究外在表现。图像与搜索实验进一步拆开机器完成任务时的处理步骤。',
+'灰度图也是二维数组。比较邻居前，需要先定位对应的像素。',
+'候选状态可以放在搜索树中。状态数快速增加时，就需要比较算法的增长速度。',
+'纸带机也是读状态、按规则执行。接下来考察哪些问题无法由任何算法统一解决。',
+'不可判定与耗时太长是两种不同的限制。下一关只讨论已有算法的操作量。',
+'回看插入排序的比较次数。小输入的实验可以帮助理解增长模型，却不能代替一般性证明。'];
+
+function enter5(i){draft7=null;clearInterval(play7);clearInterval(repeat7);
+let n=owner6(i);if(primary6(i)&&B6.phase<n.i)return dock6(n.i);
+if(pop.open)pop.close();keys.clear();flash6=null;route6=[];arrive6=null;calc5=B6.pair?.slice()||[4,3];index5=i;lab5={n:0,arr:[],v:0,h:[],seen:[],b:0};passed5=false;pending6=null;notice5='';help5=false;notes5=[];st.innerHTML="";st.hidden=false;render5();st.scrollTop=0}
+function pass5(x){
+note5(x);if(lab5.preview){lab5.finished=true;clearInterval(play7);return}if(passed5)return;passed5=true;let q=index5,a=lab5,src=owner6(q).i,fresh=!S.done.includes(q);if(fresh){S.done.push(q);S.coins+=12+2*S.gear[2];if(S.done.length===1)S.gear[0]=1}
+B6.inbox??={};let dst=[2,1,1,1,2,3,4,2,1,1,1,1,2,2,2,7,3,2,1,1,1,3,1,2,2,2,2][q],label='OK',msg='',via=null;
+if(q===3){B6.inbox={};B6.pair=calc5.slice();B6.result=null;B6.prog=[];B6.phase=1;B6.verified=false;label=calc5.join(' + ');msg='键盘 → RAM　地址 10 和 11 已写入 '+calc5.join('、')}
+else if(q===4){B6.prog=a.arr.slice();B6.inbox[3]='';B6.inbox[4]='';B6.result=null;B6.phase=2;B6.verified=false;label='LOAD / ADD';msg='RAM → CPU　4 条指令就绪，PC 指向 00'}
+else if(q===5){B6.result=a.out;B6.inbox[4]='';B6.phase=3;B6.verified=false;label='ACC = '+a.out;msg='CPU → RAM[12] → OS　结果 '+a.out+' 等待保存';via=1}
+else if(q===6){B6.file=a.file;B6.phase=4;B6.verified=false;label='WRITE '+a.file;msg='OS → SSD　result.txt 已写入 '+a.file+'，待读回'}
+else{
+if(q===12){B6.source=a.src.match(/\d+/g).map(Number);dst=1}
+let x=['半加器验证 · 四组信号','补码 1101 = −3','浮点 −2.75','','','','','进程 A · PC 13','查找 6 和 5 · 3 次与 4 次比较','F(3) = 6','排序 · 逆序 6 次，升序 3 次','i = 6','编译结果 '+(a.src?.match(/\d+/g)?.reduce((s,v)=>s+Number(v),0)??0),'地址 1012 → 42','A → X → B','撤销后保留第一笔','打印 A B C D','叶节点 10 → 父节点 5','日志 1 2 4 6 8 9','索引定位第 2 页','桶 3 · 83 → 123','匿名评审完成','边缘图 · 15 个像素','八数码还原 · '+a.n+' 步','纸带 111','两种预测均矛盾','规模翻倍 · 2ⁿ 变为 1024 倍'][q];
+B6.traces[q]=x;label=nodes6[src].code+' > '+nodes6[dst].code;msg=q===12?'开发终端 → RAM　待装入 '+B6.source.join(' + '):nodes6[src].code+' → '+nodes6[dst].code+'　'+x}
+if(q===12)label='CODE '+B6.source.join('+');pending6={src,dst,label,msg,via,fresh};B6.inbox??={};B6.inbox[dst]=msg;B6.pending=pending6;store6();save();tone(850)}
+function stay7(){if(!pending6)return;let info=pending6.msg;B6.history.push(info);B6.history=B6.history.slice(-18);pending6=B6.pending=null;back6();say6(info)}
+function back6(){clearInterval(repeat7);clearInterval(play7);if(st.hidden)return;st.hidden=true;keys.clear();if(pending6){let {src,dst,label,msg,via,fresh}=pending6;pending6=B6.pending=null;dispatch6(src,dst,label,msg,fresh,via)}else{hud();if(zone7>=0)land7.refresh();store6()}}
+function render5(){
+let q=quests[index5],a=lab5,n=owner6(index5),[title,lead,goal,real,why]=lessons5[index5];
+acts5=[];let {scene,read,model}=experiment5(index5,a);
+st.style.setProperty('--trim7',['#e8a64c','#87ce82','#e78055','#8fcdf5','#64b5c7','#76dcbc','#bf9be1','#eaa7b9','#a0b9a3'][n.i]);let was=st.querySelector('.device details')?.open;
+st.innerHTML='<section class="instrument6"><div class="stbar"><canvas id="bot5" width="15" height="15" style="width:30px"></canvas><strong>'+n.code+'　/　'+q.name+'</strong>'+(passed5&&zone7>=0?btn('留在本区','stay7()'):btn('↻ 重置','enter5(index5)'))+'<button onclick="back6()">'+(passed5?'传回主板':zone7>=0?'返回地图':'离开设备')+'　×</button></div><section class="work"><div class="bench"><section class="device"><div class="devtop"><span class="led">● LIVE</span><b>'+model+'</b>'+click5(help5?'收起':'提示',()=>help5=!help5)+'</div><div class="assist7">'+(a.preview?(a.finished?'演示结束 · 可以回到你原来的进度。':'演示中 · 不计入通关。'):'')+guides7[index5]+'<div id="controls7"></div>'+(help5?'<p>'+goal+'　'+why+'</p>':'')+'</div><canvas id="labpad" width="1200" height="640"></canvas><div class="output5" aria-live="polite"><b>观察</b>'+read+'</div><details '+(was?'open':'')+'><summary>展开精细操作与数据表</summary><div class="apparatus">'+scene+'</div></details></section><aside class="aside5"><h2>'+title+'</h2><small>'+source(q)+'</small><h3>调查小队 · '+people[index5]+'</h3><p>'+goal+'</p><h3>操作记录</h3><ol>'+notes5.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+(passed5?'<div class="done5">讨伐报告　'+why+'</div>':'')+'<h3>真实应用</h3><p>'+real+'</p><div class="actions5">'+(passed5?'':a.preview?btn('回到我的进度','undemo7()','primary')+btn(paused7?'继续':'暂停','toggle7()')+btn('单步','single7()'):btn('操作演示','demo7()','primary'))+'</div></aside></div><details><summary>课件原理与自测</summary><p>'+q.info+'</p><p>'+links5[index5]+'</p><p>'+q.exam+'</p><div class="flex">'+(a.choices??=shuffle(q.opts.map((s,j)=>j))).map(j=>click5(q.opts[j],()=>a.tried=j,a.tried===j?(j?'try5':'next5'):'')).join('')+'</div>'+(a.tried===undefined?'':a.tried?'再试试。'+q.info:'✓ '+why)+'</details></section>'+(passed5?'<div class="commit6"><span><b>✓ '+(pending6.fresh?'金币 +'+(12+2*S.gear[2]):'复习完成')+'</b>　'+pending6.msg+'</span><button class="go5" onclick="back6()">发送并返回 →</button></div>':'')+'</section>';
+if([3,12].includes(index5)){let row=st.querySelector('.apparatus .flex');$('controls7').append(row)}
+mount7();if(a.preview){pad7.style.pointerEvents="none";$("controls7").inert=true;st.querySelector(".apparatus").inert=true}let old=c;c=$('bot5').getContext('2d');stamp(hero,0,0);c=old;if(passed5){st.querySelector('.apparatus').inert=true;$('controls7').inert=true;st.querySelector('.commit6').scrollIntoView({block:'nearest'})}}
+
+function experiment5(id,a){
+let scene='',read='',model='',B=click5,U=unit,F=flex,C=code5,T=table5,N=note5,P=pass5,n=a.n,seq=a.arr,go='go5',ok='ok5',hot='focus5',on='active',flip=(s,i)=>s.slice(0,i)+(s[i]==='1'?'0':'1')+s.slice(i+1),mark=(x,y)=>x===y?on:'',bits=(s,fn)=>F(...[...s].map((x,j)=>B(x,()=>fn(j),'pin5 '+(x==='1'?on:''))));
+let [x,y]=calc5,sum=x+y,program=id===5?B6.prog:['LOAD 10','ADD 11','STORE 12','HALT'];
+if(id===0){
+model='半加器 · 信号追踪';let A=a.v,D=a.b,z=A^D,w=A&D;
+function wire(d,s){return '<path d="'+d+'" stroke="'+(s?'#7bf3be':'#537085')+'" stroke-width="3" fill="none" class="'+(s?'pulse5':'')+'"/>'}
+scene=F(B('A　'+A,()=>{a.v^=1;N('A 翻转为 '+a.v)},mark(A,1)+' pin5'),B('B　'+D,()=>{a.b^=1;N('B 翻转为 '+a.b)},mark(D,1)+' pin5'),B('记录输出',()=>{let key=A*2+D;if(!a.seen.includes(key))a.seen.push(key);(a.seen.length===4?P:N)(A+' + '+D+' → '+w+z+'，已验证 '+a.seen.length+'/4 组')},go))+
+'<svg class="circuit5" viewBox="0 0 420 158">'+wire('M38 31 H170 M85 31 V109 H170',A)+wire('M38 128 H170 M116 128 V50 H170',D)+wire('M236 41 H342',z)+wire('M236 119 H342',w)+'<g fill="#21465a" stroke="#b5dfed" stroke-width="2"><path d="M162 17 Q177 41 162 65 Q222 65 237 41 Q222 17 162 17 Z"/><path fill="none" d="M154 17 Q169 41 154 65"/><path d="M162 95 H207 A24 24 0 0 1 207 143 H162Z"/></g><text x="20" y="31">A</text><text x="20" y="128">B</text><text x="195" y="41">XOR</text><text x="195" y="119">AND</text><circle cx="340" cy="41" r="8" fill="'+(z?'#a3ffbc':'#536779')+'"/><circle cx="340" cy="119" r="8" fill="'+(w?'#a3ffbc':'#536779')+'"/><text x="384" y="41">和 '+z+'</text><text x="382" y="119">进位 '+w+'</text></svg>'+F(...[0,1,2,3].map(k=>U(a.seen.includes(k)?(k===3?'10':k?'01':'00'):'··',bin5(k,2),k===A*2+D?hot:a.seen.includes(k)?ok:'')));
+read='S = A XOR B = '+z+'，C = A AND B = '+w+'。把进位写在左边，得到 '+C(w+''+z+'₂')+' = '+(A+D)+'。'
+}
+if(id===1){model='四位寄存器 · 补码';let v=a.word??3,s=bin5(v),signed=v>=8?v-16:v;
+scene=F(...[...s].map((x,j)=>U(C(x),(a.v&&j===0?'−':'')+(8>>j),x==='1'?ok:'')))+C([...s].map((b,j)=>b==='1'?(j===0&&a.v?'(−8)':8>>j):0).join(' + ')+' = '+(a.v?signed:v))+F(B('按位取反',()=>{a.word=v^15;a.h.push('反');N(s+' → '+bin5(a.word))}),B('加 1',()=>{a.word=(v+1)%16;a.h.push('+');N(s+' + 1 → '+bin5(a.word))}))+F(...['无符号','补码'].map((s,j)=>B(s,()=>{a.v=j;(j&&v===13&&a.h.join('')==='反+'?P:N)(s+'读法得到 '+(j?signed:v))},mark(a.v,j))));
+read='同一个 '+s+'，无符号值为 '+v+'，补码值为 '+signed+'。上方标注每一位的权重。'+(a.h.length>2?'可重置后按任务顺序再试。':'')}
+if(id===2){model='八位浮点 · 移码偏置 4';let s=a.s??'00000000',e=parseInt(s.slice(1,4),2)-4,m=parseInt(s.slice(4),2)/16;
+scene=F(...[s[0],s.slice(1,4),s.slice(4)].map((part,k)=>'<div>'+small(['符号','阶码','尾数'][k])+bits(part,j=>{let f=flip(s,[0,1,4][k]+j);a.s=f;if(f==='01101011')a.positive=true;(a.positive&&f==='11101011'?P:N)('写入 '+f+(f==='01101011'?'，现在翻转符号位':''))})+'</div>'))+F(U(e,'阶码值 − 4'),U(m,'0.'+s.slice(4)+'₂'),U(C((s[0]==='1'?-1:1)*m*2**e),'十进制结果',ok))+C((s[0]==='1'?'−':'')+m+' × 2<sup>'+e+'</sup>');
+read='尾数四位权重依次为 ½、¼、⅛、1/16。先写出 0.1011₂，再把小数点右移两位。'}
+if(id===3){model='键盘控制器 · 输入缓冲';scene=F('键盘',num5('x',x,0,99),'+',num5('y',y,0,99),B('采样输入',()=>{let vals=[+$('x').value,+$('y').value];if(!$('x').value||!$('y').value||vals.some(z=>!Number.isInteger(z)||z<0||z>99))return N('请输入 0 到 99 的整数。');calc5=vals;a.v=0;a.n=1;N('已解析两个操作数。')},go))+F(U(n?C(bin5(x,8)):'—','操作数 A'),U(n?C(bin5(y,8)):'—','操作数 B'))+F(B('写入 RAM[10]',()=>{a.v=1;N('第一字节已锁存，第二个数也使用当前采样值。')},'',!n||a.v),B('写入 RAM[11]',()=>{a.v=2;P('两字节就绪。请返回主板查看数据传输。')},go,a.v!==1));read='采样后传送的是上方锁存的整数，不是键盘字符编码。修改数字后需重新采样。'}
+if(id===4){model='存储程序 · 内存编辑器';scene=T(['地址','内容','用途'],[...program.map((v,j)=>['0'+j,seq[j]||'—','指令']),['10 / 11',x+' / '+y,'数据'],['12',a.out??'—','结果']],seq.length)+F(...[1,3,0,2].map(j=>B(program[j],()=>{if(j!==seq.length)return N('ACC 必须先装入第一个数，然后相加、写回，最后停止。');seq.push(program[j]);N('地址 0'+j+' ← '+program[j])},'',seq.includes(program[j]))))+B('交给 CPU',()=>{P('程序已装入内存，结果区仍为空。')},go,seq.length!==4);
+read='LOAD 读取，ADD 相加，STORE 写回，HALT 停止。这里用助记符表示编码后的机器指令。'}
+if(id===5){model='单步 CPU · 指令周期';let pc=a.pc||0,ir=a.ir??'—',phase=n%3,idx=Math.floor(n/3);scene=F(U('0'+pc,'PC'),U(ir,'IR',phase===1?hot:''),U(a.acc??'—','ACC',phase===0?ok:''))+T(['地址','内存','状态'],[...program.map((p,j)=>['0'+j,p,n!==12&&j===(phase?idx:pc)?phase?'执行中':'下一条':'']),['10 / 11',x+' / '+y,'操作数'],['12',a.out??'—','写回']],n===12?5:idx)+F(...['取指','译码','执行'].map((s,j)=>B(s,()=>{if(j!==phase)return N('下一步是'+['取指','译码','执行'][phase]);a.n++;if(!j){a.ir=program[pc];a.pc=pc+1;N('IR ← '+a.ir+'，PC 加 1')}else if(j===1)N(['读取地址 10','累加地址 11 的值','把 ACC 写入地址 12','准备停机'][idx]);else if(idx===3)P('HALT · 处理器停止');else if(idx===2){a.out=a.acc;N('内存[12] ← '+a.acc)}else{a.acc=idx?a.acc+y:x;N('ACC ← '+a.acc)}},mark(j,phase),n===12)));
+read=n===12?'程序结束，地址 12 的内容为 '+a.out+'。':phase===2?notes5.at(-1):'PC 指向下一条指令。ACC 是保存计算中间结果的累加器。'}
+if(id===6){sum=B6.result;model='文件系统 · 写权限';scene=F(B('/system　只读',()=>{a.v=0;a.n=0},mark(a.v,0)),B('/home　可写',()=>{a.v=1;a.n=0},mark(a.v,1)))+'<pre>$ save '+(a.v?'/home':'/system')+'/result.txt '+sum+'\n'+(n===1?'write() → 内核':n===2?a.v?'OK':'Permission denied':'等待请求')+'</pre>'+F(B('提交保存请求',()=>{a.n=1;N('外壳发起文件写入请求')}),B('内核检查并写入',()=>{a.n=2;if(!a.v){a.refused=true;N('权限不足，文件未改变')}else{a.file=sum;(a.refused?P:N)('成功写入 '+sum)}},go,n!==1))+U(a.file??'尚未创建','/home/result.txt');read='目录权限由实验预设。写入失败时，请更换目录并重新发出请求。'}
+if(id===7){model='时间片调度 · 上下文';let who=a.who||'A',now=a.pc??10;scene=F(U(who,'正在运行'),U(now,'CPU · PC',hot),U(a.A??10,'PCB · A'),U(a.B??40,'PCB · B'))+F(...Array.from({length:5},(_,j)=>U(a.h[j]||'·','时刻 '+(j+1),a.h[j]?ok:'')))+F(B('执行一步',()=>{a.h.push(who);a.pc=now+1;a.v++;(a.h.length===5?P:N)(who+' 的 PC → '+a.pc)},go,a.v===2||a.h.length===5),B('中断并保存',()=>{a[who]=now;a.saved=true;N('保存 '+who+' 的 PC = '+now)},'',a.v!==2||a.saved),B('恢复 '+(who==='A'?'B':'A'),()=>{a.who=who==='A'?'B':'A';a.pc=a[a.who]??40;a.saved=false;a.v=0;N('恢复 PC = '+a.pc)},'',!a.saved));read='每个时间片为两步，A 从 10 开始，B 从 40 开始。这里仅展示进程控制块 PCB 里的 PC 字段。'}
+
+if(id===8){model='顺序查找 · 逐步调试';let values=[8,2,6,9],key=a.v?5:6;scene=F(...values.map((v,j)=>U(v,'['+j+']',n===j&&!a.stop?hot:a.found===j?ok:j<n?'fade5':'')))+'<pre>i = '+n+'   key = '+key+'\nwhile i &lt; 4 and A[i] ≠ key:\n    i = i + 1</pre>'+F(B('比较当前元素',()=>{let hit=values[n]===key;a.n++;a.stop=hit||a.n===4;if(hit)a.found=n;if(a.stop)a.seen.push(a.n);(a.stop&&a.v?P:N)('比较 '+values[n]+' 与 '+key+(hit?'，命中':a.stop?'，已到结尾':'，继续'))},go,a.stop),B('改查 5',()=>{a.v=1;a.n=0;a.stop=false;a.found=null;N('从头开始查找 5')},'',!a.stop||a.v))+F(U(a.seen[0]??'—','查 6 的次数'),U(a.seen[1]??'—','查 5 的次数'));read='每次循环比较一个元素。'+(a.stop?(a.v?'不存在，返回未找到。':'已找到，退出循环。'):'当前下标 '+n+'。')}
+if(id===9){model='递归 · 调用栈';a.stack??=[3];let stack=a.stack,k=stack.at(-1);scene=F('<div class="stack5">'+(stack.length?[...stack].reverse().map((x,j)=>U('F('+x+')',j===0?'栈顶':'等待',j?'':hot)).join(''):'栈空')+'</div>',U(a.ret??'—','当前返回值'))+C(k===undefined?'F(3) = 6':k===0?'F(0) = 1':'F('+k+') = '+k+' × '+(a.ret??'F('+(k-1)+')'))+F(B('调用 F(n−1)',()=>{stack.push(k-1);N('压入 F('+(k-1)+')')},'',!k||a.ret),B('返回并弹栈',()=>{stack.pop();a.ret=k?k*a.ret:1;(stack.length?N:P)('F('+k+') 返回 '+a.ret)},go,!stack.length||k!==0&&!a.ret));read='栈顶函数先运行。只有得到子调用结果后，上层乘法才能继续。'}
+if(id===10){model='直接插入排序 · 成本对比';a.vals??=[4,3,2,1];let vals=a.vals,i=a.i??1,j=a.j??1;scene='<div class="bars5">'+vals.map((v,k)=>'<span style="height:'+v*30+'px;background:'+(i<4&&(k===j||k===j-1)?'#ffd470':k<i?'#7de7ad':'#809cba')+'">'+v+'</span>').join('')+'</div>'+F(U(n,'比较次数'),U(a.swaps??0,'交换次数'),U(a.rev??'—','逆序比较次数'))+F(B('比较高亮的两项',()=>{let f=vals[j-1]>vals[j];a.n++;if(f){[vals[j-1],vals[j]]=[vals[j],vals[j-1]];a.swaps=(a.swaps||0)+1}if(!f||j===1){a.i=i+1;a.j=i+1}else a.j=j-1;if(a.i===4&&!a.v)a.rev=a.n;(a.i===4&&a.v?P:N)((f?'交换相邻项':'顺序正确')+'，第 '+a.n+' 次比较')},go,i===4),B('换升序输入',()=>{a.v=1;a.n=0;a.swaps=0;a.i=a.j=1;N('使用升序 1、2、3、4 重跑')},'',i!==4||a.v));read='黄色表示下一对要比较的元素。绿色表示已处理的前缀。'+(a.i===4?'排序完成。':'')}
+if(id===11){model='过程调用 · 存储位置';scene=F(U('i = '+(n===2?6:5),'地址 80',ok),C(n===2?'← 引用':'≠'),U(n===2?'指向 80':n?'x = 6':'x = 5',n===2?'别名 x':'副本 · 地址 90',hot))+'<pre>procedure inc(x)\n    x ← x + 1\n\ninc(i)</pre>'+F(B('按值执行',()=>{a.n=1;N('只改副本 x，原变量 i 仍为 5')},'',n!==0),B('按引用执行',()=>{a.n=2;P('x 与 i 指向同一位置，i 变为 6')},go,n!==1));read='每次调用的入口都读到 5。看地址是否相同，就知道写入会落在哪里。'}
+if(id===12){model='迷你编译器 · 仅支持 x = 整数 + 整数';let src=a.src??'x = 4 +',tok=src.match(/[a-zA-Z]+|\d+|[^\s]/g)||[],m=src.match(/^\s*x\s*=\s*(\d{1,2})\s*\+\s*(\d{1,2})\s*$/);scene=F('<input id="edit5" oninput="lab5.src=this.value;lab5.n=0;this.closest(&quot;.device&quot;).querySelectorAll(&quot;button&quot;).forEach((b,k)=>{if(k>1)b.disabled=true})" maxlength="36" aria-label="源程序" value="'+escape5(src)+'">',B('词法分析',()=>{a.src=$('edit5').value;a.n=1;N('已重新分词，旧编译结果作废')},go))+(n?F(...tok.map(t=>U(escape5(t),/^\d/.test(t)?'整数':/^[a-z]/i.test(t)?'标识符':'符号'))):small('先做词法分析，将输入拆成记号。'))+F(B('语法分析',()=>{if(!m){a.err=true;a.n=1;return N('语法错误。试试 x = 4 + 3')}a.n=2;N('识别出赋值与加法')},'',!n),B('生成并执行',()=>{a.n=3;(a.err?P:N)('x = '+(+m[1]+ +m[2]))},'',n!==2))+(n>=2?C('赋值(x, 加法('+m[1]+', '+m[2]+'))'):'')+(n===3?'<pre>LOAD #'+m[1]+' → ADD #'+m[2]+' → STORE x\nx = '+(+m[1]+ +m[2])+'</pre>':'');read='编辑后要重新做词法分析。# 表示指令直接携带常量。'+(n===3&&!a.err?'请再试一次不完整的表达式，再修复。':'')}
+if(id===13){model='连续内存 · 地址译码';let vals=[18,7,25,42,9];scene=F(...vals.map((v,i)=>B('['+i+']<br>'+v,()=>{a.v=i;N('下标 '+i+'，偏移 '+4*i+' 字节')},mark(i,a.v))))+C('base = 1000　width = 4 B')+F('读取地址',num5('addr',a.addr??1000,1000,1016),B('读内存',()=>{let addr=a.addr=+$('addr').value,k=(addr-1000)/4;a.got=vals[k]??'未对齐或越界';(a.v===3&&k===3?P:N)('地址 '+addr+' → '+a.got)},go))+U(a.got??'—','内存读出值',ok);read='选中下标 '+a.v+'。首地址 1000 加 '+a.v+' × 4。输入计算的地址读取该格。'}
+if(id===14){model='链表 · 指针编辑器';a.ptr??={A:'B',B:'∅',X:'∅'};let path=[],cur='A';while(cur!=='∅'&&!path.includes(cur)){path.push(cur);cur=a.ptr[cur]}
+scene=F(...['A','X','B'].map((s,j)=>U(C(s)+'<br>next → '+a.ptr[s],['0x10','0x90','0x40'][j],path.includes(s)?ok:'')))+C(path.join(' → ')+' → '+(cur==='∅'?cur:'循环'))+F(...[['A','X'],['X','B'],['A','B'],['X','∅']].map(([s,t])=>B(s+'.next ← '+t,()=>{if(s==='A'&&t==='X'&&a.ptr.X!=='B')return N('拦截断链：A 将失去通向 B 的路径。先保存后继。');if(s==='X'&&t==='∅'&&a.ptr.A==='X')return N('这会断开 B，请先恢复 A → B。');a.ptr[s]=t;(a.ptr.A==='X'&&a.ptr.X==='B'?P:N)(s+' 的后继改为 '+t)})));
+read='从头节点 A 沿 next 访问。地址顺序与访问顺序不同。灰色节点尚未接入。'}
+if(id===15){model='撤销 · 操作栈';let forms=['圆','方','三角'];scene=F('<svg width="200" height="145" viewBox="0 0 200 145"><rect width="200" height="145" rx="8" fill="#f6f3dc"/>'+seq.map(i=>['<circle cx="50" cy="52" r="30" fill="#f09d53"/>','<rect x="98" y="32" width="64" height="64" fill="#36aa9b"/>','<path d="M80 50 L125 127 H36Z" fill="#6463bd"/>'][i]).join('')+'</svg>','<div class="stack5">'+(seq.length?[...seq].reverse().map(i=>U(forms[i])).join(''):'栈空')+'</div>')+F(...forms.map((s,i)=>B('画'+s,()=>{seq.push(i);N('push('+s+')')},'',seq.includes(i)||n>0)),B('撤销',()=>{let k=seq.pop();a.n++;(a.n===2?P:N)('pop() → '+forms[k])},go,seq.length+n!==3||n===2));read='右侧从上往下显示栈顶到栈底。每次撤销后，画布按剩余记录重新绘制。'}
+if(id===16){model='循环队列 · 打印缓冲区';a.buf??=['','',''];let head=n%3,tail=a.v%3,len=a.v-n;scene=F(...a.buf.map((x,i)=>U(x||'空','['+i+'] '+(head===i?'读 ':'')+(tail===i?'写':''),x?ok:'')))+C('count = '+len+' / 3')+F(B('加入 '+('ABCD'[a.v]??'完成'),()=>{if(len===3)return N('队列已满，打印一份再写入。');a.buf[tail]='ABCD'[a.v++];N('写入槽 '+tail+'，队尾指向 '+a.v%3)},'',a.v===4),B('打印队头',()=>{seq.push(a.buf[head]);a.buf[head]='';a.n++;(a.n===4?P:N)('出队 '+seq.at(-1))},go,!len||a.v<3||n===1&&a.v===3))+U(seq.join(' → ')||'—','打印记录');read='读指针标记队头，写指针标记下一格。读写重合时，用 count 判断满或空。'}
+if(id===17){model='二叉树 · 数组下标';let pos=[1,2,5,10,5][n],nodes=[[1,175,16],[2,85,62],[3,268,62],[4,35,109],[5,138,109],[10,87,157],[11,200,157]];scene='<svg class="circuit5" viewBox="0 0 350 176">'+nodes.slice(1).map(([k,x,y])=>{let p=nodes.find(z=>z[0]===Math.floor(k/2));return '<path stroke="#75a1aa" stroke-width="3" d="M'+p[1]+' '+p[2]+' L'+x+' '+y+'"/>'}).join('')+nodes.map(([k,x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="15" fill="'+(pos===k?'#af6b12':'#204960')+'" stroke="'+(pos===k?'#ffe380':'#6da9b7')+'"/><text x="'+x+'" y="'+y+'">'+k+'</text>').join('')+'</svg>'+F(...['左 2k','右 2k+1','父 ⌊k/2⌋'].map((s,j)=>B(s,()=>{let z=[pos*2,pos*2+1,Math.floor(pos/2)][j];if(z!==[2,5,10,5][n])return N('这一步会到 '+z+'，请核对路径。');a.n++;(a.n===4?P:N)(pos+' → '+z)},'',n===4)));read='当前下标 k = '+pos+'。图里只画出了与本次路径相关的节点。'}
+
+if(id===18){model='两路归并 · 文件读头';let inputs=[[2,6,9],[1,4,8]],heads=inputs.map(x=>x.find(v=>!seq.includes(v))??Infinity);
+scene=inputs.map((arr,j)=>F(B('读'+(j?'乙':'甲')+'文件',()=>{let h=heads[j];if(h>heads[1-j])return N('先输出另一边的 '+heads[1-j]+'，否则顺序会被打乱。');seq.push(h);(seq.length===6?P:N)('追加 '+h+'，推进'+(j?'乙':'甲')+'的读头')},'',!isFinite(heads[j])),...arr.map(h=>U(h,'',seq.includes(h)?'fade5':heads[j]===h?hot:'')))).join('')+U(seq.join(' → ')||'等待记录','输出文件',ok);read='黄色是各文件下一条可读记录。每写入一条，仅对应文件前进一步。'}
+if(id===19){model='磁盘页 · 部分索引';let pages=['ABC','DEF','GHI','JKL'];scene=F(...pages.map((s,j)=>U(a.seen.includes(j)?s:'···','页 '+(j+1),a.seen.includes(j)?ok:'')))+(n<2?B('顺序读取第 '+(n+1)+' 页',()=>{a.seen.push(n);a.n++;N(n?'在第二页找到 E。现在试试索引。':'第一页没有 E。')},go):F(...pages.map((s,j)=>B('≤ '+s[2],()=>{if(j!==1)return N('页尾应是第一个不小于 E 的字母。');a.seen=[1];a.n=3;P('通过 F 直接读取第二页，在 DEF 找到 E。')},mark(j,n===3?1:-1)))))+F(U(Math.min(n,2),'顺序读取页数'),U(n===3?1:0,'索引读取页数'));read=n<2?'顺序查找从第一页开始。':'下方按钮是内存中的段尾索引。点击第一个能覆盖 E 的页尾，单独读取那一页。'}
+if(id===20){model='哈希表 · 链式冲突处理';let key=n?123:83;scene=C('h('+key+') = '+key+' mod 40')+F(...[0,1,2,3,4].map(k=>U(k===3&&seq.length?seq.join(' → '):'空','桶 '+k,k===3&&n?hot:'')),small('… 39'))+F('桶号',num5('bucket',a.bucket??0,0,39),B(n<2?'插入 '+key:'查找 123',()=>{if(!$('bucket').value)return N('先填写桶号。');let z=a.bucket=+$('bucket').value;if(z!==key%40)return N('桶号由余数决定。'+key+' 减 '+Math.floor(key/40)*40+' 等于 '+key%40+'。');if(n<2){seq.push(key);a.n++;N('写入 '+key+(n?'，发生冲突，保留两条记录。':'。'))}else{a.n=3;N('定位到桶 3，逐个核对。')}},go,n>=3))+F(...seq.map((v,k)=>B('核对 '+v,()=>{if(k!==a.v)return N('请从链首开始核对。');a.v++;(v===123?P:N)(v===123?'命中 123，比较了两次。':'83 不匹配，沿 next 前进。')},'',n!==3||a.v>k)));read='只展示前五个桶。键的取值不同，桶号也可能相同。'}
+if(id===21){model='匿名问答 · 盲评协议';let replies=[['先找个屋檐，再看雨势。','我会寻找室内地点，并检查天气预报。'],['刚才，先躲雨嘛。','刚才的决定是先寻找室内地点。']];a.flip??=Math.random()<.5?1:0;scene=small('预写样本 · 一份口语脚本，一份模拟机器脚本')+F(B(n?'身份已隐藏':'隐藏身份',()=>{a.n=1;N('样本随机分配为甲、乙。')},'',n>0),B('同时问两边',()=>{a.n++;N('第 '+n+' 轮已收齐。')},go,!n||n>2))+(n>1?T(['同一问题','甲','乙'],replies.slice(0,n-1).map((r,j)=>[j?'你刚才先做什么？':'突然下雨怎么办？',r[a.flip],r[1-a.flip]])):'')+F(...['甲像机器','乙像机器','证据不足'].map((x,j)=>B(x,()=>{P('你的判断：'+x+'。模拟机器脚本是'+(a.flip?'甲':'乙')+'。');a.n=4},'',n!==3)));read='只要完成对照观察并做出判断即可通过。样本标签不代表真实的人或模型。'}
+if(id===22){model='灰度图 · 相邻差分';let img=Array.from({length:64},(_,k)=>{let i=k%8,j=k>>3;return (i>=2&&i<=5&&j>=2&&j<=5?190:30)+(i*13+j*7)%25}),delta=img.map((v,k)=>Math.max(k%8?Math.abs(v-img[k-1]):0,k>7?Math.abs(v-img[k-8]):0)),limit=a.limit??5;
+let colors=img.map((v,k)=>!n?v:delta[k]>=limit?240:20);scene=F(B('原图',()=>a.n=0,mark(n,0)),B('计算亮度差',()=>{a.n=1;N('比较当前像素与左、上邻居，取较大的亮度差。')},mark(n,1)))+'<div class="pixels5">'+colors.map((z,k)=>'<i title="灰度 '+img[k]+'，差值 '+delta[k]+'" style="background:rgb('+z+','+z+','+z+')"></i>').join('')+'</div>'+F('阈值',range5('limit',limit,1,220),B('验证轮廓',()=>{let cnt=delta.filter(x=>x>=limit).length;if(cnt===15)P('滤去弱变化，保留 15 个轮廓像素。');else N(cnt>15?'噪点太多，提高阈值。':'主体轮廓断开了，降低阈值。')},go,!n));read=n?'白色表示亮度差 ≥ '+limit+'。当前有 '+delta.filter(x=>x>=limit).length+' 个白点。':'每格是一个 0–255 的灰度值，亮方块叠加了弱噪声。'}
+if(id===23){model='八数码 · 启发式估价';a.slide??='123746058';let dist=s=>[...s].reduce((acc,v,j)=>v==='0'?acc:acc+Math.abs(j%3-(v-1)%3)+Math.abs((j/3|0)-((v-1)/3|0)),0),s=a.slide,moves=slideMoves(s);scene='<div class="grid5">'+[...s].map((v,j)=>B(v==='0'?'':v,()=>{let ns=a.slide=shiftTile(s,j);a.n++;(dist(ns)?N:P)('移动 '+v+'，估价 '+dist(s)+' → '+dist(ns))},moves.includes(j)?on:'',!moves.includes(j)||!dist(s))).join('')+'</div>'+F(...moves.map(j=>U(dist(shiftTile(s,j)),'若移 '+s[j])))+C('g = '+n+'　h = '+dist(s)+'　g + h = '+(n+dist(s)));read='绿色块可移动，g 表示已走步数，h 是剩余距离估计。一个数字离目标横向差 1、纵向差 2，就贡献 3。'}
+if(id===24){model='图灵机 · 纸带与状态表';a.tape??=[0,0,1];scene=F(...a.tape.map((v,j)=>U(C(v),n===j?'▼ 读头':'格 '+j,j===n?hot:'')))+T(['状态','读','写','移动','下一状态'],[['S','0','1','右','S'],['S','1','1','不移','HALT']],a.stop?-1:a.tape[n])+F(B('写 1，右移',()=>{if(a.tape[n])return N('读到 1 时应保持位置并停机。');a.tape[n]=1;a.n++;N('当前格写 1，读头右移一格。')},'',a.stop),B('保留并停机',()=>{if(!a.tape[n])return N('读到 0，应先改写并右移。');a.stop=true;P('进入 HALT，最终纸带 111。')},'',a.stop));read='当前状态 '+(a.stop?'HALT':'S')+'，读到符号 '+a.tape[n]+'。按当前状态和读到的符号选择一行规则。'}
+if(id===25){model='停机问题 · 反证模拟';scene='<pre>D(x):\n  if H(x, x) predicts HALT:\n      loop forever\n  else:\n      halt</pre>'+F(...['预测停机','预测不停机'].map((x,j)=>B(x,()=>{if(!a.seen.includes(j))a.seen.push(j);a.v=j;(a.seen.length===2?P:N)(x+' → 实际'+(j?'停机':'循环')+'，矛盾。')},a.seen.includes(j)?on:'')))+T(['H(D,D) 预测','D(D) 的行为','结论'],a.seen.map(j=>[j?'不停':'停机',j?'立即停机':'进入循环','矛盾']));read='这里没有真的运行死循环。H 是反证法中假设存在的通用判定程序。'}
+if(id===26){model='增长函数 · 规模实验';let z=a.limit??4,nums=[3*z+1,z*z,z**3,2**z];scene=F('n',range5('limit',z,1,30),B('记录',()=>{if(![10,20].includes(z))return N('请把 n 调到 10 或 20。');if(!a.seen.includes(z))a.seen.push(z);(a.seen.length===2?P:N)('n = '+z+'，2ⁿ = '+2**z)},go))+'<div>'+nums.map((v,j)=>'<div style="display:grid;grid-template-columns:54px 1fr 102px;align-items:center;gap:8px;margin:10px 0"><b>'+['3n+1','n²','n³','2ⁿ'][j]+'</b><div style="height:15px;background:#2b4855"><div style="background:'+(j===3?'#ffd268':'#73d9bc')+';height:100%;width:'+v/Math.max(...nums)*100+'%"></div></div>'+v+'</div>').join('')+'</div>'+T(['n','n²','2ⁿ'],[...a.seen].sort((a,b)=>a-b).map(x=>[x,x*x,2**x]));read='条形按当前最大值缩放。注意 2ⁿ 在小输入时也可能比 n³ 小。'}
+return {scene,read:notice5?notice5+'　'+read:read,model}}
+quests[0].info='半加器接收两个输入位。异或门产生和位 S，与门产生进位 C。亮线表示 1，暗线表示 0。';quests[13].exam='数组下标为 1 的元素是什么？';quests[16].exam='新打印任务从哪一端加入？';quests[2].info='这套教学格式用一位符号、三位移码阶码、四位尾数。实际指数是阶码值减 4，尾数小数点在最左。';
+
+function props7(p,t){
+let id=p.q.id,X=p.x+51,Y=p.y-35;
+c.save();c.translate(X,Y);
+oval(0,22,27,6,'#10234166');box(0,14,46,14,'#3b4559','#0c2436');for(let j=0;j<4;j++)rect(-15+9*j,12,5,3,(j+Math.floor(t*3))%4?mint:sun);
+let k=S.done.includes(id)?mint:sun;
+if(id===5||id===9||id===12||id===7){wheel(-7,-5,16,t,k);wheel(16,-15,9,-2*t,ice)}
+else if(id===18||id===24){box(0,-5,52,29,night,'#a69169');for(let x of [-14,14])wheel(x,-5,10,t,k);stroke(-14,4,14,4,ice,2)}
+else if(id===14||id===17||id===25){for(let x of [-16,16]){stroke(x,0,0,-20,night,5);stroke(x,0,0,-20,k,2);orb(x,0,mint,6)}orb(0,-20,k,7)}
+else if([13,16,4,3,8,19,20].includes(id)){box(0,-7,50,27,night,'#abc8df');for(let i=0;i<4;i++){let x=-19+10*i;rect(x,-15,8,17,'#315365');rect(x,-14,8,13,i===Math.floor(t*2)%4?k:'#508581');rect(x,-15,8,3,ice)}if(id===3)for(let i=0;i<7;i++)rect(i*6-20,3,4,5,i===Math.floor(t*6)%7?sun:ice)}
+else if([1,10,11,15,26].includes(id)){for(let i=-2;i<3;i++){let h=13+Math.round(Math.sin(i+t*3)*6)+3*i;box(8*i,5-h/2,6,h,'#54708a',i===2?k:ice)}}
+else{box(0,-8,48,32,'#0b2940','#94cbe0');for(let j=0;j<7;j++)rect(-18+j*5,-8+Math.round(6*Math.sin(t*3+j)),5,4,k);rect(-19,-21+Math.round((t*12)%24),38,2,'#78e3d866')}
+c.restore()}
+
+let zone7=-1;
+const land7=(()=>{
+function outer(r){return ['#558d44','#482d36','#b5deea','#915536','#568664','#239fc4','#377eb0','#161439','#394854'][r]}
+function landmark(x,y,s){
+let r=S.r;
+if(r===1){block(x,y,9,15);rect(x-9,y-25,18,25,ink);rect(x-7,y-22,14,20,'#65566a');for(let j of [0,1,2])rect(x-5,y-18+j*6,10,3,'#ff9754');rect(x-4,y-36,8,12,ink);rect(x-2,y-34,4,8,'#ff6b26');return}
+if(r===7||r===8){block(x,y,6,11);let h=16+rnd(22);rect(x-9,y-4,19,6,ink);rect(x-6,y-h,13,h-4,r===7?'#413278':'#566877');rect(x-4,y-h,4,h-5,r===7?'#bfa4ff':'#c7c9ba');rect(x-8,y-h,17,4,'#26304d');rect(x-6,y-h+1,13,2,r===7?'#6fffee':'#c5bb91');if(r===7)oval(x,y-h-6,3,5,'#9afaff');return}
+if(r===2){block(x,y,8,13);rect(x-3,y-26,6,26,'#583d43');for(let j=0;j<3;j++)for(let h=0;h<16;h++)rect(x-h+2,y-47+j*11+h,h*2+1,1,h<10?'#f8ffff':'#32718a');return}
+tree(x,y,s)}
+function beacon(x,y,r){
+if(r===0||r===5)return;
+let col=['','#ff9b4e','#a1f2ff','#ffc361','#ffaddc','','#99ebfa','#a598ff','#e6ce8e'][r];
+rect(x-38,y-65,76,29,ink);rect(x-35,y-62,70,24,regions[r][6]);for(let u=-33;u<35;u+=8)rect(x+u,y-60,4,19,col);
+if(r===1||r===6){for(let i=-1;i<=1;i+=2){rect(x+i*33-5,y-83,10,43,ink);rect(x+i*33-3,y-83,6,41,col)}}
+if(r===2||r===7){oval(x,y-60,23,22,ink);oval(x,y-60,20,19,col);rect(x-1,y-74,3,15,ink);rect(x-1,y-61,12,3,ink)}
+if(r===8||r===4||r===3){for(let j=0;j<22;j++){rect(x-j*2,y-82+j,4*j+2,2,ink);if(j>4)rect(x-j*2+4,y-81+j,j*4-6,1,col)}}
+stamp(star,x-10,y-48,2)}
+const W=1560,H=1040,bg=document.createElement('canvas');bg.width=W;bg.height=H;let g=bg.getContext('2d'),seed,points,player={x:400,y:302},camX,camY,face=1,walking=false;
+const rnd=n=>(seed=seed*16807%2147483647)%n;
+
+let blocked=new Uint8Array(W*H);
+function block(x,y,w,h){for(let j=y-h;j<=y;j++)blocked.fill(1,j*W+x-w,j*W+x+w)}
+function walk(x,y){return !blocked[Math.round(y)*W+Math.round(x)]&&land(x,y)&&!points.some(p=>Math.abs(x-p.x)<(p.kind==='guild'?40:13)&&y<p.y-4&&y>p.y-(p.kind==='guild'?54:23))}
+function tree(x,y,s){block(x,y+1,9,14);let a=regions[S.r],hi=['#addf58','#f3a343','#eaffff','#ffab36','#ffb9d8','#a6de51','#b1c954','#cf94fa','#93ccb4'][S.r];oval(x,y,14,4,'#1c524b50');rect(x-4,y-18,8,18,'#583743');rect(x-2,y-16,3,15,'#af6940');
+for(let [u,v] of [[0,-18],[-7,-22],[7,-22],[0,-30]]){oval(x+u,y+v,11,10,'#234444');oval(x+u,y+v-2,10,9,a[6]);oval(x+u-2,y+v-5,8,6,hi);for(let b=0;b<7;b++)rect(x+u+rnd(14)-8,y+v-rnd(10),3,2,b%2?a[6]:hi)}
+if(s%3===0)for(let b=0;b<4;b++)rect(x-10+rnd(20),y-14-rnd(18),3,3,S.r===2?'white':'#fa6253')}
+function house(x,y){
+oval(x,y,52,9,'#19334455');rect(x-39,y-46,78,46,ink);rect(x-36,y-42,72,39,'#ffe0a2');for(let u=-36;u<37;u+=12)rect(x+u-1,y-40,3,39,'#925242');
+for(let u of [-24,24]){rect(x+u-8,y-26,17,18,ink);rect(x+u-6,y-24,13,13,'#71c8db');rect(x+u,y-24,2,13,ink);rect(x+u-6,y-18,13,2,ink);rect(x+u-9,y-10,19,4,'#bd6751')}
+rect(x+18,y-74,12,25,ink);rect(x+20,y-72,8,20,'#a16b63');rect(x+16,y-76,16,5,'#ecb879');
+for(let j=0;j<7;j++){let w=31+j*3;rect(x-w,y-69+j*5,2*w,9,ink);rect(x-w+2,y-68+j*5,2*w-4,5,'#b13746');for(let a=0;a<2*w-8;a+=7)rect(x-w+3+a,y-68+j*5,6,3,j<2?'#ff9350':'#ee6041')}
+rect(x-11,y-24,22,24,ink);rect(x-8,y-21,16,21,'#975341');rect(x+3,y-12,3,3,'#ffdf58');stamp(star,x-10,y-48,2);
+}
+
+function list(){return nodes6[zone7].ids.map(i=>quests[i])}
+function next(){return goal()?.q}
+const places=[
+[[405,418],[1180,715],[1280,278],[626,430],[1020,226],[832,817]],
+[[976,627],[314,750],[1225,472],[254,402],[696,788],[907,274]],
+[[384,685],[1155,238],[897,830],[742,241],[1240,590]],
+[[1182,363],[537,165],[279,660],[442,361],[821,801],[1161,657]],
+[[527,478],[1203,462],[868,235],[343,715],[1128,718]],
+[[718,262],[345,452],[1285,548],[462,683],[668,394],[1086,253],[1154,708],[823,849]],
+[[353,274],[1245,642],[288,789],[1073,333],[569,768],[830,492]],
+[[785,765],[268,606],[1237,399],[427,319],[971,225],[1080,666]],
+[[441,702],[1216,790],[850,746],[291,423],[713,279],[1195,497]]];
+const rim=[
+[[147,285],[466,91],[1045,123],[1407,228],[1360,727],[1014,934],[427,897],[107,643]],
+[[118,329],[432,329],[432,107],[1078,107],[1078,277],[1423,277],[1423,699],[1017,699],[1017,935],[172,935]],
+[[111,579],[310,315],[650,101],[1293,121],[1460,458],[1266,872],[864,963],[261,859]],
+[[109,546],[343,87],[756,88],[924,255],[1340,155],[1432,769],[801,942],[280,809]],
+[[103,526],[276,233],[631,97],[1166,149],[1401,410],[1262,866],[809,920],[277,874]],
+[[110,489],[301,210],[755,107],[1138,133],[1420,322],[1467,659],[1117,904],[798,973],[381,875],[139,724]],
+[[112,115],[1406,115],[1406,349],[1358,349],[1358,790],[1000,790],[1000,620],[711,620],[711,877],[149,877]],
+[[110,557],[368,195],[1013,94],[1438,343],[1271,807],[735,930],[204,730]],
+[[100,321],[510,320],[510,110],[1050,110],[1050,309],[1422,309],[1422,890],[122,890]]];
+const N=W/5,ground=new Uint8Array(W*H);
+function land(x,y){return x>=0&&x<W&&y>=0&&y<H&&!!ground[(y|0)*W+(x|0)]}
+let previews=[],spawn,home;
+function makePoints(){
+let a=places[S.r].slice();if(zone7===1)a.splice(3,0,[807,571]);if(zone7===2)a.splice(3,0,[730,406]);if(zone7===0)a[3]=[821,496];let create=([x,y],kind,label,q)=>({x,y,kind,label,q});home=create(a[0],'guild','冒险者协会');
+points=[home,create(a[1],'loot','远征补给'),create(a[2],'gate','返回主板'),...list().map((q,j)=>create(a[3+j],'quest',q.name.split(' ').pop(),q))];
+points.push(create([[591,458],[943,418],[555,704],[558,437],[478,519],[712,644],[625,572],[762,685],[1019,670]][zone7],'weave','围巾织机'));if(zone7===4)points.push(create([680,325],'disk','文件读头'));if(S.r===8&&S.done.length===27&&B6.phase===5)points.push(create([813,492],'boss','终焉魔王'));
+$('labels').innerHTML=points.map(()=>'<span></span>').join('')}
+function surround(r){
+let a=regions[r],water=r===5||r===6;
+rect(0,0,W,H,outer(r));
+for(let j=0;j<13000;j++){let x=rnd(W),y=rnd(H);
+if(water){rect(x,y,5+rnd(15),2,j%2?'#85eeff44':'#00387822');if(j%350===0){oval(x,y,31,13,'#a7ebdf');oval(x,y-3,25,11,'#ffe8a3');oval(x,y-6,17,9,'#679d67')}}
+else if(r===7){rect(x,y,2,2,'#ffffff55');if(j%630===0){oval(x,y,27,27,'#4f488e');oval(x-5,y-4,22,22,'#6758ae');rect(x-40,y,80,3,'#d089db')}}
+else if([2,8,1].includes(r)){if(j%24===0)for(let d=0;d<57;d++){rect(x-d,y+d,2*d+1,2,d<14?(r===2?'white':a[5]):a[6]);rect(x,y+d,d,2,'#15213344')}}
+else{oval(x,y,17,15,a[6]);oval(x-2,y-5,14,11,j%2?a[5]:'#315a46')}}
+let p=rim[r];c.beginPath();p.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.lineJoin='round';c.strokeStyle=water?'#8ae4ed':a[6];c.lineWidth=48;c.stroke();c.strokeStyle=water?'#ffdb8f':'#263a45';c.lineWidth=19;c.stroke();c.fillStyle='#010203';c.fill();
+let img=g.getImageData(0,0,W,H).data;for(let j=0;j<ground.length;j++)ground[j]=img[j*4]===1&&img[j*4+1]===2&&img[j*4+2]===3?1:0;
+c.save();c.clip();rect(0,0,W,H,a[4]);for(let j=0;j<25000;j++){let x=rnd(W),y=rnd(H);rect(x,y,3+rnd(6),2,j%2?'#fffbd429':'#10203820');if(j%9===0){rect(x,y,2,6,a[5]);rect(x+3,y,2,3,a[5])}}
+if([1,7,8].includes(r)){for(let x=0;x<W;x+=26)for(let y=0;y<H;y+=26){rect(x,y,25,1,'#10102a39');rect(x,y,1,25,'#10102a39');rect(x+3,y+3,2,2,'#fffacd88')}}
+c.restore()}
+function edge(r){let p=rim[r];p.forEach(([x,y],i)=>{let [u,v]=p[(i+1)%p.length],d=Math.ceil(Math.hypot(u-x,v-y)/16);for(let k=0;k<d;k++){let X=Math.round(x+(u-x)*k/d),Y=Math.round(y+(v-y)*k/d);block(X,Y+10,10,20);
+if(r===5||r===6){rect(X-6,Y+1,7,2,'#fff5ce');if(k%5===1){oval(X,Y,8,5,'#535265');oval(X-1,Y-3,6,3,'#9f9895')}continue}
+if([1,2,7,8].includes(r)){let col=['','#905747','#9dc9d9','','','','','#7576de','#82939d'][r];rect(X-10,Y-20,21,27,ink);rect(X-9,Y-18,18,22,col);rect(X-9,Y-18,18,5,'#ffffffaa');rect(X-9,Y-8,18,3,'#14264b77');if(k%3===1)rect(X-5,Y-27,12,10,col)}
+else{g.strokeStyle='#603747';g.lineWidth=6;g.beginPath();g.moveTo(X,Y-7);g.lineTo(X+(u-x)/d,Y+(v-y)/d-7);g.stroke();rect(X-3,Y-18,7,21,'#593847');rect(X-2,Y-17,4,17,'#ba7940');rect(X-2,Y-17,4,4,'#ffcf78')}}})}
+function build(){
+blocked.fill(0);let r=S.r,a=regions[r];seed=936+r*299;c=g;makePoints();surround(r);
+let first=points[3];spawn={x:first.x+(first.x<780? -94:93),y:first.y+51};
+if(!land(spawn.x,spawn.y))spawn={x:first.x,y:first.y+62};
+let paths=new Uint8Array(W*H),road=['#ecc580','#756472','#f1f7ff','#efce80','#f9c7a9','#f9d482','#b78c69','#71cce7','#bec0a9'][r];
+function path(x,y,u,v){
+let d=Math.ceil(Math.hypot(x-u,y-v)/3);
+for(let k=0;k<=d;k++){let f=k/d,X=Math.round(x+(u-x)*f+Math.sin(f*6)*17),Y=Math.round(y+(v-y)*f+Math.sin(f*8)*9);if(!land(X,Y))continue;oval(X,Y,14,12,road);for(let h=-18;h<=18;h++)paths.fill(1,(Y+h)*W+X-22,(Y+h)*W+X+23);rect(X-11+rnd(21),Y-6+rnd(12),4,2,'#462e4128')}}
+let hub={x:778,y:493},nodes=[...points,spawn,hub];for(let p of nodes){let other=nodes.filter(a=>a!==p).sort((a,b)=>Math.hypot(p.x-a.x,p.y-a.y)-Math.hypot(p.x-b.x,p.y-b.y));for(let n of other.slice(0,2))path(p.x,p.y+15,n.x,n.y+15)}
+if(r===8)path(778,493,710,300);
+for(let y=76;y<H-48;y+=19)for(let x=70;x<W-52;x+=23){
+let u=x+rnd(18),v=y+rnd(14);if(!land(u,v)||paths[v*W+u]||nodes.some(p=>Math.abs(p.x-u)<65&&Math.abs(p.y-v)<62))continue;
+let density=Math.sin(x/71)*Math.cos(y/52);
+if(rnd(100)<24+density*35)landmark(u,v,x);
+else if(rnd(7)===0){oval(u,v,7,4,'#29394a66');oval(u,v-3,6,4,'#77798a');oval(u-2,v-5,4,2,'#b4bdb1')}
+else if(rnd(3)===0){for(let z=0;z<3;z++){let X=u+rnd(13),Y=v+rnd(12);rect(X,Y,2,5,a[6]);rect(X-1,Y,4,3,['#fffabf','#f57772','#ffd563'][z])}}}
+for(let j=0;j<22;j++){let x=160+rnd(1200),y=200+rnd(600);if(!land(x,y)||paths[y*W+x]||nodes.some(p=>Math.hypot(p.x-x,p.y-y)<103))continue;
+if(r%3===0){oval(x,y,41,21,'#d5df93');oval(x,y,37,19,'#48b7bc');for(let h=0;h<9;h++)rect(x-28+rnd(51),y-10+rnd(20),7,1,'#a6f1e7');block(x,y+16,32,32)}
+else {for(let z=-1;z<2;z++)landmark(x+z*16,y+z*9,j)}}
+house(home.x,home.y);beacon(home.x,home.y,r);
+for(let p of points.filter(p=>p.q)){block(p.x+51,p.y-11,24,48)}
+edge(r);let preview=document.createElement('canvas');preview.width=164;preview.height=104;preview.getContext('2d').drawImage(bg,0,0,164,104);previews[r]=preview;
+c=ctx;player={...spawn};dest=null;refresh()}
+
+
+function npc(id,x,y,z=2){let body=['#ffb84e','#6cdef9','#f78591','#85e29b','#b19dfc','#f58954'][id%6],hat=['#824355','#445480','#376f73','#7e4e80'][id%4];c.save();c.translate(Math.round(x)-8*z,Math.round(y)-19*z);c.scale(z,z);let r=rect;r(3,15,10,4,ink);r(6,17,4,2,'#452f42');r(2,10,12,7,ink);r(3,11,10,5,body);r(6,11,4,5,hat);r(7,13,2,2,'#ffdb64');r(1,3,14,9,ink);r(2,4,12,7,hat);r(4,6,9,5,'#ffcd9c');r(5,7,1,2,ink);r(10,7,1,2,ink);r(7,10,2,1,'#a5514c');r(4,1,8,4,ink);r(3,2,10,3,body);r(1,4,14,2,ink);r(2,4,12,1,body);if(id%3===1){r(4,6,3,3,'#3985ae');r(9,6,3,3,'#3985ae');r(4,6,2,1,'white');r(9,6,2,1,'white')}if(id%3===2){r(9,0,4,3,hat);r(11,-1,3,2,'#fffbe0')}c.restore()}
+
+function route(x,y,p=null){
+let start=Math.round(player.y/5)*N+Math.round(player.x/5),end=Math.round(y/5)*N+Math.round(x/5),prev=new Int32Array(N*H/5).fill(-1),queue=[start],best=start,dist=Infinity;prev[start]=start;
+for(let j=0;j<queue.length;j++){let a=queue[j],u=a%N*5,v=Math.floor(a/N)*5,d=(u-x)**2+(v-y)**2;if(d<dist){best=a;dist=d}if(a===end)break;for(let b of [a+1,a-1,a+N,a-N])if(prev[b]===-1&&walk(b%N*5,Math.floor(b/N)*5)){prev[b]=a;queue.push(b)}}
+let path=[];while(best!==start){path.push([best%N*5,Math.floor(best/N)*5]);best=prev[best]}dest={path,p};keys.clear()}
+function go(k){closePop();if(k==='boss'&&S.r!==8){warp(8);setTimeout(()=>go('boss'),1250);return}let p=typeof k==='object'?k:points.find(a=>a.kind===k);if(p)route(p.x,p.y+15,p)}
+
+function distance(p){return Math.hypot(player.x-p.x,player.y-p.y)}
+function interact(){let p=[...points].sort((a,b)=>distance(a)-distance(b))[0];if(distance(p)<45)activate(p);else go(p)}
+function activate(p){dest=null;tone();if(p.q)return meet(p.q.id);if(p.kind==='guild')guild();if(p.kind==='weave')return openLoom7();if(p.kind==='disk')disk7();if(p.kind==='gate')exit();if(p.kind==='boss')boss();if(p.kind==='loot'){if(S.loot.includes(S.r))return toast('这座宝箱已经打开');S.coins+=8;S.loot.push(S.r);save();toast('发现补给！金币 +8')}}
+
+function goal(){return points.find(p=>p.q?.id===main6[B6.phase]&&p.q)||points.find(p=>p.kind==='disk'&&B6.phase===4)||points.find(p=>p.q&&!S.done.includes(p.q.id)&&(!primary6(p.q.id)||B6.phase>=zone7))||points.find(p=>p.kind==='boss')||points[2]}
+function meet(id){let n=owner6(id),locked=primary6(id)&&B6.phase<n.i;
+show(people[id],'<div class="dialogue"><canvas width="90" height="118" id="face"></canvas><div><b>'+titles[id]+'　·　'+quests[id].name+'</b><p>'+lessons5[id][1]+'</p><p>'+guides7[id]+'</p></div></div><div class="bus6">'+read6(n.i)+'</div><div class="actions">'+(locked?btn('先去'+nodes6[B6.phase].name,'travel6(B6.phase)','accent'):btn('启动机器','enter5('+id+')','primary'))+(id===4&&B6.source?btn('载入编译结果 '+B6.source.join('+'),'compiled6()'):'')+btn('再逛逛','closePop()')+'</div>');c=$('face').getContext('2d');npc(id,45,111,5);c=ctx}
+function disk7(){show('档案港 · 文件读头','<div class="bus6">'+read6(4)+'</div>'+(B6.phase===4?btn('读取 result.txt','verify6()','primary'):'<p>等待操作系统提交新文件。</p>'))}
+function refresh(){if(zone7===8&&S.done.length===27&&B6.phase===5&&!points.some(p=>p.kind==='boss')){points.push({x:813,y:492,label:'终焉魔王',kind:'boss'});$('labels').append(document.createElement('span'))}let n=nodes6[zone7],a=goal();$('brief').textContent=regions[S.r][1];$('signal6').innerHTML='<b class="light6">'+n.code+'　'+regions[S.r][1]+'　'+list().filter(q=>S.done.includes(q.id)).length+'/'+list().length+'</b><small>'+(B6.inbox?.[zone7]||n.info)+'</small>'; $('objective6').innerHTML='◆ '+a.label+'<small>追踪任务</small>'; $('labels').querySelectorAll('span').forEach((s,j)=>s.onclick=()=>go(points[j]))}
+function resize(){let w=game.clientWidth,h=game.clientHeight,z=Math.max(w/900,h/600,Math.min(w/390,h/280,2.1),1.18);game.width=Math.round(w/z);game.height=Math.round(h/z)}
+function enter(i){if(pop.open)pop.close();keys.clear();route6=[];arrive6=flash6=null;zone7=i;S.r=[1,5,3,2,6,0,7,4,8][i];$('map6').classList.add('field7');$('return7').hidden=false;resize();build();let p=goal();if(p.kind==='gate')p=points[3];player={x:p.x+92,y:p.y+57};if(!walk(player.x,player.y))player={x:p.x-72,y:p.y+35};if(!walk(player.x,player.y))player={x:p.x,y:p.y+25};fade();if(over7&&i===ride7[loom.stage])go("weave");over7=false;say6(regions[S.r][1]+'　·　'+nodes6[i].name+'　靠近角色按 E，或点小地图寻路');tone()}
+function fade(){game.animate([{opacity:.12,transform:'scale(1.18)'},{opacity:1,transform:'scale(1)'}],{duration:510,easing:'ease-out'})}
+function exit(){if(zone7<0)return;zone7=-1;keys.clear();dest=null;$('map6').classList.remove('field7');$('return7').hidden=true;resize6();hud();fade()}
+function pointer(e){let mini=e.target===$('mini'),b=e.target.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*(mini?W:game.width)+(mini?0:camX),y=(e.clientY-b.top)/b.height*(mini?H:game.height)+(mini?0:camY),p=points.find(a=>mini?Math.hypot(x-a.x,y-a.y)<96:(Math.abs(x-a.x)<(a.kind==='guild'?46:29)||a.q&&Math.abs(x-a.x-51)<26)&&y>a.y-88&&y<a.y+17);if(p)go(p);else route(x,y)}
+$('mini').onpointerdown=pointer;
+function book(){show(regions[S.r][1]+' · 地区导航','<div class="tiles">'+points.map((p,j)=>btn((p.q&&S.done.includes(p.q.id)?'✓ ':'')+p.label,'land7.go('+j+')',p===goal()?'accent':'')).join('')+'</div><div class="actions">'+btn('主板全图','boardBook7()')+btn('返回主板','closePop();land7.exit()')+'</div>')}
+function draw(dt){
+let v=dt*(150+S.gear[0]*45),dx=+keys.has('d')-keys.has('a'),dy=+keys.has('s')-keys.has('w');walking=!!(dx||dy||dest);if(dest){while(dest.path.length>1&&Math.hypot(dest.path.at(-1)[0]-player.x,dest.path.at(-1)[1]-player.y)<=v){let [x,y]=dest.path.pop();player.x=x;player.y=y;v-=5;if(v<=0){v=0;break}}let a=dest.path.at(-1);if(!a){let p=dest.p;dest=null;if(p&&distance(p)<36){activate(p);return}}else{dx=a[0]-player.x;dy=a[1]-player.y;if(Math.hypot(dx,dy)<=v){player.x=a[0];player.y=a[1];dest.path.pop();dx=dy=0}}}
+if(dx)face=Math.sign(dx);let l=Math.hypot(dx,dy)||1;dx*=v/l;dy*=v/l;
+if(walk(player.x+dx,player.y))player.x+=dx;if(walk(player.x,player.y+dy))player.y+=dy;
+let w=game.width,h=game.height;camX=Math.max(0,Math.min(W-w,Math.round(player.x-w/2)));camY=Math.max(0,Math.min(H-h,Math.round(player.y-h*.55)));c=ctx;c.fillStyle=outer(S.r);c.fillRect(0,0,w,h);c.save();c.translate(-camX,-camY);c.drawImage(bg,0,0);
+for(let j=0;j<48;j++){let x=(j*137+t*9)%w+camX,y=j*73%h+camY;if(!land(x,y))rect(x,y,9,1,'#bffbff99');else{rect(x,y+Math.sin(t+j)*5,2,2,'#fffcb3aa')}}
+if(S.r===2||S.r===3||S.r===4||S.r===7)for(let n=0;n<70;n++){let px=(n*73+t*8)%w+camX,py=(n*159+t*24)%h+camY;rect(px+Math.sin(t+n)*6,py,3,2,S.r===2?'#ffffffcc':S.r===3?'#ee6433':S.r===4?'#ffcff2':'#b3ffff')}
+for(let k=0;k<4;k++)oval(home.x+24+Math.sin(t+k)*4,home.y-76-((k*9+t*9)%36),3+k,3+k,'#fffdec88');
+if(dest)dest.path.forEach(([x,y],j)=>{if(j%2===0)oval(x,y,2,2,'#fff3ac')});
+let goal=targetPoint();if(goal){let angle=Math.round(Math.atan2(goal.y-player.y,goal.x-player.x)*4/Math.PI);let d=distance(goal);$('objective6').innerHTML='◆ '+goal.label+'<small>'+['→','↘','↓','↙','←','↖','↑','↗'][(angle+8)%8]+' '+Math.round(d/5)+' 格　·　'+(d<40?'按 E 互动':dest?.p===goal?'寻路中':'点击追踪')+'　'+(list().length-list().filter(q=>!S.done.includes(q.id)).length)+'/'+list().length+'</small>'}
+let m=$('mini').getContext('2d');m.drawImage(previews[S.r],0,0,164,104);m.fillStyle='#10183735';m.fillRect(0,0,164,104);
+points.forEach((p,j)=>{let {x,y,kind,q}=p,b=Math.round(Math.sin(t*3+j)*2),done=q&&S.done.includes(q.id),active=p===goal,s=$('labels').children[j],lx=(x-camX)/w*100,ly=(y-camY-(kind==='guild'?80:kind==='quest'?47:37))/h*100;
+s.style.cssText='left:'+lx+'%;top:'+Math.max(5,ly)+'%;display:'+(lx<3||lx>97||ly<0||ly>95?'none':'block');s.title=q?people[q.id]:'';s.textContent=(active?'◆ ':done?'✓ ':'')+p.label;s.className=active?'target':'';
+m.fillStyle=ink;m.fillRect(x*164/W-3,y*104/H-3,7,7);m.fillStyle=active?'#fff122':done?'#87ff7d':kind==='boss'?'#ff5151':'white';m.fillRect(x*164/W-2,y*104/H-2,5,5);
+if(kind==='weave'){box(x,y-16,48,36,night,sun);pattern7(x-16,y-24,4,loom.a??165,loom.color||mint);if(zone7===ride7[loom.stage])stamp(star,x-5,y-48+b)}if(kind==='disk'){box(x,y-15,46,30);textAt('SSD',x,y-15,13,sun)}
+if(kind==='guild')return;oval(x,y,15,4,'#15263950');
+if(q){props7(p,t);npc(q.id,x,y+b);if(active)stamp(star,x-5,y-50+b);else if(!done)rect(x-2,y-45+b,4,5,'#fff3ac')}
+if(kind==='boss')stamp(demon,x-15,y-30+b,2);
+if(kind==='gate'){oval(x,y-18,14,18,ink);oval(x,y-18,12,16,'#bc90ff');oval(x,y-18,9,13,'#6035a7');oval(x,y-18,5+b,10,'#8defff')}
+if(kind==='loot'){stamp(boxPic,x-13,y-20,2);if(S.loot.includes(S.r))rect(x-11,y-16,22,8,ink)}
+});
+let x=Math.round(player.x),y=Math.round(player.y),b=walking?Math.round(Math.sin(t*19)*2):Math.round(Math.sin(t*3));oval(x,y,14,4,'#11213a55');rect(x-9,y-5,7,5+Math.min(0,b),ink);rect(x+2,y-5,7,5-Math.max(0,b),ink);stamp(hero,x-15,y-34+b,2,face<0);scarf7(x-8,y-13+b,2);
+if(S.gear[1]){rect(x+13,y-24+b,4,21,'#45c5fa');rect(x+14,y-24+b,2,16,'white');rect(x+10,y-10+b,10,3,'#ffde44')}
+m.strokeStyle="#ffffff99";m.strokeRect(camX*164/W,camY*104/H,w*164/W,h*104/H);m.fillStyle='#182544';m.fillRect(x*164/W-4,y*104/H-4,9,9);m.fillStyle='#67f5ff';m.fillRect(x*164/W-3,y*104/H-3,7,7);c.restore();$('engage6').textContent=dest?'寻路中…':'互动 E'}
+
+
+
+function targetPoint(){return goal()}
+return {thread:()=>go("weave"),enter,exit,resize,draw,pointer,book,interact,refresh,track:()=>go(goal()),go:j=>go(points[j]),check:()=>[points,player,dest]}})()
+function dock6(i){land7.enter(i)}
+
+const guides7=`拨两只闸刀改变输入，再按印章把四组输出记进真值表。
+把曲柄向左拉取反，再向右拉加一。拨到补码刻度。
+拨动八位开关，先调出 2.75，再改变符号位。
+填入两个数并采样，把两个字节依次拖入地址 10、11。
+将指令卡拖到对应地址，装满四格再拉下送电杆。
+转动取指、译码、执行三枚齿轮，观察 PC 和累加器。按住齿轮可连续运行。
+拖文件到只读目录，交给内核检查。再换到可写目录重试。
+拨动时钟跑两拍，再把寄存器存回进程卡，拉出另一张进程卡。
+拖探照灯逐格扫描，找到 6 后换成 5 再试。
+向下拉缆绳调用下一层，触底后逐层向上收绳。
+把黄框里的木板向左推，与前一根比较。再换升序木板。
+将墨水先滴在副本上，再滴在引用上。看哪一边会改写原件。
+先将残缺源码拖进分词和语法齿轮，修好后送过三道工序。
+横拖吊钩去找下标 3。核对地址，落钩读取。
+从节点拉出指针，先让 X 接住 B，再让 A 指向 X。
+拖三个印章到画纸，再把栈顶两张记录拖进回收槽。
+先把三份文件排满，再拖队头到打印机，补入 D，按序打完。
+从亮点沿树枝依次走左、右、左，再折回父节点。
+把两盘磁带中较小的带头记录拖到下面的输出带。
+顺序读到 E 后，把读头移到第一个能覆盖 E 的段尾。
+把号码投到它除以 40 的余数桶。再按链表顺序核对。
+拉下幕布，把两封问题送往电台，再根据回答做盲评。
+点图像查像素，拖阈值滤掉噪声，试着只留下 15 个轮廓点。
+把相邻数字滑入空位，尽量让曼哈顿距离之和趋于零。
+从读头向右划写 1 并移动，遇到 1 向下拉闸停机。
+把两张预测卡接去相反的行为，构造两种矛盾。
+拖动规模尺，分别在 10 和 20 记录四种操作量。`.split('\n');
+let pad7,buttons7=[],hand7,grab7,act7,drag7,repeat7,clock7=0;
+function mount7(){
+pad7=$('labpad');if(!pad7)return;hand7=null;paint7();if(passed5)return;
+let pos=e=>{let b=pad7.getBoundingClientRect();return [(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*320/b.height]};
+pad7.onpointerdown=e=>{let [x,y]=pos(e);if(hand7)return;let item=buttons7.find(v=>Math.abs(v.x-x)<=v.w/2&&Math.abs(v.y-y)<=v.h/2);if(!item)return;pad7.setPointerCapture(e.pointerId);grab7=item;hand7=[x,y];drag7=[x,y];if(index5===5){clearInterval(repeat7);repeat7=setInterval(()=>{if(!st.hidden&&!passed5&&index5===5)fire7(lab5.n%3);else clearInterval(repeat7)},440)}};
+pad7.onpointermove=e=>{if(hand7)hand7=pos(e)};
+pad7.onpointercancel=()=>{hand7=null;clearInterval(repeat7)};
+pad7.onpointerup=e=>{clearInterval(repeat7);if(!hand7)return;let [x,y]=pos(e);hand7=null;grab7.fn(x,y,x-drag7[0],y-drag7[1]);if(!passed5)tone(465)};
+}
+window.addEventListener('pointerup',()=>clearInterval(repeat7),true);
+window.addEventListener('blur',()=>clearInterval(repeat7));
+function fire7(i){let b=st.querySelectorAll('#controls7 button,.apparatus button')[i];if(b&&!b.disabled)b.click();else miss7('检查当前读写位置，再试一次。')}
+function miss7(s){note5(s);tone(170);render5()}
+function paint7(){
+if(!pad7||st.hidden)return;let old=c;c=pad7.getContext('2d');c.setTransform(2,0,0,2,0,0);buttons7=[];
+let a=lab5,n=a.n,v=a.v,q=index5,t=performance.now()/1000,l=a.arr,g=mint,y=sun,o=ember,b='#79caff',k='#223750',d='#0d182a',z='#4c657c',col=[g,o,b,y,'#dc9dfa',g,b,'#d39cff',y][owner6(q).i];
+let txt=(s,x,Y,h=16,color=ice)=>textAt(String(s),x,Y,h,color),hit=(x,y,w,h,fn)=>buttons7.push({x,y,w,h,fn:typeof fn==='number'?()=>fire7(fn):fn}),cell=(x,Y,w,s,fn,color=col,h=46)=>{box(x,Y,w,h,k,color);txt(s,x,Y,16,color===z?"#aec1d8":color);if(fn!=null)hit(x,Y,w,h,fn)},line=(x,Y,u,V,color=z)=>{stroke(x,Y,u,V,d,9);stroke(x,Y,u,V,color,3);let f=t*1.2%1;dot(x+f*(u-x),Y+f*(V-Y),3,ice)},drop=(X,Y,i,r=54)=>(x,h)=>Math.hypot(x-X,h-Y)<r?fire7(i):miss7('对准目标槽后再松手。'),lamp=(x,Y,s,on)=>{orb(x,Y,on?g:z,9);txt(s,x,Y+28,14,on?g:ice)},knob=(x,Y,s,i,on)=>{box(x,Y,55,87,d,on?g:z);box(x,Y,13,54,ink,z);let h=Y+(on?-17:17);box(x,h,37,25,on?'#207e75':'#455272',on?g:ice);txt(+!!on,x,h);txt(s,x,Y+62,15);hit(x,Y,55,92,i)},gear=(x,Y,r,s,i,on)=>{wheel(x,Y,r,(on?1:-1)*t*(on?1.35:.18),on?y:z);txt(s,x,Y,17,on?y:ice);hit(x,Y,r*2,r*2,i)},rail=(min,max,val,fn)=>{let X=60+480*(val-min)/(max-min);box(300,270,490,12,d,z);for(let j=0;j<=20;j++)rect(60+j*24,283,2,j%5?5:11,z);box(X,270,26,38,k,y);txt(val,X,234,18,y);hit(300,270,548,78,(x)=>fn(Math.round(min+clamp6((x-60)/480,0,1)*(max-min))))};
+rect(0,0,600,320,d);for(let i=0;i<600;i+=20)for(let j=0;j<320;j+=20)rect(i,j,2,2,'#1f3246');for(let x of [14,586])for(let Y of [14,306])screw(x,Y);txt(titles[q],300,22,16,col);
+
+switch(q){
+case 0:{let A=v,B=a.b;for(let j of [0,1]){let Y=89+125*j;for(let i of [0,1])line(112,Y,276,92+115*i,(j?B:A)?g:z);line(326,92+j*115,480,92+j*115,(j?A&B:A^B)?y:z);cell(300,92+j*115,103,j?'AND':'XOR',null,b);lamp(491,92+j*115,j?'进位 C':'和位 S',j?A&B:A^B);knob(82,Y,j?'B':'A',j,j?B:A)}cell(296,274,166,'压印  '+A+B+' → '+(A&B)+(A^B),2,y);[0,1,2,3].forEach((m,i)=>txt(bin5(m,2),415+i*41,276,14,a.seen.includes(m)?g:ice));break}
+case 1:{let w=a.word??3;wheel(157,163,94,w*Math.PI/8,y);for(let i=0;i<16;i++){let u=Math.PI*i/8;txt(i,157+112*Math.sin(u),163-112*Math.cos(u),14,i===w?y:ice)}let rad=w*Math.PI/8;stroke(157,163,157+79*Math.sin(rad),163-79*Math.cos(rad),o,6);txt(bin5(w),157,163,22);hit(157,163,238,238,(x,h,dx)=>fire7(dx<0?0:1));txt('← 取反     加 1 →',158,302,15);cell(433,104,186,'无符号　'+w,2,v?z:g);cell(433,182,186,'补码　'+(w>=8?w-16:w),3,v?g:z);txt('位权 '+(v?'−8':'8')+'   4   2   1',430,251);break}
+case 2:{let s=a.s||'00000000';[...s].forEach((h,i)=>knob(64+i*67,146,['±','4','2','1','½','¼','⅛','1/16'][i],i,+h));['符号','阶码 − 4','尾数'].forEach((h,i)=>txt(h,[64,198,434][i],68,16,[o,y,g][i]));let e=parseInt(s.slice(1,4),2)-4,m=parseInt(s.slice(4),2)/16;txt((+s[0]?'−':'')+m+' × 2^'+e+' = '+(+s[0]?-1:1)*m*2**e,300,266,24,y);break}
+case 3:{for(let j=0;j<2;j++){let Y=105+j*122;line(327,Y,444,Y,v>j?g:z);box(184,Y,305,87,k,v===j?y:z);txt('缓冲 '+(j?'B':'A')+'   '+(n?calc5[j]:'?'),182,Y-22);for(let i=0;i<8;i++){let on=n&&+bin5(calc5[j],8)[i];box(61+i*35,Y+13,29,32,on?'#257569':d,on?g:z);txt(n?+on:'·',61+i*35,Y+13)}cell(489,Y,151,'['+(10+j)+']　'+(v>j?calc5[j]:'空'),null,v>j?g:b,87);hit(184,Y,305,87,!n?0:drop(489,Y,1+j,86))}txt(n?'铜线传输　·　'+v+' / 2 字节':'先在上方输入两个数，按采样输入',300,294,15,y);break}
+case 4:{let prog=['LOAD 10','ADD 11','STORE 12','HALT'];[1,3,0,2].forEach((i,j)=>{let Y=73+55*j;line(183,Y,389,Y,j<l.length?g:z);cell(120,Y,159,prog[i],(x,h)=>{if(x<350||Math.abs(h-73-l.length*55)>26)return miss7('下一条指令应该放到地址 0'+l.length);fire7(j)},l.includes(prog[i])?z:y);cell(465,Y,201,'0'+j+'    '+(l[j]||'＿＿＿'),null,j===l.length?y:g)});txt('10 → '+calc5[0]+'     11 → '+calc5[1],158,285);cell(466,283,194,'送电到 CPU →',4,l.length===4?g:z);break}
+case 5:{let j=n%3;for(let i=0;i<3;i++){let x=140+i*160;gear(x,157,75,['取指','译码','执行'][i],i,j===i);txt(['PC  0'+(a.pc||0),'IR  '+(a.ir??'—'),'ACC  '+(a.acc??'—')][i],x,54,18,b);lamp(x,258,['RAM → IR','识别操作','写入变化'][i],j===i)}txt('['+n+'/12]',51,28,14);txt('12 → '+(a.out??'—'),532,28,14,y);break}
+case 6:{line(110,152,312,104);stroke(110,152,171,45,z);stroke(171,45,490,45,z);line(490,45,490,60);for(let i=0;i<2;i++){let X=312+i*178;box(X,120,150,125,k,v===i?y:z);txt(i?'/home':'/system',X,86);txt(i?'可写':'只读',X,120,16,i?g:o);txt(v===i&&n===1?'待检查':i?a.file??'—':a.refused?'拒绝':'—',X,155);line(X,182,396,245)}crate(108,153,B6.result,y,92,80);txt('result.txt',108,217);hit(108,153,123,132,(x,h)=>{if(x<225||h>197)return miss7('将文件拖到目录');fire7(x<401?0:1);fire7(2)});cell(397,251,266,'内核 · 检查并写入',3,n===1?y:z,58);break}
+case 7:{let who=a.who||'A';gear(145,152,85,'运行 '+who,0,v<2);txt('PC '+(a.pc??10),145,264);for(let i of [0,1]){let name=i?'B':'A',Y=98+118*i;line(220,157,408,Y);cell(443,Y,182,name+'   PC '+(a[name]??(i?40:10)),name===who?()=>miss7('恢复另一个进程的 PC'):drop(145,152,2,94),name===who?y:g,84)}if(v===2){buttons7.shift();hit(145,152,170,170,drop(443,who==='A'?98:216,1,82))}txt(a.saved?'将另一张卡拖回时钟':v===2?'拖时钟到当前卡保存':'轻触时钟走一拍',404,286,15,y);break}
+case 8:{let X=100+Math.min(3,n)*132;stroke(58,194,552,194,z,9);for(let i=0;i<4;i++)crate(100+i*132,156,[8,2,6,9][i],i<n?g:y,90,58);if(!a.stop){line(X,74,X,123,y);box(X,73,100,46,k,y);txt('查 '+(v?5:6),X,73);hit(X,73,117,75,drop(X,156,0,60))}else cell(300,77,185,v?'扫描结束':'改查 5',1);txt('比较 '+n+' 次　·　'+(a.stop?v?'未找到':'命中下标 2':'当前下标 '+n),300,258,20,y);break}
+case 9:{let k=a.stack.at(-1);gear(144,147,81,'绞盘',(x,h,dx,dy)=>fire7(dy>0?0:1),true);txt('↓ 调用　↑ 返回',140,264);for(let i=0;i<4;i++)cell(405,254-60*i,190,'F('+(3-i)+')  '+(i<a.stack.length?i===a.stack.length-1?'栈顶':'等待':'·'),null,i<a.stack.length?i===a.stack.length-1?y:g:z);txt('返回 '+(a.ret??'—'),138,44,16,g);break}
+case 10:{let j=a.j??1;a.vals.forEach((h,i)=>{let x=113+i*124;box(x,231-h*21,90,h*42,k,i===j?y:g);txt(h,x,210);if(i===j)hit(x,231-h*21,106,h*42,(u)=>u<x-40?fire7(0):miss7('向左推到前一个位置作比较'))});txt('比较 '+n+'　交换 '+(a.swaps||0),179,275);if(j===4&&!v)cell(444,272,174,'换升序输入',1);break}
+case 11:{line(305,226,480,155,n===2?g:z);cell(301,243,167,'原件  i = '+(n===2?6:5),null,g);cell(113,155,165,'副本 @90   '+(n?6:5),null,b,85);cell(480,155,165,'引用 → @80',null,y,85);orb(300,88,b,32);txt('+1',300,88,20);hit(300,88,90,90,(x,h)=>x<210?fire7(0):x>387?fire7(1):miss7('将 +1 拖到副本或引用'));break}
+case 12:{for(let i=0;i<3;i++){let x=117+i*183;gear(x,193,65,['分词','语法','生成'][i],null,i===n);buttons7.pop()}cell(300,76,400,($('edit5').value||'空').slice(0,29),(x,h)=>{if(h>120)fire7(clamp6(Math.floor((x-26)/183),0,2))},y);txt(n===3?'x = '+a.src.match(/\d+/g).reduce((s,x)=>s+ +x,0):n===2?'赋值 → 加法':n===1?'记号已拆出':'向下拖动源码条',300,287,16,g);break}
+
+case 13:{let X=86+107*v;stroke(51,62,550,62,z,9);line(X,72,X,136,y);box(X,77,63,43,k,y);txt('▼',X,77);hit(300,83,565,90,x=>fire7(clamp6(Math.round((x-86)/107),0,4)));[18,7,25,42,9].forEach((h,i)=>{let u=86+i*107;crate(u,171,h,i===v?y:ice,86,58);txt('['+i+']',u,225);hit(u,165,91,84,()=>{if(i!==v)return fire7(i);$('addr').value=1000+i*4;fire7(5)})});txt('地址 = 1000 + '+v+' × 4 = '+(1000+v*4)+'   ·   点箱子落钩',300,276,17,y);break}
+case 14:{let nodes={A:[105,102],B:[487,102],X:[298,236]};for(let [s,h] of Object.entries(a.ptr)){if(h!=='∅')line(...nodes[s],...nodes[h],g)}for(let [s,[X,Y]] of Object.entries(nodes)){cell(X,Y,140,s+' → '+a.ptr[s],(x,h)=>{let j=Object.keys(nodes).find(i=>Math.hypot(nodes[i][0]-x,nodes[i][1]-h)<82);if(s==='X'&&j==='B')fire7(1);else if(s==='A'&&j==='X')fire7(0);else if(s==='A'&&j==='B')fire7(2);else miss7('请从 X 或 A 拉向后继节点')},s==='X'?y:g,70);txt({A:'0x10',X:'0x90',B:'0x40'}[s],X,Y-50,15)}break}
+case 15:{box(256,155,234,193,'#feefcd',y);let forms=['● 圆','■ 方','▲ 角'];forms.forEach((s,i)=>{cell(73,84+i*76,60,s,drop(256,155,i,118),l.includes(i)?z:[o,g,b][i],54)});l.forEach((i,j)=>{txt(forms[i][0],211+i*44,135+i%2*52,74,[o,g,b][i]);cell(478,188-j*54,143,(j===l.length-1?'顶 ':'')+forms[i],j===l.length-1?drop(478,269,3,68):null,j===l.length-1?y:z)});cell(478,269,143,'回收 · 撤销',null,o);txt('操作栈 '+l.length+'　撤销 '+n,250,282);break}
+case 16:{let pts=[[285,85],[363,220],[195,220]];for(let i=0;i<3;i++)line(...pts[i],...pts[(i+1)%3]);pts.forEach(([X,Y],i)=>{cell(X,Y,96,a.buf[i]||'空',i===n%3?drop(516,152,1,76):()=>miss7('先取读指针所在的队头，后来的文件还要等待。'),n%3===i?y:b,60);txt(i+' '+(n%3===i?'读':'')+(v%3===i?'写':''),X,Y+49,15)});cell(78,152,92,'ABCD'[v]||'结束',drop(...pts[v%3],0,60),g,80);cell(516,152,111,'打印机',null,y,80);txt(l.join(' '),512,216);txt((v-n)+'/3',280,168);break}
+case 17:{let pts={1:[303,60],2:[182,126],3:[432,126],4:[94,197],5:[276,197],10:[197,274],11:[355,274]},p=[1,2,5,10,5][n];for(let i of Object.keys(pts))if(i>1)line(...pts[i>>1],...pts[i]);for(let [i,[X,Y]] of Object.entries(pts)){orb(X,Y,+i===p?y:b,21);txt(i,X,Y)}hit(...pts[p],62,62,(x,h)=>{let k=[p*2,p*2+1,p>>1].findIndex(i=>pts[i]&&Math.hypot(x-pts[i][0],h-pts[i][1])<45);if(k>=0)fire7(k);else miss7('必须沿相邻的树枝移动')});txt('k = '+p,502,259,18,y);break}
+case 18:{[[2,6,9],[1,4,8]].forEach((arr,i)=>{let Y=82+i*82;wheel(66,Y,33,t+i,g);wheel(531,Y,33,-t,y);stroke(100,Y,490,Y,z,15);txt(i?'乙':'甲',126,Y);arr.forEach((x,j)=>{let head=arr.find(v=>!l.includes(v));cell(204+j*112,Y,74,l.includes(x)?'·':x,x===head?(x,h)=>h>225&&x>85&&x<515?fire7(i):miss7('拖入底部输出带'):null,x===head?y:z,55)})});box(298,265,417,56,k,g);txt('输出带   '+l.join('  '),298,265);break}
+case 19:{let X=100+132*(n<2?n:1);line(55,63,550,63);box(X,75,91,43,k,y);txt('▼ E',X,75);['ABC','DEF','GHI','JKL'].forEach((s,i)=>{let u=100+i*132;cell(u,166,108,a.seen.includes(i)?s:'···',null,a.seen.includes(i)?g:z,73);txt(n<2?'页 '+(i+1):'≤ '+s[2],u,233,19,y)});hit(X,75,106,65,(x,h)=>{let i=Math.round((x-100)/132);if(h<119||i<0||i>3||n<2&&i!==n)return miss7('先按顺序读取，再使用段尾索引');fire7(n<2?0:i)});txt('顺序读 '+Math.min(2,n)+' 页   /   索引读 '+(n===3?1:0)+' 页',300,278);break}
+case 20:{if(n<3)cell(300,79,188,(n===2?'查找 ':'投递 ')+(n?123:83),(x,h)=>{let i=Math.round((x-78)/109);if(h<127||i<0||i>4)return miss7('向下拖到桶里');$('bucket').value=i;fire7(0)},y);for(let j=0;j<5;j++){let x=78+j*109;box(x,175,92,84,k,j===3&&n?g:z);txt('桶 '+j,x,175)}l.forEach((x,i)=>cell(302+i*133,264,119,x,i+1,i===v?y:z));txt('mod 40',91,73);break}
+case 21:{if(n===0){box(300,150,428,136,k,z);txt('甲   /   乙',300,159,23);cell(300,73,430,'↓ 拉下匿名幕布',(_,h)=>h>140?fire7(0):miss7('向下拉动隔板'),y)}else{for(let j of [0,1]){let X=153+292*j;box(X,101,264,120,k,g);txt(j?'乙':'甲',X,66);let human=j===a.flip;txt(n<2?'等待提问':human?'先找个屋檐，再看雨势。':'我会寻找室内地点，',X,101,14);txt(n<2||human?'':'并检查天气预报。',X,125,14);if(n>2)txt(human?'刚才，先躲雨嘛。':'刚才的决定是先寻找室内地点。',X,191,14,b)}if(n<3)cell(300,250,302,n===1?'↑ 突然下雨怎么办？':'↑ 你刚才先做什么？',(x,h)=>h<165?fire7(1):miss7('向上送至匿名电台'),y);else ['甲像机器','乙像机器','证据不足'].forEach((s,i)=>cell(113+187*i,258,150,s,2+i))}break}
+case 22:{let img=Array.from({length:64},(_,k)=>{let i=k%8,j=k>>3;return (i>=2&&i<=5&&j>=2&&j<=5?190:30)+(i*13+j*7)%25}),lim=a.limit??5,m=a.pick??18;let count=0;img.forEach((w,i)=>{let delta=Math.max(i%8?Math.abs(w-img[i-1]):0,i>7?Math.abs(w-img[i-8]):0),on=delta>=lim;if(on)count++;for(let j of [0,1]){let x=51+i%8*22+j*317,Y=52+(i>>3)*22,h=j&&n?on?240:20:w;rect(x,Y,21,21,'rgb('+h+','+h+','+h+')');if(i===m){c.strokeStyle=y;c.lineWidth=2;c.strokeRect(x,Y,21,21)}hit(x+11,Y+11,22,22,()=>{a.pick=i;fire7(1)})}});txt('地址 +'+m,299,56,14,y);txt('灰度 '+img[m],299,81);txt('('+m%8+', '+(m>>3)+')',299,112);txt(count+' 点',299,142,16,g);cell(299,188,110,'验证',2,y);rail(1,220,lim,w=>{a.limit=w;fire7(1)});break}
+case 23:{let s=a.slide,zero=s.indexOf('0'),u=i=>[144+i%3*84,85+(i/3|0)*84];[...s].forEach((h,i)=>{let valid=slideMoves(s).includes(i);cell(...u(i),78,h==='0'?'':h,valid?drop(...u(zero),i,48):null,valid?y:z,78)});txt('移动 '+n+' 步',469,91,18,g);txt('估价 '+[...s].reduce((d,v,j)=>+v?d+Math.abs(j%3-(v-1)%3)+Math.abs((j/3|0)-((v-1)/3|0)):d,0),469,120,16,y);txt('目标',469,145);['1  2  3','4  5  6','7  8  ·'].forEach((s,i)=>txt(s,469,183+i*30,20));break}
+case 24:{for(let i of [0,1])wheel(80+i*440,156,61,t*(i?1:-1),i?b:y);box(300,154,372,85,'#d4af77',y);for(let i=0;i<18;i++){rect(128+20*i,118,7,7,d);rect(128+20*i,181,7,7,d)}a.tape.forEach((h,i)=>cell(210+i*90,154,72,h,null,i===n?y:z));let X=210+n*90;cell(X,76,84,a.stop?'HALT':'S ▼',null,y);hit(X,115,92,166,(x,h,dx,dy)=>fire7(dx>dy?0:1));txt('读 0 → 写 1 右移       读 1 ↓ 保留停机',300,262,17);break}
+case 25:{for(let i of [0,1]){let Y=91+135*i;if(a.seen.includes(i))line(171,Y,438,317-Y,o);cell(113,Y,158,i?'预测不停机':'预测停机',drop(488,317-Y,i,83),a.seen.includes(i)?z:y,72);cell(488,Y,157,i?'无限循环':'马上停机',null,b,70)}txt('D(D)',300,157,21);txt(a.seen.length+' / 2  矛盾',300,288);break}
+case 26:{let w=a.limit??4,nums=[3*w+1,w*w,w**3,2**w];nums.forEach((h,i)=>{let Y= 58+i*41,X=105+327*h/Math.max(...nums);txt(['3n+1','n²','n³','2ⁿ'][i],59,Y);stroke(109,Y,437,Y,k,11);stroke(106,Y,X,Y,i===3?o:g,8);wheel(X,Y,12,t*3,y);txt(h,516,Y,15)});rail(1,30,w,x=>change5('limit',x));cell(492,223,106,'记录',0);txt('已记录 '+a.seen.join(' / '),115,220,15);break}
+}
+if(hand7){line(...drag7,...hand7,y);orb(...hand7,y,12);if(Math.hypot(drag7[0]-hand7[0],drag7[1]-hand7[1])>16&&![0,1,2,5,9,22,26].includes(q)){c.globalAlpha=.88;let [x,h]=hand7,w=Math.min(130,grab7.w),H=Math.min(72,grab7.h);c.drawImage(pad7,(grab7.x-w/2)*2,(grab7.y-H/2)*2,w*2,H*2,x-w/2,h-H/2,w,H);c.globalAlpha=1}}
+c=old}
+
+let play7,draft7,paused7,singleStep7;
+function undemo7(){if(!draft7)return;clearInterval(play7);({lab5,notes5,notice5,calc5,help5}=draft7);let inputs=draft7.inputs;draft7=null;render5();for(let [key,value] of inputs)if($(key))$(key).value=value}
+function toggle7(){paused7=!paused7;render5()}
+function single7(){paused7=true;if(!lab5.finished)singleStep7();else render5()}
+function demo7(){let i=index5,snapshot={lab5,notes5,notice5,calc5,help5,inputs:[...st.querySelectorAll('input[id]')].map(el=>[el.id,el.value])};enter5(i);draft7=snapshot;paused7=false;
+let steps=[[2,0,2,1,2,0,2],[0,1,3],[1,2,4,6,7,0],[0,1,2],[2,0,3,1,4],[0,1,2,0,1,2,0,1,2,0,1,2],[2,3,1,2,3],[0,0,1,2,0,0,1,2,0],[0,0,0,1,0,0,0,0],[0,0,0,1,1,1,1],[0,0,0,0,0,0,1,0,0,0],[0,1],[0,1,0,1,2],[3,5],[1,0],[0,1,2,3,3],[0,0,0,1,0,1,1,1],[0,1,0,2],[1,0,1,0,1,0],[0,0,1],[0,0,0,1,2],[0,1,1,4],[1,2],[3,4,7,8],[0,0,1],[0,1],[0,0]][i];let j=0;lab5.preview=true;render5();singleStep7=()=>{if(passed5||j>=steps.length||st.hidden)return clearInterval(play7);if(i===12&&j===2){lab5.src='x = 4 + 3';render5()}if(i===13)$('addr').value=1012;if(i===20)$('bucket').value=3;if(i===22&&j)change5('limit',60);if(i===26)change5('limit',j?20:10);lab5.flash=performance.now();fire7(steps[j++])};play7=setInterval(()=>{if(!paused7)singleStep7()},S.gear[1]?560:1080)}
+
+const ride7=[0,1,5,2,7,3,4,6,8],stops7=['编织第一行','定位字节','反色模板','逐拍写回','铺开花纹','队列调度','索引归档','调色与显存','修补坏点'];
+B6.loom??={stage:0};let loom=B6.loom,design7,over7=false;
+function scarf7(x,y,z=1){if(!B6.scarf)return;let {a,color}=B6.scarf;for(let j=0;j<4;j++)for(let i=0;i<8;i++)rect(x+i*z,y+j*z,z,z,(a>>(7-i)&1)^(j%2)?color:'#192438')}
+function trail7(){let h=loom.stage;
+show('支线 · 给小兔织一条围巾','<div class="bus6"><canvas width="120" height="64" style="float:right" id="scarf7"></canvas>'+(h===9?'已穿戴　'+bin5(B6.scarf.a,8):'进度 '+h+' / 9　'+(h?bin5(loom.a,8):'等待第一行'))+'<br>从八个开关开始，让同一段花纹经过九台机器。</div><div class="tiles">'+ride7.map((i,j)=>btn((j<h?'✓ ':j===h?'◆ ':'')+nodes6[i].code+'　'+stops7[j],'travel6('+i+')',j===h?'accent':'')).join('')+'</div><p>每张地图里都有一台像素织机。点地图里的「围巾」标记前往。中途会自动保存整条支线。</p>'+ (h===9?btn('再织一条，保留旧款直到完成','loom.stage=0;store6();trail7()','primary'):btn(zone7===ride7[h]?'走到织机':'追踪到'+nodes6[ride7[h]].name,'toLoom7()','primary')));
+let old=c;c=$('scarf7').getContext('2d');if(h>0)pattern7(3,3,14,loom.a,loom.color||mint);else stamp(hero,34,3,4);c=old}
+function toLoom7(){closePop();if(zone7===ride7[loom.stage])land7.thread();else{over7=true;travel6(ride7[loom.stage])}}
+function pattern7(x,y,z,a,color,rows=4,flip=-1){for(let j=0;j<rows;j++)for(let i=0;i<8;i++){let on=(a>>(7-i)&1)^(j%2)^(j*8+i===flip);rect(x+z*i,y+z*j,z-1,z-1,on?color:'#344560')}}
+function openLoom7(){
+if(zone7!==ride7[loom.stage])return trail7();keys.clear();dest=null;
+design7={a:loom.stage?loom.a:0,n:0,v:0,arr:[],color:loom.color||mint,err:Math.floor(Math.random()*32),info:''};viewLoom7()}
+function finish7(){
+let a=design7,h=loom.stage,src=ride7[h],dst=ride7[h+1];
+if(!h){loom.a=a.a;loom.color=mint}if(h===2)loom.neg=a.v;if(h===7)loom.color=a.color;
+loom.stage++;closePop();if(h===8){let fresh=!B6.scarf;B6.scarf={a:loom.a,color:loom.color};S.coins+=fresh?30:0;save();store6();land7.refresh();tone(990);say6('花纹校验通过，围巾已穿戴'+(fresh?'　金币 +30':''));return}
+let msg='围巾 '+loom.stage+'/9　'+nodes6[src].code+' → '+nodes6[dst].code+'　'+stops7[h+1];
+dispatch6(src,dst,bin5(loom.a,8),msg,false);say6(msg,3000)}
+function viewLoom7(){
+let a=design7,h=loom.stage,w=a.a,k=a.n,base=64+(w%4)*8,slot=(w>>2)%8,addr=base+slot,byte=bin5(w,8),goal=[
+'点亮八个开关中的一部分，保留明暗两种颜色。左端权重 128，右端权重 1。',
+'花纹来自 '+byte+'。一行 8 字节，行首地址 '+base+'。把它拖到下标 '+slot+' 的存储格里。',
+'逐位异或 11111111，做出反色行。把下排需要亮的位拨上，原行和反色行每列恰有一盏灯亮。',
+'先加载原行，再与 255 异或，最后写到相邻的反色缓冲区。依次选取三条指令。',
+'拖动边界控制循环次数。循环体每次写两行，一行原色，一行反色。正好铺满四行就停。',
+'两份任务轮流使用 CPU。按就绪队列顺序把行拖到织机，每个任务拿到一个时间片只写一行，再回到队尾。',
+'围巾编号为 '+w+'。索引牌是每页最大编号，点第一张能覆盖编号的牌。',
+'点色盘给织物染色，再点一个亮格读取显存坐标，查看它引用的颜色。',
+'传输时一个比特翻转了。左侧是原稿，点击右侧唯一不同的像素，把它翻回来。'][h];
+show('像素织机　'+(h+1)+'/9　'+stops7[h],'<p>'+goal+'</p><canvas id="machine7" width="1200" height="570" style="display:block;width:100%;touch-action:none;cursor:pointer;border-radius:12px"></canvas><div class="bus6" id="hint7"></div><div class="actions">'+btn(h===8?'穿上围巾':'传到'+nodes6[ride7[h+1]]?.name,'finish7()','primary')+btn('重试','openLoom7()')+btn('路线','trail7()')+'</div>');
+let cv=$('machine7'),old=c;c=cv.getContext('2d');c.scale(2,2);rect(0,0,600,285,night);
+let spots=[],ready=false,msg='',spot=(x,y,w,h,f)=>spots.push({x,y,w,h,f}),label=(s,x,y,color=ice,size=17)=>textAt(s,x,y,size,color),card=(x,y,w,s,fn,color=sun,H=54)=>{box(x,y,w,H,'#27374e',color);label(s,x,y,color);if(fn)spot(x,y,w,H,fn)},err=s=>a.info=s;
+function bar(y,val,fn){for(let i=0;i<8;i++){let b=val>>(7-i)&1;card(90+i*60,y,52,b,fn?()=>fn(128>>i):null,b?mint:'#8395ba')}}
+if(h===0){bar(94,w,m=>a.a^=m);for(let i=0;i<8;i++)label(128>>i,90+i*60,143);pattern7(172,186,32,w,mint,1);msg=byte+' = '+w;ready=w>0&&w<255}
+if(h===1){card(300,75,174,byte,(x,y)=>{if(y>138&&Math.abs(x-90-slot*60)<30)a.n=1;else err('先算行首地址 + 下标。')});for(let i=0;i<8;i++)card(90+i*60,189,54,k&&slot===i?w:base+i,null,k&&slot===i?mint:sun);msg=k?'RAM['+addr+'] = '+w:'拖上方字节到目标地址';ready=!!k}
+if(h===2){bar(78,w);label('XOR   11111111',300,142);bar(207,a.v,m=>a.v^=m);ready=a.v===(w^255);msg='当前 '+bin5(a.v,8)+'　尚有 '+[...bin5((w^255)^a.v,8)].filter(x=>x==='1').length+' 位需要调整'}
+if(h===3){label('RAM['+addr+'] = '+w+'       ACC = '+(k?k===1?w:loom.neg:'—'),300,58);[2,0,1].forEach((m,i)=>card(118+i*182,137,158,['LOAD '+addr,'XOR #255','STORE '+(addr+64)][m],()=>{if(k===m)a.n++;else err('先读进 ACC，反色后再写出。')},m<k?mint:sun));pattern7(205,202,24,w,mint,k===3?2:1);msg=k===3?'写回 '+loom.neg+'，与逻辑单元一致。':'已执行 '+k+' 条';ready=k===3}
+if(h===4){pattern7(205,43,24,w,mint,2*k);stroke(87,230,513,230,'#6785a3',8);for(let i=0;i<=3;i++)card(90+140*i,230,50,i,null,i===k?mint:sun,41);spot(300,229,550,80,x=>a.n=clamp6(Math.round((x-90)/140),0,3));msg='for (i = 0; i < '+k+'; i++)　写入 '+2*k+' / 4 行'+(k===3?'，越界！':'');ready=k===2}
+if(h===5){pattern7(347,88,26,w,mint,k);box(451,140,218,114,'#11223355','#89aacc');for(let i=0;i<2;i++)if(k<4&&!(k===3&&i===0))card(144,86+i*101,196,i?'B · 反色':'A · 原色',(x,y)=>{if(x>327&&i===k%2)a.n++;else err('当前队头是 '+(k%2?'B':'A')+'。拖到右侧输出区。')});ready=k===4;msg='已输出 '+k+' 行　就绪队列 '+['A B','B A','A B','B','空'][k]}
+if(h===6){for(let i=0;i<4;i++){let x=106+i*130;card(x,127,110,'≤ '+(63+i*64),()=>{a.n++;a.v=1+i},a.v===i+1?mint:sun,90);label('页 '+(i+1),x,206)}ready=a.v===1+(w>>6);msg='已读 '+k+' 页'+(k?'　该页范围 '+((a.v-1)*64)+'–'+(a.v*64-1)+(ready?'，找到花纹。':'，未命中。'):'')}
+if(h===7){pattern7(148,33,38,w,a.color);[mint,sun,ember,'#cc9aff','#63c4ff'].forEach((color,i)=>card(131+84*i,232,62,'●',()=>{a.color=color;a.v=1;a.n=0},color));spot(300,109,304,152,(x,y)=>{let u=Math.floor((x-148)/38),v=Math.floor((y-33)/38);if((w>>(7-u)&1)^(v%2)){a.n=1;a.addr=8*v+u}else err('暗格使用底色，试试亮格。')});ready=k&&a.v;msg=k?'VRAM['+a.addr+'] → 调色板 1 → '+a.color:'选择颜色，再探测亮格。'}
+if(h===8){pattern7(33,85,31,w,a.color);pattern7(319,85,31,w,a.color,4,k?-1:a.err);spot(443,147,248,124,(x,y)=>{if(Math.floor((x-319)/31)+8*Math.floor((y-85)/31)===a.err)a.n=1;else err('这一格与原稿相同，比较另一格。')});label('原稿',155,45);label('接收',439,45);ready=k;msg=k?'32 位全部一致':'两张图异或后有 1 位为 1。'}
+c=old;$('hint7').textContent=a.info||msg;$('body').querySelector('.actions button').disabled=!ready;
+let at=e=>{let b=cv.getBoundingClientRect();return [(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*285/b.height]},pick;
+cv.onpointerdown=e=>{let [x,y]=at(e);cv.setPointerCapture(e.pointerId);pick=spots.find(p=>Math.abs(x-p.x)<p.w/2&&Math.abs(y-p.y)<p.h/2)};
+cv.onpointerup=e=>{if(pick){a.info='';pick.f(...at(e));tone();viewLoom7()}}}
+
+function atlas(){mapBook6()}
+function makePoints(){}
+function boot6(){
+st.hidden=true;if(B6.loc&&Number.isFinite(B6.loc.x)&&Number.isFinite(B6.loc.y))Object.assign(me6,spot6(B6.loc.x,B6.loc.y));
+build6();tag6();resize6();hud();c=$('badge6').getContext('2d');stamp(hero,0,0);c=screen6;board6.onpointerdown=pointer6;window.onresize=resize6;new ResizeObserver(resize6).observe($('map6'));
+document.querySelectorAll('#drive6 button').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);dest=null;route6=[];arrive6=null;flash6=null;keys.add(b.dataset.dir)};b.onlostpointercapture=()=>keys.delete(b.dataset.dir)});
+if(B6.pending){let a=B6.pending;B6.pending=null;dispatch6(a.src,a.dst,a.label,a.msg,a.fresh,a.via)}
+onkeydown=boardKey6;onkeyup=e=>keys.delete(keyOf(e));onblur=()=>keys.clear();window.addEventListener('pagehide',store6);requestAnimationFrame(draw6)}
+boot6();
+</script></html>

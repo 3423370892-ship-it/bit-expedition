@@ -1,0 +1,110 @@
+function outer(r){return ['#558d44','#482d36','#b5deea','#915536','#568664','#239fc4','#377eb0','#161439','#394854'][r]}
+function shadeMap(r){
+if(r===5)return;
+let a=regions[r];rect(0,0,W,H,outer(r));
+if(r===0||r===3||r===4){for(let j=0;j<2000;j++){let x=rnd(W),y=rnd(H);oval(x,y,10,9,a[6]);oval(x,y-3,8,7,a[5])}}
+if(r===7)for(let i=0;i<1500;i++)rect(rnd(W),rnd(H),1,2,'#e3dcff');
+if(r===2||r===8)for(let i=0;i<80;i++){let x=rnd(W),y=rnd(H);for(let h=0;h<51;h++)rect(x-h,y+h,h*2+1,2,h<14?'#fffafa':'#708596')}
+for(let y=0;y<H;y+=2){let start=-1;for(let x=0;x<W;x+=2){if(land(x,y)){if(start<0)start=x}else if(start>=0){rect(start-5,y,x-start+10,6,a[6]);rect(start,y,x-start,2,a[4]);start=-1}}}
+if(r===1||r===8||r===7){for(let y=20;y<500;y+=20)for(let x=20;x<800;x+=20)if(land(x,y)){rect(x,y,19,1,'#14213944');rect(x,y,1,19,'#14213944');rect(x+2,y+2,2,2,'#fff3bb77')}}
+if(r===6)for(let x=20;x<795;x+=9)for(let y=342;y<460;y+=7)if(land(x,y))rect(x,y,8,6,'#80533566')
+}
+function landmark(x,y,s){
+let r=S.r;
+if(r===1){block(x,y,9,15);rect(x-9,y-25,18,25,ink);rect(x-7,y-22,14,20,'#65566a');for(let j of [0,1,2])rect(x-5,y-18+j*6,10,3,'#ff9754');rect(x-4,y-36,8,12,ink);rect(x-2,y-34,4,8,'#ff6b26');return}
+if(r===7||r===8){block(x,y,6,11);let h=16+rnd(22);rect(x-9,y-4,19,6,ink);rect(x-6,y-h,13,h-4,r===7?'#413278':'#566877');rect(x-4,y-h,4,h-5,r===7?'#bfa4ff':'#c7c9ba');rect(x-8,y-h,17,4,'#26304d');rect(x-6,y-h+1,13,2,r===7?'#6fffee':'#c5bb91');if(r===7)oval(x,y-h-6,3,5,'#9afaff');return}
+if(r===2){block(x,y,8,13);rect(x-3,y-26,6,26,'#583d43');for(let j=0;j<3;j++)for(let h=0;h<16;h++)rect(x-h+2,y-47+j*11+h,h*2+1,1,h<10?'#f8ffff':'#32718a');return}
+tree(x,y,s)}
+function beacon(x,y,r){
+if(r===0||r===5)return;
+let col=['','#ff9b4e','#a1f2ff','#ffc361','#ffaddc','','#99ebfa','#a598ff','#e6ce8e'][r];
+rect(x-38,y-65,76,29,ink);rect(x-35,y-62,70,24,regions[r][6]);for(let u=-33;u<35;u+=8)rect(x+u,y-60,4,19,col);
+if(r===1||r===6){for(let i=-1;i<=1;i+=2){rect(x+i*33-5,y-83,10,43,ink);rect(x+i*33-3,y-83,6,41,col)}}
+if(r===2||r===7){oval(x,y-60,23,22,ink);oval(x,y-60,20,19,col);rect(x-1,y-74,3,15,ink);rect(x-1,y-61,12,3,ink)}
+if(r===8||r===4||r===3){for(let j=0;j<22;j++){rect(x-j*2,y-82+j,4*j+2,2,ink);if(j>4)rect(x-j*2+4,y-81+j,j*4-6,1,col)}}
+stamp(star,x-10,y-48,2)}
+const W=820,H=520,bg=document.createElement('canvas');bg.width=W;bg.height=H;let g=bg.getContext('2d'),c=g,seed,points,player={x:400,y:302},dest=null,keys=new Set(),camX,camY,t=0,face=1,walking=false;
+const rnd=n=>(seed=seed*16807%2147483647)%n,ink='#282541';
+function rect(x,y,w,h,k){c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
+function oval(x,y,w,h,k){for(let a=-h;a<=h;a++){let b=Math.round(w*Math.sqrt(1-a*a/h/h));rect(x-b,y+a,2*b+1,1,k)}}
+function stamp(s,x,y,z=1,flip=false){let a=s.split('/'),pal={x:ink,w:'#fff8e7',d:'#bac8d8',r:'#ec4656',p:'#ffaaa0',g:'#7bdc78',b:'#4a94d9',y:'#ffdf58',o:'#e78437',u:'#a874db',t:'#87533c'};a.forEach((row,j)=>[...row].forEach((v,k)=>{if(pal[v])rect(x+(flip?row.length-1-k:k)*z,y+j*z,z,z,pal[v])}))}
+const hero='...xxx..xxx..../..xwwx..xwwx.../..xpwx..xpwx.../..xpwx..xpwx.../..xwwxxxxwwx.../.xwwwwwwwwwwx../xwwwwwwwwwwwwx./xdwwwxwwwwxwwx./xdwpwxwwwwxwpx./.xdwwwwxpwwwx../..xddddwwwwx.../xxrrrrrrrrrrx../xrxxbbbbbbxx.../xxxdwybbwywdx../..xxxbbbbxxx...',
+demon='xx...........xx/xrx.........xrx/xrrx.xxxxx.xrrx/.xoxxuuuuuxxox./..xuuuuuuuuuux./.xuuxxxxxxxuux./.xuxryxxxyrxux./..xuxxxxxxxux../xx.xuwxwxwux.xx/xuxxuuuruuuxxux/xuuxxxrrrxxxuux/.xxuxxyyyxxuxx./...xuxxxxxux.../..xxxx...xxxx..',
+boxPic='.xxxxxxxxxxx./xtoooooooootx/xyyyytttyyyyx/xytttyyytttyx/xxxxxxyxxxxxx/xyttxyoyxttyx/xyttxyyyxttyx/xytttxxxtttyx/xyyyyyyyyyyyx/xxxxxxxxxxxxx',
+star='....xx..../...xyyx.../...xyyx.../xxxyyyyxxx/xyyyyyyyyx/.xoyyyyox./..xyyyyx../.xyyxxyyx./.xxx..xxx.';
+function land(x,y){let r=S.r;if(x<24||x>796||y<30||y>488)return false;let u=Math.abs(x-410),v=Math.abs(y-260);switch(r){
+case 0:return u<350+22*Math.sin(y*.039)&&v<202+18*Math.cos(x*.033)
+case 1:return u<320&&v<202&&(v<130||u<235)
+case 2:return v<207-22*Math.sin(x*.043)&&u+v*.4<380
+case 3:return u<335+32*Math.sin(y*.022)&&v<182+36*Math.sin(x*.019)
+case 4:return u*u/370**2+v*v/234**2<1||u<110||v<68
+case 6:return y<340&&u<375||u<211||y<401&&u<330
+case 7:return u+v*1.2<453&&v<201||u<65||v<54
+case 8:return u<350&&v<201&&(u<156||v<139||u>236)
+default:return (u/383)**4+(v/226)**4<1}}
+let blocked=new Uint8Array(W*H);
+function block(x,y,w,h){for(let j=y-h;j<=y;j++)blocked.fill(1,j*W+x-w,j*W+x+w)}
+function walk(x,y){return !blocked[Math.round(y)*W+Math.round(x)]&&land(x,y)&&!points.some(p=>Math.abs(x-p.x)<(p.kind==='guild'?40:13)&&y<p.y-4&&y>p.y-(p.kind==='guild'?54:23))}
+function tree(x,y,s){block(x,y+1,9,14);let a=regions[S.r],hi=['#addf58','#f3a343','#eaffff','#ffab36','#ffb9d8','#a6de51','#b1c954','#cf94fa','#93ccb4'][S.r];oval(x,y,14,4,'#1c524b50');rect(x-4,y-18,8,18,'#583743');rect(x-2,y-16,3,15,'#af6940');
+for(let [u,v] of [[0,-18],[-7,-22],[7,-22],[0,-30]]){oval(x+u,y+v,11,10,'#234444');oval(x+u,y+v-2,10,9,a[6]);oval(x+u-2,y+v-5,8,6,hi);for(let b=0;b<7;b++)rect(x+u+rnd(14)-8,y+v-rnd(10),3,2,b%2?a[6]:hi)}
+if(s%3===0)for(let b=0;b<4;b++)rect(x-10+rnd(20),y-14-rnd(18),3,3,S.r===2?'white':'#fa6253')}
+function house(x,y){
+oval(x,y,52,9,'#19334455');rect(x-39,y-46,78,46,ink);rect(x-36,y-42,72,39,'#ffe0a2');for(let u=-36;u<37;u+=12)rect(x+u-1,y-40,3,39,'#925242');
+for(let u of [-24,24]){rect(x+u-8,y-26,17,18,ink);rect(x+u-6,y-24,13,13,'#71c8db');rect(x+u,y-24,2,13,ink);rect(x+u-6,y-18,13,2,ink);rect(x+u-9,y-10,19,4,'#bd6751')}
+rect(x+18,y-74,12,25,ink);rect(x+20,y-72,8,20,'#a16b63');rect(x+16,y-76,16,5,'#ecb879');
+for(let j=0;j<7;j++){let w=31+j*3;rect(x-w,y-69+j*5,2*w,9,ink);rect(x-w+2,y-68+j*5,2*w-4,5,'#b13746');for(let a=0;a<2*w-8;a+=7)rect(x-w+3+a,y-68+j*5,6,3,j<2?'#ff9350':'#ee6041')}
+rect(x-11,y-24,22,24,ink);rect(x-8,y-21,16,21,'#975341');rect(x+3,y-12,3,3,'#ffdf58');stamp(star,x-10,y-48,2);
+}
+function list(r=S.r){return quests.filter(q=>q.r===r)}
+function next(r=S.r){return list(r).find(q=>!S.done.includes(q.id))}
+function build(){
+blocked.fill(0);let r=S.r,a=regions[r];seed=345+r*180;c=g;
+points=[{x:288,y:261,kind:'guild',label:'冒险者协会'},{x:683,y:182,kind:'boss',label:'终焉魔王'},{x:154,y:361,kind:'loot',label:'宝箱'},{x:568,y:415,kind:'gate',label:'传送门'},...list().map((q,j)=>({x:[478,598,375,173,482][j],y:[262,343,135,176,391][j],kind:'quest',label:q.name.split(' ').pop(),q}))];
+if(r){
+const layouts=[[],[[520,237],[209,382],[421,113]],[[508,338],[264,117]],[[468,196],[542,401],[160,249]],[[541,306],[363,122]],[[500,240],[543,355],[385,117],[165,179],[311,385]],[[484,354],[177,204],[476,117]],[[469,221],[337,410],[585,309]],[[484,317],[252,127],[609,374]]];
+points.slice(4).forEach((p,j)=>[p.x,p.y]=layouts[r][j]);points[2].x=r%2?665:111;points[2].y=r%2?312:339;
+}
+rect(0,0,W,H,a[7]);for(let k=0;k<4000;k++)rect(rnd(W),rnd(H),rnd(13)+2,1,'#ffffff30');
+for(let y=0;y<H;y++){let w=383*Math.pow(Math.max(0,1-Math.pow((y-260)/226,4)),.25);if(!w)continue;w=Math.round(w+Math.sin(y*.11)*3);for(let [n,k] of [[22,'#ffffff88'],[19,'#79e1dc'],[12,'#fff4bc'],[6,'#d69d63'],[2,'#ffe19b'],[-4,a[5] ],[-9,a[4]]])rect(410-w-n,y,2*(w+n),1,k)}
+shadeMap(r);for(let k=0;k<8400;k++){let x=rnd(W),y=rnd(H);if(!land(x,y))continue;rect(x,y,2+rnd(6),2,k%2?'#fffaca25':'#19593718');if(k%6===0){rect(x,y,1,3,a[5]);rect(x+2,y-1,1,3,a[5])}}
+let roads=[...points,{x:400,y:298}];
+for(let p of roads){let x=p.x,y=p.y+10;for(let z=0;z<=150;z++){let f=z/150;let X=x+(400-x)*f+Math.sin(f*6)*(7+r*2),Y=y+(298-y)*f;if([1,6,8].includes(r)){X=x+(400-x)*Math.min(1,2*f);Y=y+(298-y)*Math.max(0,2*f-1)}if(r===2||r===4){X=x+(400-x)*f*f}oval(X,Y,14,10,'#edc57f')}}
+let pixels=g.getImageData(0,0,W,H).data;for(let k=0;k<22000;k++){let x=rnd(W),y=rnd(H);if(pixels[(y*W+x)*4]===237)rect(x,y,rnd(4)+1,2,r===0||r===5?k%2?'#d9ad7155':'#fff2b666':'#edc57f')}
+for(let y=64;y<460;y+=14)for(let x=65;x<755;x+=18){let u=x+rnd(16),v=y+rnd(12);if(!land(u,v)||points.some(p=>Math.abs(u-p.x)<62&&Math.abs(v-p.y)<56)||Math.hypot(u-400,v-297)<64||pixels[(v*W+u)*4]===237)continue;
+if(rnd(100)<(Math.abs(u-400)>290||Math.abs(v-250)>152?78:14))landmark(u,v,x);else if(rnd(3)===1){oval(u,v,6,3,'#34455855');oval(u,v-3,5,4,'#707281');oval(u-1,v-5,4,2,'#bec6b0')}else for(let j=0;j<3;j++){let xx=u+rnd(15),yy=v+rnd(10);rect(xx,yy,2,4,a[6]);rect(xx-1,yy-2,4,3,['#fff6cc','#ff8881','#ffe044'][j])}}
+house(288,261);beacon(288,261,r);
+if(r===5||r===6){
+for(let x=40;x<800;x+=3){let y=151+Math.round(Math.sin(x/66)*39);if(points.some(p=>Math.abs(p.x-x)<42&&Math.abs(p.y-y)<63))continue;
+rect(x,y-5,3,20,'#ffe2a1');rect(x,y-3,3,16,'#52cfd0');rect(x,y,3,11,a[7]);rect(x,y+4,2,1,'#c8fbfc');
+if(pixels[(y*820+x)*4]===237||x%120<26){rect(x,y-8,3,25,'#7c4b36');rect(x,y-7,2,23,'#db9656')}else block(x,y+10,1,13)}
+}
+if(r===1||r===4){for(let n=0;n<6;n++){let x=327+n*23,y=176+(n%2)*8;rect(x,y,25,2,'#44314d');rect(x+11,y,2,9,'#44314d');rect(x-6,y-7,14,15,ink);rect(x-4,y-5,10,11,n%2?'#ffd45b':'#6affef')}}
+if(r===7){for(let n=0;n<8;n++){let x=353+n*12,y=200-((n*19)%53);rect(x,198,2,2,'white');oval(x,y,4,4,'#48358d');oval(x,y,2,2,'#b2fffd')}}
+
+for(let [x,y] of [[401,218],[521,338],[239,322],[528,164],[363,391]]){
+if(points.some(p=>Math.hypot(p.x-x,p.y-y)<44))continue;block(x,y,7,10);if(r===5||r===6){oval(x,y,34,15,'#fff0ac');oval(x,y,31,13,'#60d2d8');oval(x,y,27,10,a[7]);block(x,y+7,21,15);rect(x-22,y+6,12,1,'white');rect(x+14,y+4,9,1,'white');rect(x-16,y,32,5,'#784732');for(let j=0;j<3;j++)rect(x-2,y-32,3,34,'#85492f');for(let j=0;j<15;j++)rect(x+2,y-32+j*2,j+2,2,'#fff2c1')}
+else if(r===1||r===2){rect(x-9,y-35,18,35,ink);rect(x-7,y-32,14,30,'#758498');for(let j=0;j<3;j++)rect(x-5,y-29+j*9,10,5,'#fcab56')}
+else if(r===7||r===8){for(let j=-16;j<17;j++)rect(x-8+Math.abs(j>>1),y-19+j,17-2*Math.abs(j>>1),1,j<0?'#95f7f6':'#438ac6')}
+else if(r===3){rect(x-2,y-32,4,32,ink);for(let n=0;n<4;n++)rect(x-7+n*3,y-31+n*7,14,6,['#ffa24d','#fa7156','#ffbf71','#e35149'][n])}
+else if(r===4){for(let n=0;n<4;n++){rect(x-11,y-n*6-6,22,7,ink);rect(x-9,y-n*6-5,18,4,['#ff7452','#ffdd67','#6ad7aa','#f8aeca'][n])}}
+else{rect(x-2,y-24,4,24,'#6b3a38');rect(x-12,y-26,24,12,ink);rect(x-10,y-24,20,8,'#c88142');rect(x-6,y-21,12,2,'#fbe699')}}
+if(r!==0&&r!==5){let img=g.getImageData(0,0,W,H),px=img.data,k=[[],[98,86,95],[247,251,255],[250,207,115],[250,211,193],[],[182,125,88],[102,226,239],[192,198,186]][r];for(let i=0;i<px.length;i+=4)if(px[i]===237&&px[i+1]===197){let offset=((i>>2)%W%24===0||Math.floor(i/4/W)%24===0)?-14:0;px[i]=k[0]+offset;px[i+1]=k[1]+offset;px[i+2]=k[2]+offset}g.putImageData(img,0,0)}
+c=ctx;player={x:400,y:300};dest=null;hud();$('labels').innerHTML=points.map(()=>'<span></span>').join('')}
+function hud(){$('money').textContent='🪙 '+S.coins;$('progress').textContent='主线 '+S.done.length+'/27';$('zone').textContent=regions[S.r][1]+' ▾';$('brief').textContent=next()?'◆ '+next().name+'　›':'✓ 本区完成　前往下一站 ›'}
+function resize(){let z=Math.max(1.45,Math.min(innerWidth/310,innerHeight/210,3));game.width=Math.round(innerWidth/z);game.height=Math.round(innerHeight/z)}
+onresize=resize;resize();
+function route(x,y,p=null){
+let f=(x,y)=>Math.round(y/5)*164+Math.round(x/5),start=f(player.x,player.y),end=f(x,y),queue=[start],seen=new Map([[start,null]]),best=start,dist=Infinity;
+for(let k=0;k<queue.length;k++){let a=queue[k],u=(a%164)*5,v=Math.floor(a/164)*5,d=(u-x)**2+(v-y)**2;if(d<dist){best=a;dist=d}if(a===end)break;
+for(let b of [a+1,a-1,a+164,a-164])if(!seen.has(b)&&walk(b%164*5,Math.floor(b/164)*5)){seen.set(b,a);queue.push(b)}}
+let path=[];while(best!==start){path.push([best%164*5,Math.floor(best/164)*5]);best=seen.get(best)}dest={path,p};keys.clear()}
+function go(k){closePop();let p=typeof k==='object'?k:points.find(a=>a.kind===k);route(p.x,p.y+9,p)}
+function track(){if(next())go(points.find(p=>p.q===next()));else if(S.done.length===27)go('boss');else atlas()}
+function distance(p){return Math.hypot(player.x-p.x,player.y-p.y)}
+function interact(){let p=[...points].sort((a,b)=>distance(a)-distance(b))[0];if(distance(p)<45)activate(p);else go(p)}
+function activate(p){dest=null;tone();if(p.q)return briefing(p.q.id);if(p.kind==='guild')guild();if(p.kind==='gate')atlas();if(p.kind==='boss')boss();if(p.kind==='loot'){if(S.loot.includes(S.r))return toast('这座宝箱已经打开');S.coins+=8;S.loot.push(S.r);save();toast('发现补给！金币 +8')}}
+game.onpointerdown=e=>{let x=e.clientX*game.width/innerWidth+camX,y=e.clientY*game.height/innerHeight+camY;let p=points.find(a=>Math.abs(x-a.x)<(a.kind==='guild'?46:28)&&y>a.y-(a.kind==='guild'?103:67)&&y<a.y+14);if(p)go(p);else route(x,y)};
+function keyOf(e){return ({ArrowUp:'w',ArrowLeft:'a',ArrowRight:'d',ArrowDown:'s'})[e.key]||e.key.toLowerCase()}
+onkeydown=e=>{if(transition)return;if(pop.open){if(pop.classList.contains('stage')&&document.querySelector('.console')&&Q?.id===13&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();play(e.key==='ArrowLeft'?0:2)}return;}let k=keyOf(e);if(['a','w','s','d'].includes(k)){keys.add(k);dest=null;e.preventDefault()}if(!e.repeat&&k==='e')interact();if(!e.repeat&&k==='m')atlas()};onkeyup=e=>keys.delete(keyOf(e));onblur=()=>keys.clear();
+document.querySelectorAll('[data-dir]').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);dest=null;keys.add(b.dataset.dir)};b.onlostpointercapture=()=>keys.delete(b.dataset.dir)});
+

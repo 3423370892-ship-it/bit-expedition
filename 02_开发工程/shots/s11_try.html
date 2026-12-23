@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_deck.css"><style>
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;flex:1;margin-top:16px;min-height:0}
+.left{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+.shot{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#0b1420;position:relative;min-height:0}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:center}
+.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 10px 5px;background:linear-gradient(transparent,rgba(6,12,18,.9));font-size:11.5px}
+.right{display:flex;flex-direction:column;gap:11px;min-height:0}
+.row{display:flex;gap:12px;align-items:flex-start;background:rgba(10,20,30,.5);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 14px}
+.row .n{width:30px;height:30px;border-radius:8px;background:#f2c14e;color:#101820;font-family:Consolas,monospace;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;font-size:15px}
+.row h3{margin:0 0 2px;font-size:15px;font-family:"Noto Serif SC",serif;color:#f7f4ec}
+.row p{margin:0;font-size:12.8px;line-height:1.5;color:#d9dfda}
+.tip{font-family:"Noto Serif SC",serif;font-size:16px;line-height:1.6;color:#f7f4ec;border-left:3px solid #f2c14e;padding:4px 0 4px 14px}
+.tip b{color:#f2c14e}
+.chips{margin-top:0}
+</style></head><body>
+<div class="bg" style="background-image:url('island.png')"></div><div class="scrim"></div>
+<div class="wrap">
+  <div class="top"><span>BIT EXPEDITION · 九境探索版</span><span class="r">现场演示 / 怎么玩</span></div>
+  <h2>现场演示：从「开地图」到「做完一个实验」<small>LIVE DEMO</small></h2>
+  <p class="lead">一台电脑打开一个 HTML 文件就能开始，进度自动保存在本机，随时关掉再打开接着玩。</p>
+  <div class="cols">
+    <div class="left">
+      <div class="shot"><img src="queue390.png"><div class="cap">队列车站 · BFS 第 1/3 步</div></div>
+      <div class="shot"><img src="phone2.png"><div class="cap">地图 · 触摸方向键行走</div></div>
+      <div class="shot"><img src="phone5.png"><div class="cap">半加器 · A XOR B</div></div>
+      <div class="shot"><img src="mobile7.png"><div class="cap">图灵机 · 状态与纸带</div></div>
+    </div>
+    <div class="right">
+      <div class="row"><div class="n">1</div><div><h3>打开游戏</h3><p>双击「比特远征.html」，选「开始远征」。旧存档会被保留，可在主板点「重置」。</p></div></div>
+      <div class="row"><div class="n">2</div><div><h3>看地图、走路、找守关人</h3><p>小地图能追踪目标；靠近 NPC 按 E 对话，先听它讲一段电脑里的故事。</p></div></div>
+      <div class="row"><div class="n">3</div><div><h3>进实验，动手做</h3><p>左边是能操作的装置，右边是原理与提示。做对了装置会亮、进度条会走。</p></div></div>
+      <div class="row"><div class="n">4</div><div><h3>回地图看变化</h3><p>完成的装置会点亮，主板的金线会亮起来——数据真的「流」过去了。</p></div></div>
+      <div class="tip">演示时选一个<b>慢节奏</b>的关卡（比如「链表」或「队列」），让观众自己说下一步该点哪里。</div>
+      <div class="chips">
+        <span class="chip">离线可玩</span><span class="chip">自动存档</span><span class="chip">手机/电脑双端</span><span class="chip">可重置进度</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>比特远征 · 计算机科学冒险岛</span><span>12 / 13</span></div>
+</div>
+</body></html>

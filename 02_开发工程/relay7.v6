@@ -1,0 +1,46 @@
+const ride7=[0,1,5,2,7,3,4,6,8],stops7=['编织第一行','定位字节','反色模板','逐拍写回','铺开花纹','队列调度','索引归档','调色与显存','修补坏点'];
+B6.loom??={stage:0};let loom=B6.loom,design7,over7=false;
+function scarf7(x,y,z=1){if(!B6.scarf)return;let {a,color}=B6.scarf;for(let j=0;j<4;j++)for(let i=0;i<8;i++)rect(x+i*z,y+j*z,z,z,(a>>(7-i)&1)^(j%2)?color:'#192438')}
+function trail7(){let h=loom.stage;
+show('支线 · 给小兔织一条围巾','<div class="bus6"><canvas width="120" height="64" style="float:right" id="scarf7"></canvas>'+(h===9?'已穿戴　'+bin5(B6.scarf.a,8):'进度 '+h+' / 9　'+(h?bin5(loom.a,8):'等待第一行'))+'<br>从八个开关开始，让同一段花纹经过九台机器。</div><div class="tiles">'+ride7.map((i,j)=>btn((j<h?'✓ ':j===h?'◆ ':'')+nodes6[i].code+'　'+stops7[j],'travel6('+i+')',j===h?'accent':'')).join('')+'</div><p>每张地图里都有一台像素织机。点地图里的「围巾」标记前往。中途会自动保存整条支线。</p>'+ (h===9?btn('再织一条，保留旧款直到完成','loom.stage=0;store6();trail7()','primary'):btn(zone7===ride7[h]?'走到织机':'追踪到'+nodes6[ride7[h]].name,'toLoom7()','primary')));
+let old=c;c=$('scarf7').getContext('2d');if(h>0)pattern7(3,3,14,loom.a,loom.color||mint);else stamp(hero,34,3,4);c=old}
+function toLoom7(){closePop();if(zone7===ride7[loom.stage])land7.thread();else{over7=true;travel6(ride7[loom.stage])}}
+function pattern7(x,y,z,a,color,rows=4,flip=-1){for(let j=0;j<rows;j++)for(let i=0;i<8;i++){let on=(a>>(7-i)&1)^(j%2)^(j*8+i===flip);rect(x+z*i,y+z*j,z-1,z-1,on?color:'#344560')}}
+function openLoom7(){
+if(zone7!==ride7[loom.stage])return trail7();keys.clear();dest=null;
+design7={a:loom.stage?loom.a:0,n:0,v:0,arr:[],color:loom.color||mint,err:Math.floor(Math.random()*32),info:''};viewLoom7()}
+function finish7(){
+let a=design7,h=loom.stage,src=ride7[h],dst=ride7[h+1];
+if(!h){loom.a=a.a;loom.color=mint}if(h===2)loom.neg=a.v;if(h===7)loom.color=a.color;
+loom.stage++;closePop();if(h===8){let fresh=!B6.scarf;B6.scarf={a:loom.a,color:loom.color};S.coins+=fresh?30:0;save();store6();land7.refresh();tone(990);say6('花纹校验通过，围巾已穿戴'+(fresh?'　金币 +30':''));return}
+let msg='围巾 '+loom.stage+'/9　'+nodes6[src].code+' → '+nodes6[dst].code+'　'+stops7[h+1];
+dispatch6(src,dst,bin5(loom.a,8),msg,false);say6(msg,3000)}
+function viewLoom7(){
+let a=design7,h=loom.stage,w=a.a,k=a.n,base=64+(w%4)*8,slot=(w>>2)%8,addr=base+slot,byte=bin5(w,8),goal=[
+'点亮八个开关中的一部分，保留明暗两种颜色。左端权重 128，右端权重 1。',
+'花纹来自 '+byte+'。一行 8 字节，行首地址 '+base+'。把它拖到下标 '+slot+' 的存储格里。',
+'逐位异或 11111111，做出反色行。把下排需要亮的位拨上，原行和反色行每列恰有一盏灯亮。',
+'先加载原行，再与 255 异或，最后写到相邻的反色缓冲区。依次选取三条指令。',
+'拖动边界控制循环次数。循环体每次写两行，一行原色，一行反色。正好铺满四行就停。',
+'两份任务轮流使用 CPU。按就绪队列顺序把行拖到织机，每个任务拿到一个时间片只写一行，再回到队尾。',
+'围巾编号为 '+w+'。索引牌是每页最大编号，点第一张能覆盖编号的牌。',
+'点色盘给织物染色，再点一个亮格读取显存坐标，查看它引用的颜色。',
+'传输时一个比特翻转了。左侧是原稿，点击右侧唯一不同的像素，把它翻回来。'][h];
+show('像素织机　'+(h+1)+'/9　'+stops7[h],'<p>'+goal+'</p><canvas id="machine7" width="1200" height="570" style="display:block;width:100%;touch-action:none;cursor:pointer;border-radius:12px"></canvas><div class="bus6" id="hint7"></div><div class="actions">'+btn(h===8?'穿上围巾':'传到'+nodes6[ride7[h+1]]?.name,'finish7()','primary')+btn('重试','openLoom7()')+btn('路线','trail7()')+'</div>');
+let cv=$('machine7'),old=c;c=cv.getContext('2d');c.scale(2,2);rect(0,0,600,285,night);
+let spots=[],ready=false,msg='',spot=(x,y,w,h,f)=>spots.push({x,y,w,h,f}),label=(s,x,y,color=ice,size=17)=>textAt(s,x,y,size,color),card=(x,y,w,s,fn,color=sun,H=54)=>{box(x,y,w,H,'#27374e',color);label(s,x,y,color);if(fn)spot(x,y,w,H,fn)},err=s=>a.info=s;
+function bar(y,val,fn){for(let i=0;i<8;i++){let b=val>>(7-i)&1;card(90+i*60,y,52,b,fn?()=>fn(128>>i):null,b?mint:'#8395ba')}}
+if(h===0){bar(94,w,m=>a.a^=m);for(let i=0;i<8;i++)label(128>>i,90+i*60,143);pattern7(172,186,32,w,mint,1);msg=byte+' = '+w;ready=w>0&&w<255}
+if(h===1){card(300,75,174,byte,(x,y)=>{if(y>138&&Math.abs(x-90-slot*60)<30)a.n=1;else err('先算行首地址 + 下标。')});for(let i=0;i<8;i++)card(90+i*60,189,54,k&&slot===i?w:base+i,null,k&&slot===i?mint:sun);msg=k?'RAM['+addr+'] = '+w:'拖上方字节到目标地址';ready=!!k}
+if(h===2){bar(78,w);label('XOR   11111111',300,142);bar(207,a.v,m=>a.v^=m);ready=a.v===(w^255);msg='当前 '+bin5(a.v,8)+'　尚有 '+[...bin5((w^255)^a.v,8)].filter(x=>x==='1').length+' 位需要调整'}
+if(h===3){label('RAM['+addr+'] = '+w+'       ACC = '+(k?k===1?w:loom.neg:'—'),300,58);[2,0,1].forEach((m,i)=>card(118+i*182,137,158,['LOAD '+addr,'XOR #255','STORE '+(addr+64)][m],()=>{if(k===m)a.n++;else err('先读进 ACC，反色后再写出。')},m<k?mint:sun));pattern7(205,202,24,w,mint,k===3?2:1);msg=k===3?'写回 '+loom.neg+'，与逻辑单元一致。':'已执行 '+k+' 条';ready=k===3}
+if(h===4){pattern7(205,43,24,w,mint,2*k);stroke(87,230,513,230,'#6785a3',8);for(let i=0;i<=3;i++)card(90+140*i,230,50,i,null,i===k?mint:sun,41);spot(300,229,550,80,x=>a.n=clamp6(Math.round((x-90)/140),0,3));msg='for (i = 0; i < '+k+'; i++)　写入 '+2*k+' / 4 行'+(k===3?'，越界！':'');ready=k===2}
+if(h===5){pattern7(347,88,26,w,mint,k);box(451,140,218,114,'#11223355','#89aacc');for(let i=0;i<2;i++)if(k<4&&!(k===3&&i===0))card(144,86+i*101,196,i?'B · 反色':'A · 原色',(x,y)=>{if(x>327&&i===k%2)a.n++;else err('当前队头是 '+(k%2?'B':'A')+'。拖到右侧输出区。')});ready=k===4;msg='已输出 '+k+' 行　就绪队列 '+['A B','B A','A B','B','空'][k]}
+if(h===6){for(let i=0;i<4;i++){let x=106+i*130;card(x,127,110,'≤ '+(63+i*64),()=>{a.n++;a.v=1+i},a.v===i+1?mint:sun,90);label('页 '+(i+1),x,206)}ready=a.v===1+(w>>6);msg='已读 '+k+' 页'+(k?'　该页范围 '+((a.v-1)*64)+'–'+(a.v*64-1)+(ready?'，找到花纹。':'，未命中。'):'')}
+if(h===7){pattern7(148,33,38,w,a.color);[mint,sun,ember,'#cc9aff','#63c4ff'].forEach((color,i)=>card(131+84*i,232,62,'●',()=>{a.color=color;a.v=1;a.n=0},color));spot(300,109,304,152,(x,y)=>{let u=Math.floor((x-148)/38),v=Math.floor((y-33)/38);if((w>>(7-u)&1)^(v%2)){a.n=1;a.addr=8*v+u}else err('暗格使用底色，试试亮格。')});ready=k&&a.v;msg=k?'VRAM['+a.addr+'] → 调色板 1 → '+a.color:'选择颜色，再探测亮格。'}
+if(h===8){pattern7(33,85,31,w,a.color);pattern7(319,85,31,w,a.color,4,k?-1:a.err);spot(443,147,248,124,(x,y)=>{if(Math.floor((x-319)/31)+8*Math.floor((y-85)/31)===a.err)a.n=1;else err('这一格与原稿相同，比较另一格。')});label('原稿',155,45);label('接收',439,45);ready=k;msg=k?'32 位全部一致':'两张图异或后有 1 位为 1。'}
+c=old;$('hint7').textContent=a.info||msg;$('body').querySelector('.actions button').disabled=!ready;
+let at=e=>{let b=cv.getBoundingClientRect();return [(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*285/b.height]},pick;
+cv.onpointerdown=e=>{let [x,y]=at(e);cv.setPointerCapture(e.pointerId);pick=spots.find(p=>Math.abs(x-p.x)<p.w/2&&Math.abs(y-p.y)<p.h/2)};
+cv.onpointerup=e=>{if(pick){a.info='';pick.f(...at(e));tone();viewLoom7()}}}
+

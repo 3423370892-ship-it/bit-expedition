@@ -1,0 +1,36 @@
+const st=$('station'),bin5=(n,w=4)=>n.toString(2).padStart(w,'0'),flex=(...xs)=>'<div class="flex">'+xs.join('')+'</div>',unit=(v,t='',cl='')=>'<div class="slot '+cl+'">'+(t?'<small>'+t+'</small>':'')+v+'</div>',code5=x=>'<code>'+x+'</code>',small=x=>'<small>'+x+'</small>',escape5=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let index5,lab5,acts5=[],notes5=[],notice5='',passed5=false,demotimer5,help5=false,calc5=[4,3];
+function click5(label,fn,cls='',disabled=false){let i=acts5.push(fn)-1;return '<button '+(disabled?'disabled':'')+' class="'+cls+'" onclick="do5('+i+')">'+label+'</button>'}
+function do5(i){notice5='';let f=acts5[i];if(!f)return;let a=lab5;f();if(a===lab5)render5()}
+function note5(x){notice5=x;notes5.push(x);if(notes5.length>4)notes5.shift()}
+function change5(field,value){lab5[field]=value;render5()}
+function table5(headers,rows,mark=-1){return '<div class="scroll5"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((xs,i)=>'<tr class="'+(mark===i?'on5':'')+'">'+xs.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function range5(field,val,min,max){return '<input type="range" aria-label="调整数值" min="'+min+'" max="'+max+'" value="'+val+'" oninput="this.nextElementSibling.textContent=this.value" onchange="change5(&quot;'+field+'&quot;,+this.value)"><b>'+val+'</b>'}
+function num5(id,val,min=0,max=99){return '<input type="number" aria-label="'+id+'" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'">'}
+const links5=[
+'半加器只处理一位。下一层将这些操作交给 CPU 中的算术逻辑单元，看看 4 + 3 怎么运行。',
+'运算器中的比特不自带正负标签。读取数据的程序决定如何解释这些位。',
+'在 ACC 中看见同一串比特时，只有知道数据格式，才能还原它代表的数。',
+'输入会送往 RAM。随后在 CPU 中执行加法。',
+'装载的三条数据处理指令对应下一关的 LOAD、ADD 和 STORE。','运算结果写回地址 12 后，程序可以请求操作系统把它保存到文件。',
+'保存请求可能让当前进程等待。处理器此时可以切换去执行别的进程。','PC 正是取指时用过的程序计数器。每个进程需要自己的断点。',
+'顺序查找依靠数组下标前进。若想减少磁盘读取，可以比较文件索引实验。',
+'调用链是栈的实际应用。最晚调用的函数最先返回。',
+'插入排序会反复移动数组中的元素。顺序已接近目标时，移动会更少。',
+'引用共享对象，值参数拥有自己的副本。可以联想到链表中多个指针指向同一节点。',
+'下一层把变量组织为数组、链表和树。这里生成的 LOAD、ADD、STORE 与处理器实验相同。',
+'连续地址支持直接定位。下一关把连续空间换成链接，观察插入发生了什么。',
+'链表也可以实现栈和队列。数据怎么存和允许怎样访问是两个问题。',
+'递归的返回顺序与撤销相同。最后进入的调用最早结束。',
+'循环利用槽位能减少搬移。进程调度也可以用就绪队列组织等待运行的进程。',
+'搜索树把候选状态连起来。八数码每轮可生成不止两个后继，因此未必是二叉树。',
+'归并需要两个有序输入，排序实验展示了怎样先把少量数据排好序。',
+'若查的是员工号，下一关还可直接算出桶的位置，不依赖键的有序排列。',
+'同桶记录可以用链表连接。这把文件组织和前面的数据结构串了起来。',
+'问答评测研究外在表现。图像与搜索实验进一步拆开机器完成任务时的处理步骤。',
+'灰度图也是二维数组。比较邻居前，需要先定位对应的像素。',
+'候选状态可以放在搜索树中。状态数快速增加时，就需要比较算法的增长速度。',
+'纸带机也是读状态、按规则执行。接下来考察哪些问题无法由任何算法统一解决。',
+'不可判定与耗时太长是两种不同的限制。下一关只讨论已有算法的操作量。',
+'回看插入排序的比较次数。小输入的实验可以帮助理解增长模型，却不能代替一般性证明。'];
+

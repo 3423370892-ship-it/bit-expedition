@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_deck.css"><style>
+.cols{display:grid;grid-template-columns:1.08fr 1fr;gap:24px;flex:1;margin-top:16px;min-height:0}
+.chain{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;align-items:center;gap:14px;background:rgba(10,20,30,.5);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 14px}
+.step .b{width:34px;height:34px;border-radius:8px;background:#f2c14e;color:#101820;font-family:Consolas,monospace;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step h3{margin:0;font-size:15.5px;font-family:"Noto Serif SC",serif;color:#f7f4ec}
+.step p{margin:0;font-size:12.8px;line-height:1.5;color:#d9dfda}
+.side{display:flex;flex-direction:column;gap:14px;min-height:0}
+.side .photo{flex:1}
+.big{position:absolute;right:54px;top:46px;font-family:Consolas,monospace;font-size:13px;letter-spacing:.14em;color:#8fd3c7}
+</style></head><body>
+<div class="bg" style="background-image:url('travel7.png')"></div><div class="scrim"></div>
+<div class="wrap">
+  <div class="top"><span>BIT EXPEDITION · 九境探索版</span><span class="r">游戏内容 / 数据流向</span></div>
+  <h2>数据真的在电脑里流动<small>9.1 → 9.27</small></h2>
+  <p class="lead">九块设备用金色总线连成一块主板：关卡之间不是孤立的题，而是同一条数据在不同硬件里走一遍。</p>
+  <div class="cols">
+    <div class="chain">
+      <div class="step"><div class="b">1</div><div><h3>键盘 → 内存</h3><p>录入两个数 16、29，写入 RAM[10] 和 RAM[11]。</p></div></div>
+      <div class="step"><div class="b">2</div><div><h3>内存 → 处理器</h3><p>CPU 按存储程序取指、译码、执行：16 + 29。</p></div></div>
+      <div class="step"><div class="b">3</div><div><h3>处理器 → 内存</h3><p>结果 45 写回指定地址，总线上的指示灯一路亮起。</p></div></div>
+      <div class="step"><div class="b">4</div><div><h3>系统终端 → 硬盘 → 调试器</h3><p>操作系统实验读到 45，写入硬盘，最后在调试器里用纸带机研究它。</p></div></div>
+    </div>
+    <div class="side">
+      <div class="photo"><img src="travel7.png"><div class="cap">主板总地图 · 9 块设备与总线，金色路径就是数据走过的路</div></div>
+      <div class="photo" style="flex:.62"><img src="atlas.png"><div class="cap">主板设备图 · 每台设备都接在金色总线上</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>比特远征 · 计算机科学冒险岛</span><span>10 / 13</span></div>
+</div>
+</body></html>

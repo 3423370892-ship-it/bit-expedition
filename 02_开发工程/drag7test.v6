@@ -1,0 +1,32 @@
+const {chromium}=require('playwright');(async()=>{let b=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});try{let p=await b.newPage({viewport:{width:1280,height:760}});p.setDefaultTimeout(7000);p.once('pageerror',e=>console.log(e.stack));await p.goto(require("url").pathToFileURL(process.cwd()+"/quest7.html").href);let snap=async f=>{await p.waitForTimeout(470);await p.screenshot({path:f+'.png'})};await p.locator('#objective6').click();await p.waitForSelector('.field7');await p.locator('#objective6').click();await p.getByText('启动机器').click();await snap('io7');await p.fill('#x','16');await p.fill('#y','29');await p.getByText('采样输入').click();
+let drag=async (x,y,u,v)=>{let b=await p.locator('#labpad').boundingBox();await p.mouse.move(b.x+b.width*x/600,b.y+b.height*y/320);await p.mouse.down();await p.mouse.move(b.x+b.width*u/600,b.y+b.height*v/320,{steps:4});await p.mouse.up()};await drag(185,105,485,105);await drag(180,228,480,228);await p.locator('.commit6 button').click();await snap('travel7');
+console.log(await p.evaluate(()=>{let bad=[];function go(x,y,X=x,Y=y){let el=$('labpad'),b=el.getBoundingClientRect(),ev=(x,y)=>({pointerId:3,clientX:b.left+x*b.width/600,clientY:b.top+y*b.height/320});el.setPointerCapture=()=>{};el.onpointerdown(ev(x,y));window.dispatchEvent(new Event('pointerup'));el.onpointerup(ev(X,Y))}
+for(let q of order5.filter(i=>i!==3)){try{enter5(q);switch(q){
+case 0:go(300,274);go(82,89);go(300,274);go(82,214);go(300,274);go(82,89);go(300,274);break;
+case 1:go(160,165,75,128);go(145,154,189,139);go(433,182);break;
+case 2:for(let i of [1,2,4,6,7,0])go(64+i*67,146);break;
+case 4:[2,0,3,1].forEach((v,i)=>go(120,73+55*v,464,73+i*55));go(466,283);break;
+case 5:for(let i=0;i<12;i++)go(140+i%3*160,157);break;
+case 6:for(let i of [312,490]){go(108,153,i,120);go(397,251)}break;
+case 7:for(let j=0;j<2;j++){go(145,152);go(145,152);go(145,152,443,98+118*j);go(443,216-118*j,145,152)}go(145,152);break;
+case 8:for(let j of [3,4]){if(j===4)go(300,77);for(let i=0;i<j;i++)go(100+i*132,73,100+i*132,156)}break;
+case 9:for(let j=0;j<7;j++)go(145,145,145,j<3?260:60);break;
+case 10:for(let k=0;k<9;k++){if(k===6)go(444,272);let j=lab5.j??1;go(113+124*j,210,124*j,220)}break;
+case 11:go(300,88,110,150);go(300,88,480,150);break;
+case 12:for(let j of [0,1,0,1,2]){if(lab5.err&&j===0){$('edit5').value='x = 4 + 3';$('edit5').dispatchEvent(new Event('input'))}go(300,76,117+j*183,193)}break;
+case 13:go(86,75,407,74);go(407,170);break;
+case 14:go(298,236,487,102);go(105,102,298,236);break;
+case 15:for(let j=0;j<3;j++)go(73,84+76*j,250,155);go(478,80,478,269);go(478,134,478,269);break;
+case 16:for(let i of [[285,85],[363,220],[195,220]])go(78,152,...i);go(285,85,516,152);go(78,152,285,85);for(let i of [[363,220],[195,220],[285,85]])go(...i,516,152);break;
+case 17:go(303,60,182,126);go(182,126,276,197);go(276,197,197,274);go(197,274,276,197);break;
+case 18:for(let j=0;j<3;j++)for(let h of [164,82])go(204+j*112,h,298,265);break;
+case 19:go(100,75,100,166);go(232,75,232,166);go(232,75,232,166);break;
+case 20:for(let j=0;j<3;j++)go(300,79,405,175);go(302,264);go(435,264);break;
+case 21:go(300,73,300,210);go(300,250,153,155);go(300,250,153,155);go(487,258);break;
+case 22:go(55,58);go(60,270,180,270);go(299,188);break;
+case 23:for(let j of [3,4,7,8]){let u=i=>[144+i%3*84,85+(i/3|0)*84];go(...u(j),...u(lab5.slide.indexOf('0')))}break;
+case 24:go(210,76,300,76);go(300,76,390,76);go(390,76,390,170);break;
+case 25:go(113,91,488,226);go(113,226,488,91);break;
+case 26:for(let j of [10,20]){go(180,270,60+480*(j-1)/29,270);go(492,223)}break;}
+if(!passed5)bad.push([q,notice5]);back6()}catch(e){bad.push([q,e.message])}}
+verify6();closePop();return [bad,B6.phase,B6.file,S.done.length]}));await p.evaluate(()=>{dock6(1)});await snap('ram7');for(let i of [5,16,18,24]){await p.evaluate(i=>enter5(i),i);await snap('lab7_'+i)}await p.setViewportSize({width:390,height:844});await snap('mobile7')}finally{await b.close()}})()

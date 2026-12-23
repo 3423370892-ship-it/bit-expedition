@@ -1,0 +1,10 @@
+function atlas(){mapBook6()}
+function makePoints(){}
+function boot6(){
+st.hidden=true;if(B6.loc&&Number.isFinite(B6.loc.x)&&Number.isFinite(B6.loc.y))Object.assign(me6,spot6(B6.loc.x,B6.loc.y));
+build6();tag6();resize6();hud();c=$('badge6').getContext('2d');stamp(hero,0,0);c=screen6;board6.onpointerdown=pointer6;window.onresize=resize6;new ResizeObserver(resize6).observe($('map6'));
+document.querySelectorAll('#drive6 button').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);dest=null;route6=[];arrive6=null;flash6=null;keys.add(b.dataset.dir)};b.onlostpointercapture=()=>keys.delete(b.dataset.dir)});
+if(B6.pending){let a=B6.pending;B6.pending=null;dispatch6(a.src,a.dst,a.label,a.msg,a.fresh,a.via)}
+onkeydown=boardKey6;onkeyup=e=>keys.delete(keyOf(e));onblur=()=>keys.clear();window.addEventListener('pagehide',store6);requestAnimationFrame(draw6)}
+boot6();
+</script></html>

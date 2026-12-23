@@ -1,0 +1,62 @@
+const board6=$('game'),screen6=board6.getContext('2d'),W6=810,H6=458,base6=document.createElement('canvas');base6.width=W6;base6.height=H6;
+let c=base6.getContext('2d'),ink='#081925',seed6=719,t6=0,face6=1;
+function rand6(n){seed6=seed6*16807%2147483647;return seed6%n}
+function r(x,y,w,h,k){c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,d,k){for(let j=-d;j<=d;j++){let z=Math.floor(Math.sqrt(d*d-j*j));r(x-z,y+j,z*2+1,1,k)}}
+function tile(x,y,w,h,k,e='#0c1a22',hi='#ffffff30'){r(x-1,y+1,w+2,h+2,e);r(x+1,y-1,w-2,h+5,e);r(x,y,w,h,k);r(x+1,y,w-2,2,hi);r(x,y+1,2,h-2,hi);r(x+1,y+h-2,w-1,2,'#03141a66')}
+function trace6(path,k,w=1){c.beginPath();c.lineJoin='bevel';c.lineWidth=w;c.strokeStyle=k;for(let [x,y] of path)c.lineTo(x+.5,y+.5);c.stroke()}
+function print6(txt,x,y,size=8,col='#a1ddd0'){c.fillStyle=col;c.font='bold '+size+'px Consolas,monospace';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x,y)}
+function screw(x,y,d=4){dot(x,y,d+2,'#071822');dot(x,y,d,'#789394');dot(x-1,y-1,d-1,'#cbdbce');r(x-d+1,y-1,d*2-2,2,ink);r(x-1,y-d+1,2,d*2-2,ink)}
+function cap(x,y,d=6){dot(x+2,y+5,d+1,'#031821');r(x-d,y,2*d+1,6,'#122334');dot(x,y,d+1,'#0a1c23');dot(x,y,d,'#6a888d');dot(x,y-1,d-1,'#a4c1bb');r(x-2,y-3,1,5,'#e7f5d4');r(x+1,y-3,2,6,'#4e6d73')}
+function chip6(x,y,w,h,k='#213949'){for(let j=4;j<w-2;j+=5)for(let b of [-4,h-1])r(x+j,y+b,2,6,'#d7c490');for(let j=3;j<h-2;j+=5)for(let b of [-4,w-1])r(x+b,y+j,5,2,'#c2c3a0');tile(x,y,w,h,k,ink,'#446071');r(x+3,y+3,3,3,'#93a0a4')}
+function diode(x,y,k){r(x-2,y-1,9,5,ink);r(x,y,5,3,k);r(x+1,y,2,1,'white')}
+const amber='#ffd15c',lime='#7dfbbd',cyan='#6eeaff',lav='#c5a3ff',snow='#e5f4df';
+const nodes6=[
+[151,275,'键盘','I/O',[3],'输入设备把操作数写入内存。'],
+[401,133,'内存','RAM',[4,13,14,15,16,17],'在地址中存放程序和数据，检查不同组织方式。'],
+[401,275,'处理器','CPU',[5,8,9,10],'取出程序，执行运算并写回结果。'],
+[661,275,'系统终端','OS',[6,7],'操作系统管理文件写入和处理器时间。'],
+[661,420,'固态硬盘','SSD',[18,19,20],'持久化结果，组织文件和索引。'],
+[151,133,'逻辑单元','ALU',[0,1,2],'用逻辑门构造加法，检查比特编码。'],
+[661,133,'图形卡','GPU',[22,23,21],'图像实验在这里运行。其他 AI 任务是软件模拟。'],
+[401,420,'开发终端','DEV',[12,11],'把加法源码编译为教学指令。'],
+[151,420,'调试器','DBG',[24,25,26],'用纸带机研究程序的能力和边界。']
+].map(([x,y,name,code,ids,info],i)=>({x,y,name,code,ids,info,i}));
+const col6=[45,151,266,401,536,661,764],row6=[133,275,420],xs6=[45,266,536,764];
+function build6(){seed6=801;c=base6.getContext('2d');r(0,0,W6,H6,'#0d433f');
+for(let y=0;y<H6;y+=4)for(let x=0;x<W6;x+=4)r(x,y,4,4,['#073d3e','#0a4441','#0c4845','#0c4342','#0b4140'][rand6(5)]);
+for(let j=0;j<470;j++){let x=rand6(810),y=rand6(460),u=rand6(2)?1:-1,k=rand6(2)?1:-1,L=rand6(58)+12;for(let a=0;a<1+rand6(4);a++){let Y=y+4*a;trace6([[x,Y],[x+L*u,Y],[x+(L+10)*u,Y+k*10],[x+(L+30)*u,Y+k*10]],['#1e6258','#1a5b54','#0a3637','#28705d'][rand6(4)]);dot(x,Y,1,'#478471')}}
+for(let i=0;i<4;i++){let d=4+i*3;trace6([[d,d],[810-d,d],[810-d,458-d],[d,458-d],[d,d]],i===0?'#c79147':'#24675b',i===0?3:1)}
+for(let x of [20,790])for(let y of [20,438])screw(x,y,8);
+for(let j=0;j<145;j++){let x=rand6(800),y=rand6(438);if(row6.some(z=>Math.abs(y-z)<25)||xs6.some(z=>Math.abs(x-z)<24))continue;
+let k=rand6(4);if(!k)chip6(x-10,y-5,20,11);else if(k===1)cap(x,y,4);else for(let u=0;u<3;u++){r(x,y+4*u,9,2,'#acac8c');r(x+2,y+4*u,5,2,'#26353c')}}
+for(let j=0;j<37;j++){r(14,42+10*j,9,6,'#d39c48');r(15,42+10*j,7,2,'#ffe198');r(785,42+10*j,9,6,'#e1aa4e')}
+for(let j=0;j<40;j++){let x=298+5*j;r(x,440,4,16,'#d39744');r(x,442,3,13,'#f4d475')}
+for(let x of xs6)for(let k of [-12,-9,9,12])trace6([[x+k,18],[x+k,438]],'#9b8952');
+for(let y of row6)for(let k of [-12,-9,9,12])trace6([[34,y+k],[775,y+k]],'#ad9652');
+for(let [w,k] of [[15,'#071f29'],[12,'#407f70'],[10,'#13424a'],[5,'#276560'],[1,'#62b49c']]){
+for(let x of xs6)trace6([[x,133],[x,420]],k,w);for(let y of row6)trace6([[45,y],[764,y]],k,w)}
+for(let y of row6)for(let x of col6){dot(x,y,9,ink);dot(x,y,7,'#b99852');dot(x,y,5,'#305855');dot(x,y,2,'#ffdc85')}
+for(let node of nodes6){let {x,y,i}=node;
+c.save();c.translate(x,y-62);
+r(-62,24,128,8,'#061c2766');r(-59,31,120,4,'#03172277');
+for(let z=-2;z<=2;z++)r(z*5,27,2,27,'#b79658');
+for(let side of [-1,1]){cap(side*(i===2?76:79),-15,6);cap(side*(i===2?76:79),4,6);diode(side*76-2,26,'#50c795')}
+if(i===0){tile(-63,-29,126,58,'#63859a');tile(-61,-32,122,57,'#bed3ce',ink,'#e7ffdf');
+for(let row=0;row<4;row++)for(let j=0;j<11;j++){let X=-55+j*10,Y=-25+row*10;tile(X,Y,8,7,j===10&&row>1?'#f69542':j===0&&!row?'#f66957':'#233e55');r(X+3,Y+2,2,2,'#a6dccf')}
+for(let j=0;j<5;j++)tile([-55,-41,-26,25,40][j],15,[12,12,49,12,13][j],6,j===2?'#3f7484':'#244355')}
+if(i===1){for(let y of [-32,2]){tile(-67,y,134,28,'#152532');tile(-61,y-2,122,26,'#38a073');for(let k=0;k<7;k++){tile(-57+k*17,y+1,14,16,'#1b3446');r(-55+k*17,y+3,8,2,'#496375')}for(let k=0;k<38;k++)r(-56+k*3,y+20,2,5,amber);for(let j of [-67,61])tile(j,y+1,6,20,'#d1ded4')}}
+if(i===2){for(let s of [-1,1])for(let k=-44;k<=44;k+=5){r(k,34*s-5,2,15,'#ffd067');r(51*s-5,k*.76,14,2,'#ffd067')}
+tile(-55,-38,110,79,'#738a9e');tile(-51,-41,102,77,'#b5d3d6');tile(-44,-36,88,67,'#3e5f77');tile(-39,-31,78,57,'#163044');
+for(let j of [-1,1])for(let k of [-1,1])screw(j*49,k*32-2,3);
+for(let j=0;j<4;j++)for(let k=0;k<3;k++)tile(-34+j*18,-26+k*16,15,13,'#286779',ink,'#4ea497');tile(-23,-14,46,24,'#112c46');print6('CPU',0,-2,15,cyan)}
+if(i===3){tile(-24,22,48,9,'#909fac');r(-10,8,20,19,'#738a93');tile(-53,-37,106,57,'#99acb1');tile(-48,-33,96,46,'#071c2b');print6('> SYSTEM',-10,-21,10,lime);diode(35,15,lime)}
+if(i===4){tile(-63,-25,126,52,'#638694');tile(-60,-28,120,50,'#203745');for(let j=0;j<4;j++){tile(-55+19*j,-23,15,38,'#0c2432');r(-53+19*j,-19,10,2,'#487277')}tile(23,-22,30,37,'#8bc7ae');print6('SSD',38,-9,10,ink);for(let j=0;j<9;j++)r(26+3*j,1,1,9,ink);for(let j=0;j<8;j++)r(59,j*5-20,9,3,amber)}
+if(i===5){chip6(-42,-28,84,55,'#265563');for(let u of [-26,26]){r(u,-19,3,33,'#5fbda2');for(let j=0;j<4;j++)r(u-5,j*10-19,12,3,'#78d299')}tile(-18,-17,36,30,'#183543');print6('ALU',0,-3,12,sun)}
+if(i===6){tile(-65,-30,130,57,'#314256');for(let u=-60;u<63;u+=5)r(u,-25,3,47,'#718599');for(let u of [-32,32]){dot(u,-2,25,ink);dot(u,-2,22,'#18313d')}for(let j=0;j<23;j++)r(-56+j*5,25,4,7,amber)}
+if(i===7){tile(-55,-33,110,63,'#788ca5');tile(-51,-30,102,56,'#152642');for(let j=0;j<6;j++){let x=-44+(j%3)*6;r(x,j*7-23,20,3,lav);r(x+24,j*7-23,12+(j%3)*8,3,j%2?lime:amber)}print6('{ }',31,0,17,ice)}
+if(i===8){tile(-54,-28,108,57,'#887699');tile(-50,-24,100,45,'#291f44');for(let j=0;j<9;j++)tile(-45+10*j,-9,8,15,j%3===0?'#a382cf':'#eed9a9');r(-3,-16,6,31,ember);print6('READ    WRITE',0,-18,7,snow)}
+c.restore()}
+for(let j of [81,217,305,490,574,709])for(let y of [178,318]){for(let k=0;k<4;k++){r(j-6+3*k,y,2,6,'#b6ac74');r(j-6+3*k,y+1,2,3,ink)}}
+c=screen6}
+

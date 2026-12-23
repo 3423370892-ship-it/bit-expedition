@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_deck.css"><style>
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;margin-top:18px;min-height:0}
+.fix{display:flex;flex-direction:column;background:rgba(10,20,30,.55);border:1px solid rgba(242,193,78,.3);border-radius:12px;padding:16px 20px}
+.fix .tag3{font-family:Consolas,monospace;font-size:11.5px;letter-spacing:.2em;color:#f2c14e}
+.fix h3{margin:6px 0 8px;font-family:"Noto Serif SC",serif;font-size:20px;color:#f7f4ec}
+.fix .prob{font-size:13.5px;line-height:1.6;color:#ffb8a8;margin:0 0 8px}
+.fix .prob b{color:#ff8f7a}
+.fix .sol{font-size:13.5px;line-height:1.62;color:#d9dfda;margin:0}
+.fix .where{margin-top:auto;font-family:Consolas,monospace;font-size:11.5px;color:#8fd3c7;letter-spacing:.06em;padding-top:8px}
+.pill{display:inline-block;font-family:Consolas,monospace;font-size:11px;padding:2px 8px;border-radius:4px;background:rgba(255,143,122,.16);color:#ffb8a8;margin-left:8px;letter-spacing:.06em}
+</style></head><body>
+<div class="bg" style="background-image:url('inspect.png')"></div><div class="scrim"></div>
+<div class="wrap">
+  <div class="top"><span>BIT EXPEDITION · 九境探索版</span><span class="r">开发过程 / 修复与复盘</span></div>
+  <h2>测试、发现、修复：四个藏在细节里的冲突<small>「修复一」</small></h2>
+  <p class="lead">组装完最终版后，对 21 个源码分段做了静态检查并逐关测试，找到 4 个函数名或 DOM id 被重复定义、互相覆盖的问题。</p>
+  <div class="cards">
+    <div class="fix"><div class="tag3">BUG 01 · 学习面板</div><h3>课件原文不显示</h3><p class="prob"><b>原因：</b>旧的「笔记」渲染函数在运行时被后者覆盖成最小版本，正文和原始课件段落被丢掉。</p><p class="sol"><b>修复：</b>学习面板改为把笔记渲染进内容区；原课件段落仍可折叠查看。</p><div class="where">学习面板渲染函数 · 笔记正文与课件原文</div></div>
+    <div class="fix"><div class="tag3">BUG 02 · 冒险者协会</div><h3>点击「协会」却打开了围巾</h3><p class="prob"><b>原因：</b>后来加入的围巾织机函数与协会面板同名，运行后者的版本覆盖了前者，协会面板变成了普通 <code>div</code> 而不是对话框。</p><p class="sol"><b>修复：</b>围巾改用独立函数名；顶栏「协会」和「围巾」两个按钮各归其位。</p><div class="where">guild() / openLoom7() 同名冲突</div></div>
+    <div class="fix"><div class="tag3">BUG 03 · 顶栏按钮</div><h3>「地图」按钮被牵走了</h3><p class="prob"><b>原因：</b>按钮行里两个元素用了同一个 id，页面里的点击事件挂到了靠前的样子上。</p><p class="sol"><b>修复：</b>地图按钮使用唯一 id；顶栏五个按钮（主地图 / 地图 / 协会 / 围巾 / 帮助）都能正确响应。</p><div class="where">HTML 顶栏 #unit6</div></div>
+    <div class="fix"><div class="tag3">BUG 04 · 进度判定</div><h3>锁定判定用错了编号</h3><p class="prob"><b>原因：</b>判断「是否解锁下一个实验」时，把主线阶段号（0..5）和地区编号（0..8）直接比大小，跨区时判定不一致。</p><p class="sol"><b>修复：</b>一律用阶段号比较：当前阶段号小于目标阶段号才锁定，否则可以进入。</p><div class="where">enter5() / 主线阶段判定</div></div>
+  </div>
+  <div class="foot"><span>比特远征 · 计算机科学冒险岛</span><span>12 / 13</span></div>
+</div>
+</body></html>
+

@@ -1,0 +1,46 @@
+const guides7=`拨两只闸刀改变输入，再按印章把四组输出记进真值表。
+把曲柄向左拉取反，再向右拉加一。拨到补码刻度。
+拨动八位开关，先调出 2.75，再改变符号位。
+填入两个数并采样，把两个字节依次拖入地址 10、11。
+将指令卡拖到对应地址，装满四格再拉下送电杆。
+转动取指、译码、执行三枚齿轮，观察 PC 和累加器。按住齿轮可连续运行。
+拖文件到只读目录，交给内核检查。再换到可写目录重试。
+拨动时钟跑两拍，再把寄存器存回进程卡，拉出另一张进程卡。
+拖探照灯逐格扫描，找到 6 后换成 5 再试。
+向下拉缆绳调用下一层，触底后逐层向上收绳。
+把黄框里的木板向左推，与前一根比较。再换升序木板。
+将墨水先滴在副本上，再滴在引用上。看哪一边会改写原件。
+先将残缺源码拖进分词和语法齿轮，修好后送过三道工序。
+横拖吊钩去找下标 3。核对地址，落钩读取。
+从节点拉出指针，先让 X 接住 B，再让 A 指向 X。
+拖三个印章到画纸，再把栈顶两张记录拖进回收槽。
+先把三份文件排满，再拖队头到打印机，补入 D，按序打完。
+从亮点沿树枝依次走左、右、左，再折回父节点。
+把两盘磁带中较小的带头记录拖到下面的输出带。
+顺序读到 E 后，把读头移到第一个能覆盖 E 的段尾。
+把号码投到它除以 40 的余数桶。再按链表顺序核对。
+拉下幕布，把两封问题送往电台，再根据回答做盲评。
+点图像查像素，拖阈值滤掉噪声，试着只留下 15 个轮廓点。
+把相邻数字滑入空位，尽量让曼哈顿距离之和趋于零。
+从读头向右划写 1 并移动，遇到 1 向下拉闸停机。
+把两张预测卡接去相反的行为，构造两种矛盾。
+拖动规模尺，分别在 10 和 20 记录四种操作量。`.split('\n');
+let pad7,buttons7=[],hand7,grab7,act7,drag7,repeat7,clock7=0;
+function mount7(){
+pad7=$('labpad');if(!pad7)return;hand7=null;paint7();if(passed5)return;
+let pos=e=>{let b=pad7.getBoundingClientRect();return [(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*320/b.height]};
+pad7.onpointerdown=e=>{let [x,y]=pos(e);if(hand7)return;let item=buttons7.find(v=>Math.abs(v.x-x)<=v.w/2&&Math.abs(v.y-y)<=v.h/2);if(!item)return;pad7.setPointerCapture(e.pointerId);grab7=item;hand7=[x,y];drag7=[x,y];if(index5===5){clearInterval(repeat7);repeat7=setInterval(()=>{if(!st.hidden&&!passed5&&index5===5)fire7(lab5.n%3);else clearInterval(repeat7)},440)}};
+pad7.onpointermove=e=>{if(hand7)hand7=pos(e)};
+pad7.onpointercancel=()=>{hand7=null;clearInterval(repeat7)};
+pad7.onpointerup=e=>{clearInterval(repeat7);if(!hand7)return;let [x,y]=pos(e);hand7=null;grab7.fn(x,y,x-drag7[0],y-drag7[1]);if(!passed5)tone(465)};
+}
+window.addEventListener('pointerup',()=>clearInterval(repeat7),true);
+window.addEventListener('blur',()=>clearInterval(repeat7));
+function fire7(i){let b=st.querySelectorAll('#controls7 button,.apparatus button')[i];if(b&&!b.disabled)b.click();else miss7('检查当前读写位置，再试一次。')}
+function miss7(s){note5(s);tone(170);render5()}
+function paint7(){
+if(!pad7||st.hidden)return;let old=c;c=pad7.getContext('2d');c.setTransform(2,0,0,2,0,0);buttons7=[];
+let a=lab5,n=a.n,v=a.v,q=index5,t=performance.now()/1000,l=a.arr,g=mint,y=sun,o=ember,b='#79caff',k='#223750',d='#0d182a',z='#4c657c',col=[g,o,b,y,'#dc9dfa',g,b,'#d39cff',y][owner6(q).i];
+let txt=(s,x,Y,h=16,color=ice)=>textAt(String(s),x,Y,h,color),hit=(x,y,w,h,fn)=>buttons7.push({x,y,w,h,fn:typeof fn==='number'?()=>fire7(fn):fn}),cell=(x,Y,w,s,fn,color=col,h=46)=>{box(x,Y,w,h,k,color);txt(s,x,Y,16,color===z?"#aec1d8":color);if(fn!=null)hit(x,Y,w,h,fn)},line=(x,Y,u,V,color=z)=>{stroke(x,Y,u,V,d,9);stroke(x,Y,u,V,color,3);let f=t*1.2%1;dot(x+f*(u-x),Y+f*(V-Y),3,ice)},drop=(X,Y,i,r=54)=>(x,h)=>Math.hypot(x-X,h-Y)<r?fire7(i):miss7('对准目标槽后再松手。'),lamp=(x,Y,s,on)=>{orb(x,Y,on?g:z,9);txt(s,x,Y+28,14,on?g:ice)},knob=(x,Y,s,i,on)=>{box(x,Y,55,87,d,on?g:z);box(x,Y,13,54,ink,z);let h=Y+(on?-17:17);box(x,h,37,25,on?'#207e75':'#455272',on?g:ice);txt(+!!on,x,h);txt(s,x,Y+62,15);hit(x,Y,55,92,i)},gear=(x,Y,r,s,i,on)=>{wheel(x,Y,r,(on?1:-1)*t*(on?1.35:.18),on?y:z);txt(s,x,Y,17,on?y:ice);hit(x,Y,r*2,r*2,i)},rail=(min,max,val,fn)=>{let X=60+480*(val-min)/(max-min);box(300,270,490,12,d,z);for(let j=0;j<=20;j++)rect(60+j*24,283,2,j%5?5:11,z);box(X,270,26,38,k,y);txt(val,X,234,18,y);hit(300,270,548,78,(x)=>fn(Math.round(min+clamp6((x-60)/480,0,1)*(max-min))))};
+rect(0,0,600,320,d);for(let i=0;i<600;i+=20)for(let j=0;j<320;j+=20)rect(i,j,2,2,'#1f3246');for(let x of [14,586])for(let Y of [14,306])screw(x,Y);txt(titles[q],300,22,16,col);
+

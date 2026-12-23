@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_deck.css"><style>
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;flex:1;margin-top:18px;min-height:0}
+.stepc{display:flex;flex-direction:column;background:rgba(10,20,30,.55);border:1px solid rgba(242,193,78,.28);border-radius:12px;padding:14px 18px;min-height:0}
+.stepc .n{font-family:Consolas,monospace;font-size:12px;letter-spacing:.2em;color:#f2c14e}
+.stepc h3{margin:6px 0 8px;font-family:"Noto Serif SC",serif;font-size:21px;color:#f7f4ec}
+.stepc p{margin:0 0 8px;font-size:14.5px;line-height:1.7;color:#dfe5e0}
+.stepc .photo{margin-top:auto;height:200px}
+.op{display:flex;align-items:center;gap:12px;margin-top:10px;font-family:Consolas,monospace;font-size:13px;color:#f2c14e}
+.op span{flex:1;height:1px;background:rgba(242,193,78,.5)}
+.done{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+</style></head><body>
+<div class="bg" style="background-image:url('lab7_5.png')"></div><div class="scrim"></div>
+<div class="wrap">
+  <div class="top"><span>BIT EXPEDITION · 九境探索版</span><span class="r">游戏内容 / 实验现场</span></div>
+  <h2>27 个主线实验：在装置上亲手操作<small>27 INTERACTIVE LABS</small></h2>
+  <p class="lead">每关是一个独立场景：左边是能直接操作的装置，右边是课件原文、操作记录和真实应用。同一个知识点，用不同的装置来玩。</p>
+  <div class="flow">
+    <div class="stepc"><div class="n">SCENE 01</div><h3>取指 · 译码 · 执行</h3><p>转动三枚齿轮，观察 PC、IR、ACC 每一步的变化；单步或连续运行，直到 HALT。</p><div class="photo"><img src="lab7_5.png"></div></div>
+    <div class="stepc"><div class="n">SCENE 02</div><h3>内存装配线</h3><p>把 ADD、HALT、LOAD、STORE 指令搬进内存格子，运行后结果写回指定地址。</p><div class="photo"><img src="lab7_14.png"></div></div>
+    <div class="stepc"><div class="n">SCENE 03</div><h3>两路汇流</h3><p>两路有序数据依次取出比较、归并到输出带，理解顺序文件的外部排序。</p><div class="photo"><img src="lab7_18.png"></div></div>
+  </div>
+  <div class="op">数据在本地区内传递 <span></span> 完成后写入主板关键线路 <span></span> 下一个设备继续使用</div>
+  <div class="done"><span class="chip">操作演示</span><span class="chip">暂停 / 单步</span><span class="chip">恢复个人进度</span><span class="chip">每关通关奖励金币</span></div>
+  <div class="foot"><span>比特远征 · 计算机科学冒险岛</span><span>9 / 13</span></div>
+</div>
+</body></html>

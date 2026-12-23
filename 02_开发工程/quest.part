@@ -1,0 +1,133 @@
+function openRegion(r){return !r||list(r-1).some(q=>S.done.includes(q.id))}
+function atlas(){
+show('世界地图 · 九境航图','<div class="note">导论 P36 · 从硬件、软件到机器的潜力。每区任意通过一项，向下一张地图开航。蓝点是你，黄点是当前主线。</div><div class="tiles maps">'+regions.map(([name,place,f,,color],i)=>'<button '+(openRegion(i)?'onclick="travel('+i+')"':'disabled')+' style="border-top:9px solid '+color+'"><canvas width="164" height="104"></canvas>'+(i===S.r?'◆ ':'')+name+'<small>'+place+'</small><small>'+(openRegion(i)?list(i).filter(q=>S.done.includes(q.id)).length+' / '+list(i).length:'未开放')+'</small></button>').join('')+'</div><h3>本区任务 · 点击寻路</h3><div class="line">'+list().map(q=>btn((S.done.includes(q.id)?'✓ ':'')+q.name,'go(points.find(p=>p.q?.id==='+q.id+'))')).join('')+'</div>');preview()}
+function travel(i){warp(i)}
+function source(q){return 'Chap'+regions[q.r][2]+(q.r===6?'（内页第 8 章）':'')+' · PDF 第 '+q.page+' 页'}
+function journal(){show('远征手册','<p>点击地面行走，点击建筑或祭坛自动抵达并互动。也可以用方向键或 WASD 移动，E 互动，M 打开世界地图。左上角黄色任务条可直接带路。</p><p>先完成任意一项主线拿到基础装备。每区有一只补给箱。用金币在协会升级装备、接进阶委托。完成所有主线后向魔王发起期末挑战。</p><div class="actions">'+btn(muted?'开启音效':'关闭音效','muted=!muted;tone();journal()')+btn('协会寻路', "go(&quot;guild&quot;)")+btn('世界地图','atlas()')+'</div><h3>讨伐档案 · '+S.done.length+'/27</h3>'+quests.filter(q=>S.done.includes(q.id)).map(q=>'<details><summary>'+q.name+'</summary>'+q.info+' '+q.hint+'<div class="note">'+source(q)+'</div></details>').join('')+'<p class="note">自动存档在当前浏览器中。AI 之剑使用内置课件答案，离线运行。任务场景与数字练习为课件知识改编。</p>')}
+const shuffle=a=>{let b=[...a];for(let k=b.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[b[k],b[j]]=[b[j],b[k]]}return b};
+function answer(){let v=Q.solution.split(",");return Q.type==='path'?v.slice(0,-1):Q.type==='set'?v.slice(0,2):Q.type==='merge'?v.slice().sort():v}
+function slideMoves(s){let k=s.indexOf('0');return [k-3,k+3,k%3?k-1:-1,k%3===2?-1:k+1].filter(n=>n>=0&&n<9)}
+function shiftTile(s,k){let a=s.split(''),j=s.indexOf('0');a[j]=a[k];a[k]='0';return a.join('')}
+function bestSlide(s){let nodes=[[s,null]],seen=new Set([s]);for(let [p,f] of nodes){if(p===Q.solution)return f;for(let k of slideMoves(p)){let b=shiftTile(p,k);if(!seen.has(b)){seen.add(b);nodes.push([b,f??k])}}}}
+let Q,run,auto=false,inExam=false,transition=false;
+const titles='异或灯塔|负数熔炉|浮点星轨|电流接力|内存装配线|指令引擎|内核分拣站|时间片交接|巡轨探矿车|阶乘深井|插入工坊|镜像实验室|翻译流水线|货架起重机|断桥接线员|栈顶卸货|帧列车站|树冠寻踪|双港汇流|索引信标|余数落仓|匿名电台|夜视扫描仪|星盘复位|纸带漫游|悖论回路|增长竞速'.split('|');
+const listOf=s=>s.split('|'),line=(...a)=>'<div class="rack">'+a.join('')+'</div>',chip=x=>'<em>'+x+'</em>',lamp=x=>'<strong class="rail flow">'+x+'</strong>',tag=(x)=>'<small>'+x+'</small>';
+function sky(){
+let el=$('backdrop');if(!el)return;let old=c;c=el.getContext('2d');let r=inExam?1:Q?.r??S.r,color=regions[r][6],gr=c.createLinearGradient(0,0,0,240);gr.addColorStop(0,'#10152c');gr.addColorStop(1,color);rect(0,0,480,270,gr);
+for(let j=1;j<110;j++)rect((j*217)%480,j*j%170,j%4?1:2,1,'#c1f4ff77');
+oval(385,67,31,31,'#fff0bc55');oval(385,67,25,25,'#fff3c38c');
+for(let j=0;j<3;j++)for(let x=0;x<480;x+=3){let y=162+31*j+Math.round(11*Math.sin(x*.09+j)+21*Math.cos(x*.036+j));rect(x,y,3,270-y,['#1b295788','#131e39bb','#101a30'][j]);if(x%27===0){rect(x,y-18,8,24,'#18213d');rect(x+2,y-15,2,4,'#ffcf72')}}
+if(r===1||r===6){for(let j=0;j<8;j++){rect(16+j*58,201-j%3*25,17,54+j%3*25,'#14203c');for(let a=0;a<3;a++)rect(19+j*58,205+a*7-j%3*25,11,3,'#fa8d45')}}
+if([0,2,3,4].includes(r)){for(let j=0;j<16;j++){let x=j*33,y=205+(j*137)%36;for(let a=0;a<26;a++){let d=Math.floor(a*.58);rect(x-d,y+a,d*2+1,2,r===2&&a<8?'#eaffff':'#122a38')}}}
+if(r===5||r===6){rect(0,215,480,37,'#205b7a');for(let i=0;i<60;i++)rect(i*77%480,217+i*11%34,15,1,'#75d4ec')}
+rect(0,0,480,270,'#06102475');rect(0,252,480,18,'#090f20');rect(0,252,480,2,'#60748b');stamp(hero,35,234);if(inExam)stamp(demon,416,224,2);c=old}
+const bgTag='<canvas id="backdrop" class="scenery" width="480" height="270"></canvas>';
+function stage(t,h){pop.classList.add('stage');show(t,h);sky()}
+function briefing(id,exam=false){Q=quests[id];inExam=exam;resetLab()}
+function resetLab(){auto=false;clearTimeout(autoTimer);run={n:0,err:0,s:'',bits:Q.id===1?'0011':Q.id===2?'00000000':'0000',slide:inExam?'123746058':'123506478',history:[],status:'',tray:[],aim:0,ended:false,trial:0};drawLab()}
+function svg(w,h,s){return '<svg viewBox="0 0 '+w+' '+h+'">'+s+'</svg>'}
+function wire(x,y,X,Y,on=true){return '<path d="M'+x+' '+y+' H'+(x+X)/2+' V'+Y+' H'+X+'" stroke="'+(on?'#53f4cf':'#3b526c')+'" stroke-width="3" fill="none" '+(on?'class="wire"':'')+'/>'}
+function plug(x,y,v,k=-1,on=false,w=68){return '<g '+(k>=0?'onclick="play('+k+')" role="button" tabindex="0" onkeydown="if(event.key===&quot;Enter&quot;)play('+k+')"':'')+'><rect x="'+(x-w/2)+'" y="'+(y-17)+'" width="'+w+'" height="34" rx="6" fill="'+(on?'#5df3cd':'#213658')+'" stroke="'+(on?'#d3fff1':'#668ab6')+'" stroke-width="2"/><text x="'+x+'" y="'+y+'" fill="'+(on?'#102b39':'#fff3cd')+'">'+v+'</text></g>'}
+function drawLab(){
+let a=run,n=a.n,id=Q.id,v=Q.solution.split(','),taken=a.history,b=a.bits,s='',guide='',expected=0,total=1,tip=Q.hint,ctrl='',complete=false;
+const key=(x,j,cls='')=>btn(x,'play('+j+')',cls),group=(xs,cl='')=>line(...xs.map((x,j)=>key(x,j,cl))),slot=(x,j,on)=>key(x,j,on?'lit':''),row=(ar,focus)=>line(...ar.map((x,j)=>j===focus?lamp(x):chip(x))),done=(x)=>'<div class="cyan flow">'+x+'</div>';
+function seq(arr,steps,help){expected=steps[n];total=steps.length;guide=help;tip='下一步操作「'+arr[expected]+'」。';ctrl=group(arr)}
+function trace(){return line(...taken.map((x,j)=>chip(x)))}
+if(id===0){
+let w='';for(let j=0;j<4;j++){let y=25+50*j,u=j>>1,z=j%2,on=b[j]==='1';w+=wire(88,y,192,y,!!(u^z))+wire(246,y,356,y,on)+plug(56,y,u+'  '+z,-1,!!(u^z))+plug(219,y,'XOR',-1,false,64)+plug(381,y,on?'亮':'灭',j,on,60)}
+s=line(tag('输入 A / B'),tag('　逻辑门　'),tag('点击右侧灯泡'))+svg(440,202,w);guide='点击右侧灯泡，点亮输入不同的两排，再给整座灯塔送电。';expected=[...b].findIndex((x,j)=>x!==Q.solution[j]);if(expected<0)expected=10;ctrl=key('接通电源 ⚡',10,'accent');total=3;tip='01 和 10 两路需要亮灯。点击输出灯，再接通电源。'
+}else if(id===1){
+let num=parseInt(b,2)-(b[0]==='1'?16:0);s=tag('四位寄存器 · 符号位在左')+line(...[...b].map((x,j)=>chip('<big>'+x+'</big>')))+lamp('当前值 '+num)+row(['0011','取反','加 1'],n+1);
+seq(['全部取反','加一脉冲','左移一位'],[0,1],n?'现在给取反结果加一，完成负数编码。':'把 +3 变为 −3。先操作四个开关的总反相器。')
+}else if(id===2){
+let exp=parseInt(b.slice(1,4),2)-4,val=(b[0]==='1'?-1:1)*parseInt(b.slice(4),2)*2**(exp-4);
+s=tag('符号　 /　 阶码　 /　 尾数')+line(...[...b].map((x,j)=>slot(x,j,x==='1')))+lamp((b[0]==='1'?'−':'')+'.'+b.slice(4)+' × 2<sup>'+exp+'</sup> = '+val);guide='拨动八个开关，让仪表读数达到 2.75。';expected=[...b].findIndex((x,j)=>x!==Q.solution[j]);if(expected<0)expected=10;ctrl=key('锁定读数',10,'accent');total=6
+}else if([3,5,7,12].includes(id)){
+let order=({3:[2,0,3,1],5:[1,2,0],7:[3,1,0,2],12:[2,0,1]})[id],xs=order.map(j=>v[j]),w='';let data=({3:['4 + 3','暂存','求和','7'],5:['IR ← 指令','识别操作码','执行加法'],7:['暂停 A','PCBₐ','PCBᵦ','B 接管'],12:['变量 / 运算符','语法树','机器指令']})[id];
+for(let j=0;j<v.length;j++){let x=60+j*112;w+=(j===v.length-1?'':wire(x,48,x+110,48,j<n))+plug(x,48,j<n?data[j]:'?',-1,j<n,102)}
+s=tag(['','', '','键盘 → 存储 → 计算 → 输出','','PC → IR → CPU','','时间轴　A → B','','','','','源代码　x = y + 3'][id])+svg(v.length*112+12,94,w)+line(...xs.map((x,j)=>slot(x,j,order[j]<n)));seq(xs,v.map((_,j)=>order.indexOf(j)),['连接数据经过的设备。','依次执行一个指令周期。','按顺序点击各动作，完成一次现场切换。','选择下一台机器，把源程序翻译成机器指令。'][[3,5,7,12].indexOf(id)]);ctrl=''
+}else if(id===4||id===6){
+let objects=[v[2],v[0],v[3],v[1]],correct=id===4?[0,1,0,1]:[0,1,0,1];
+s=tag('传送带上 · '+(n+1)+' / 4')+line('<div id="cargo" class="cargo flow">'+objects[n]+'</div>')+'<div class="belt"></div>'+line(chip('左仓 '+taken.filter(j=>j===0).length),chip('右仓 '+taken.filter(j=>j===1).length));seq(id===4?['硬件架','主存']:['用户外壳','系统内核'],correct,'拖动物件到对应仓位，也可以直接点目标仓。');ctrl=line(...(id===4?['硬件架','主存']:['用户外壳','系统内核']).map((s,j)=>'<button class="bin" data-bin="'+j+'" onclick="play('+j+')">'+s+'</button>'))
+}else if(id===8||id===13){
+let xs=id===8?v:['18','7','25','42','9'];s=tag(id===8?'车头只向前扫描一次':'移动吊钩，对准 42 号货箱')+line(...xs.map((x,j)=>'<div>'+((id===8?n:a.aim)===j?lamp('▼'):'<div>·</div>')+'<br>'+key(x,j+10,'crate')+'<br>'+tag('['+j+']')+'</div>'));
+if(id===8)seq(['继续巡查 →','开采'],[0,0,1],'当前读到 '+xs[n]+'。找到 6 时开采，别越过它。');else{guide='点箱子定位，或用方向键微调吊钩。抓取目标。';ctrl=group(['←','抓取','→']);expected=a.aim===3?1:a.aim<3?2:0;total=4}
+}else if(id===9){
+let xs=['深入一层','返回上一层'];s='<div class="stacker">'+Array.from({length:n<=3?n+1:7-n},(_,j)=>chip('F('+(3-j)+')')).reverse().join('')+'</div>'+lamp(n<=3?'n = '+(3-n):'返回值 '+[1,1,2,6][n-4]);seq(xs,[0,0,0,1,1,1,1],n<3?'压入更小的子问题，找到递归出口。':'已到基例。依次返回并乘回各层的 n。')
+}else if(id===10){
+let states=['4321','3421','3241','2341','2314','2134','1234'];let ar=[...states[n]];s=tag('点相邻逆序对的左柱，交换两柱')+line(...ar.map((x,j)=>key(x+'<div class="sortcol" style="height:'+x*25+'px;width:22px;background:#63dfd1;margin:6px auto 0"></div>',j)))+lamp('比较 '+n+' 次');seq(ar,[0,1,0,2,1,0],'从左向右扩充有序区，让新柱逐格向左插入。');ctrl=''
+}else if(id===11){
+s=svg(420,142,wire(80,62,210,62,n>=2)+plug(65,62,'i = '+(n>=3?6:5),-1,true,106)+plug(217,62,n<2?'副本 '+(5+n):'引用 i',-1,false,105)+wire(266,62,359,62,true)+plug(356,62,'+1',-1,true))+tag(n<2?'第一次调用 · 按值':'第二次调用 · 按引用');seq(['执行 +1','返回并切换为引用','读取原变量'],[0,1,0,2],'按值和按引用各加一次 1，最后读取原变量。')
+}else if(id===14){
+let sel=[-1,-1,2,-1,0][n];let w=(n<5?wire(90,50,328,50):'')+(n>=3?wire(243,145,362,64):'');
+w+=plug(57,50,'A',0,sel===0)+plug(362,50,'B',1,false);if(n)w+=plug(210,145,'X',2,sel===2);
+s=svg(420,182,w)+tag(['A → B','等待选择起点','从 X 接向…','X → B 已接好','从 A 接向…'][n]);expected=[3,2,1,0,2][n];total=5;guide='在 A 和 B 之间插入 X。点起点再点终点连线，先让 X 保留原后继。';ctrl=n?'':key('申请节点 X',3,'lit');tip=['先申请新节点。','选 X 做起点。','选 B 做终点。','现在选 A。','让 A 指向 X。'][n]
+}else if(id===15||id===16){
+let xs=v.slice(n);s=tag(id===15?'从垛顶逐箱卸货':'队头在左 · 按到达次序发送')+'<div class="'+(id===15?'stacker':'rack')+'">'+xs.map((x,j)=>key(x,j,'crate')).join('')+'</div>'+line('已发出',...v.slice(0,n).map(chip));expected=0;total=v.length;guide=id===15?'点最上方可取的箱子。':'从队头开始，点选下一个应该离站的帧。'
+}else if(id===17){
+let tree=[[1,220,20],[2,119,78],[3,319,78],[4,48,135],[5,187,135],[10,126,191],[11,254,191]],w='';for(let [x,u,y] of tree.slice(1)){let p=tree.find(([v])=>v===Math.floor(x/2));w+='<path d="M'+p[1]+' '+p[2]+' L'+u+' '+y+'" stroke="'+(taken.includes(x)?'#65ffdb':'#486381')+'" stroke-width="3"/>'}
+s=svg(440,218,w+tree.map(([x,u,y])=>plug(u,y,x,x,x===1||taken.includes(x),54)).join(''));expected=[2,5,10][n];total=3;guide='根已经点亮。按左、右、左点亮一条连续路径。';tip='下一座节点是 '+expected
+}else if(id===18){
+let out=answer().slice(0,n);s=[0,3].map((k,m)=>line(m?'乙船':'甲船',...v.slice(k,k+3).filter(x=>!out.includes(x)).map((x,j)=>key(x,j?9:m,'crate')))).join('')+line('码头',...out.map(chip));guide='每艘船只取最左边一箱，先卸编号小的。';expected=v.indexOf(answer()[n])<3?0:1;total=6;tip='取走 '+answer()[n]+' 号箱。'
+}else if(id===19){
+s=line(...v.map((x,j)=>slot('段尾 '+x,j,j<n)))+(n===2?line(...['D','E','F'].map((x,j)=>key(x,j+3))):tag('按字母顺序查找 E'));guide=n===2?'已打开第二段，取出记录 E。':'从左向右检查段尾，定位包含 E 的分段。';expected=[0,1,4][n];total=3
+}else if(id===20){
+s=lamp('员工 '+(n?123:83)+'　÷　40')+'<div class="buckets" style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px">'+Array.from({length:40},(_,j)=>key(j,j,j===3&&n?'lit':'')).join('')+'</div>'+tag(n?'桶 3 · 83 → ?':'点选余数对应的桶');expected=3;total=2;guide='按员工号除以 40 的余数投递。第二份可以落入同一桶。'
+}else if(id===21){
+s=svg(420,150,wire(76,40,325,80,n>=1)+wire(76,120,325,80,n>=1)+plug(69,40,n?'匿名甲':'人',-1,n,100)+plug(69,120,n?'匿名乙':'机器',-1,n,100)+plug(345,80,'评审',-1,true,92))+tag(n===2?'已收到两封匿名答复':'建立一条看不到身份的文字通道');seq(['发出问题','提交判断','隐藏身份'],[2,0,1],'搭好测试环境，再请评审交流并判断。')
+}else if(id===22){
+let pix=['00000000','01000010','01111110','01111110','01011010','01111110','00111100','00000000'];s='<div class="pixelGrid">'+[...pix.join('')].map((x,j)=>'<button aria-label="像素 '+j+'" style="background:'+(x==='0'?'#132841':n?(j%8===1||j%8===6||pix[Math.floor(j/8)-1]?.[j%8]==='0'||pix[Math.floor(j/8)+1]?.[j%8]==='0'?'#75ffea':'#40637a'):'#486579')+'" onclick="play('+(n?+x:8)+')"></button>').join('')+'</div>'+tag('夜视扫描 · 8 × 8');guide=n?'点猫脸内部高亮区域，定位前景。':'启动边缘增强，观察轮廓。';ctrl=n?'':key('增强边缘',2,'lit');expected=n?1:2;total=2;tip='增强后点击轮廓内的像素。'
+}else if(id===23){
+s='<div class="tiles puzzle">'+[...a.slide].map((x,j)=>key(x==='0'?'　':x,j,x==='0'?'ghost':x==j+1?'lit':'')).join('')+'</div>'+tag('移动 '+n+' 步');guide=Q.goal;expected=bestSlide(a.slide);total=n+3;tip='建议移动 '+a.slide[expected]+'。'
+}else if(id===24){
+s=tag('读写头 ▼　·　从左向右')+line(...[0,1,2].map(j=>chip((n===j?'▼':'　')+'<br><big>'+(j===2||j<n?1:0)+'</big>')));seq(['写 1 并右移','停机','擦除'],[0,0,1],'读到 0 就改成 1 并右移，读到 1 立即停机。')
+}else if(id===25){
+s=svg(440,144,wire(92,42,329,42,true)+wire(327,64,92,110,n>0)+plug(86,42,n?'预测不停':'预测停机',-1,true,132)+plug(343,42,'反向程序',-1,false,132)+plug(86,110,n?'循环 ↺':'?',-1,false,122));seq(['立即停机','无限循环'],[1,0],'扮演反向程序。尝试让两种预测都出现矛盾。')
+}else if(id===26){
+let xs=['n²','2ⁿ','3n + 1','3ⁿ'];s=svg(450,164,xs.map((x,j)=>{let m=a.aim+3,z=[m*m,2**m,3*m+1,3**m][j];return '<rect x="108" y="'+(8+j*40)+'" width="'+Math.min(241,z*1.5)+'" height="26" rx="4" fill="'+(taken.includes(j)?'#6ff9dc':'#4589ba')+'"/>'+plug(48,21+j*40,x,j,taken.includes(j),83)+plug(397,21+j*40,z,-1,false,84)}).join(''))+line(key('增大 n · '+(a.aim+3),9),tag('横条超出量程时看右侧数值'));expected=n?2:0;total=2;guide='改变 n 比较增长速度，点左边的两个多项式。';if(n)expected=taken[0]===0?2:0
+}
+a.expected=expected;a.total=total;a.tip=tip;
+let head=inExam?'魔王战　◆　'+(fight.queue.length*10)+' HP':'探索场景　/　'+regions[Q.r][1];
+let left=tag((inExam?'封印挑战':'调查小队')+'　·　'+Q.name)+'<h1>'+titles[id]+'</h1><p>'+Q.info+'</p><p class="goal">'+guide+'</p><div class="actions">'+(inExam?(S.gear[1]===2&&fight.used<3?btn('AI 之剑 × '+(3-fight.used),'sword()','accent'):''):btn('提示','assist()')+btn(auto?'接管操作':'自动作战','togglePilot()')+(S.gear[1]?btn('AI 之剑','sword()','accent'):''))+btn('重置','restartLab()')+'</div><small>'+source(Q)+'</small>';
+let h='<section class="arena">'+bgTag+'<div>'+left+'</div><div class="console"><div class="machine"><span><i></i> BIT / '+String(id+1).padStart(2,'0')+'</span><span>'+(auto?'自动作战':inExam?'魔王护甲':'探索中')+'　'+(id===23?'步数 '+n:'进度 '+Math.min(n,total)+' / '+total)+'</span></div><div class="meter"><div style="width:'+Math.min(100,n/total*100)+'%"></div></div><div class="screen">'+s+ctrl+'</div><div class="readout" id="readout" role="status">'+(a.status||'◆ '+(inExam?'完成操作即可攻击。失误将使本题回到队尾。':'操作上方装置，观察变化。'))+'</div></div></section>';
+let scroll=pop.scrollTop;stage(head,h);if($('cargo'))bindCargo();if(n||a.status)pop.scrollTop=scroll;if(auto)autoTimer=setTimeout(()=>play(expected,true),730)}
+function bindCargo(){let box=$('cargo');box.onpointerdown=e=>{if(auto)return;e.preventDefault();box.setPointerCapture(e.pointerId);let x=e.clientX,y=e.clientY;box.style.pointerEvents='none';box.style.zIndex='10';box.style.position='relative';box.classList.remove('flow');
+box.onpointermove=v=>{box.style.transform='translate('+(v.clientX-x)+'px,'+(v.clientY-y)+'px)';for(let b of document.querySelectorAll('.bin'))b.classList.toggle('hotbin',document.elementFromPoint(v.clientX,v.clientY)===b)};
+box.onpointerup=v=>{let target=document.elementFromPoint(v.clientX,v.clientY);box.style.cssText='';box.onpointermove=null;document.querySelectorAll('.bin').forEach(b=>b.classList.remove('hotbin'));if(target?.dataset.bin!==undefined)play(+target.dataset.bin)};
+box.onpointercancel=()=>box.style.cssText=''}}
+function assist(){if(run.ended)return;$('readout').textContent='提示 · '+run.tip}
+function restartLab(){if(!run.ended)resetLab()}
+function togglePilot(){if(run.ended)return;auto=!auto;drawLab()}
+function sword(){if(!run.ended&&S.gear[1]&&(!inExam||S.gear[1]===2&&fight.used<3))victory(true)}
+function play(k,robot=false){
+let a=run,id=Q.id,n=a.n;if(a.ended||auto&&!robot)return;
+function bad(s){tone(145);a.status=s||'这一操作没有生效。'+a.tip;if(inExam){a.ended=true;return strike(1)}$('readout').textContent=a.status;let node=document.querySelector('.console');node.animate([{translate:'-6px'},{translate:'5px'},{translate:'0'}],{duration:240})}
+function okay(s){a.status=s;tone(510+a.n*65);drawLab()}
+if([0,2].includes(id)){
+if(k===10){if(a.bits===Q.solution)return victory();return bad(id===0?'检查四路输出，只有两输入不同才导通。':'数值未对齐。指数是中间三位的值减 4。')}
+a.bits=a.bits.slice(0,k)+(a.bits[k]==='1'?0:1)+a.bits.slice(k+1);a.n=[...a.bits].filter((x,j)=>x==='1'&&x===Q.solution[j]).length;return okay(a.bits===Q.solution?'信号已匹配！按下黄色按钮确认。':'已切换第 '+(k+1)+' 路。')
+}
+if(id===13){
+if(k!==1){a.aim=k>=10?k-10:Math.max(0,Math.min(4,a.aim+k-1));a.n=a.aim;return okay('吊钩已对准下标 '+a.aim)}if(a.aim===3)return victory();return bad('目标值为 42，请调整吊钩。')}
+if(id===23){if(!slideMoves(a.slide).includes(k))return bad('只能移动紧邻空格的数字。');a.slide=shiftTile(a.slide,k);a.n++;if(a.slide===Q.solution)return victory();return okay('调整成功 · 继续拼出 1 到 8。')}
+if(id===26&&k===9){a.aim=(a.aim+1)%5;return okay('观察 n 增大时的变化。')}
+if(id===26&&!n&&k===2)a.expected=2;
+if(k!==a.expected)return bad(id===18?'只能拿两队首项中更小的那个。':id===15?'货物被压在下层，先移开上面的箱子。':id===16?'这帧尚未排到队头。':id===17?'检查当前节点和下一步的左右方向。':id===24?'先读箭头指向的符号，再应用规则。':'')
+if(id===1)a.bits=n?'1101':'1100';a.history.push(k);a.n++;
+if(a.n===a.total)return victory();
+let events={1:'反相完成 · 0011 → 1100',4:'已送往'+(k?'主存':'硬件架'),6:'已指派给'+(k?'内核':'外壳'),8:'没有命中，扫描头向右移动一格。',10:'交换成功 · 新元素向左移动一格。',11:['副本变为 6，原变量仍是 5。','副本释放，现在连接原变量。','原变量已被修改。'][n],14:['X 已就绪。','起点 X 已选定。','X 已经保存 B 的地址。','选择 A 的新后继。'][n],17:'已走到节点 '+k,18:'货箱 '+answer()[n]+' 已入库。',20:'83 已入桶，继续投递 123。',22:'边缘增强完成。',24:'纸带改写成功，读头已右移。',25:'预测停机却进入循环！换另一种预测。'};
+okay(events[id]||'操作成功 · 已推进到第 '+(n+2)+' 步。')}
+function victory(ai=false){clearTimeout(autoTimer);auto=false;run.ended=true;tone(920);
+if(inExam)return strike(ai?-1:0);
+let fresh=!S.done.includes(Q.id),gain=fresh?12+2*S.gear[2]:0;if(fresh){S.done.push(Q.id);S.coins+=gain;if(S.done.length===1)S.gear[0]=1}save();
+let out=['bits','num'].includes(Q.type)?Q.solution:Q.type==='slide'?'123 / 456 / 78□':Q.type==='set'?Q.solution.split(',').slice(0,2).join('、'):answer().join(' → ');
+let results=['00 → 0　01 → 1　10 → 1　11 → 0','0011 → 1100 → 1101（−3）','0 ｜ 110 ｜ 1011　=　2.75','键盘 → 主存 → 运算器 → 显示 7',null,null,null,null,'8 → 2 → 6　开采成功','F(0) → 1 → 2 → 6','1 < 2 < 3 < 4　共 6 次比较','原变量　5 → 5 → 6',null,'[3]　42 号货物已吊起','A → X → B','D → C → B → A　栈已清空','3 → 1 → 4 → 2　全部送达','1 → 2 → 5 → 10',null,'C → F　找到 E','桶 3　83 → 123',null,null,null,'001 → 101 → 111　HALT','两种预测都产生矛盾','n² 与 3n + 1'];
+document.querySelector('.console').innerHTML='<div class="screen flow"><div class="gold">'+(ai?'AI 之剑 · ':'')+'任务完成　+'+gain+' 金币</div><h2>'+(results[Q.id]||out)+'</h2><p>'+Q.hint+'</p>'+(fresh&&S.done.length===1?'获得疾行靴与训练剑 · 协会已开放':'')+(fresh&&list().filter(q=>S.done.includes(q.id)).length===1&&S.r<8?'<b class="cyan">新地图 · '+regions[S.r+1][1]+'</b>':'')+line(btn('返回地图','closePop()'),btn(next()?'追踪下一项':'世界地图',next()?'closePop();track()':'atlas()','primary'))+'</div>';
+$('title').textContent='讨伐报告 · '+Q.name;document.querySelector('.arena .actions').innerHTML=btn('再练一次','briefing('+Q.id+')');document.querySelector('.console').scrollIntoView({block:'nearest'})}
+function cabinet(t,h){inExam=false;stage(t,bgTag+'<section class="cab">'+h+'</section>')}
+function warp(i){
+if(transition||!openRegion(i))return;if(i===S.r){closePop();return}
+transition=true;closePop();dest=null;keys.clear();let el=document.createElement('div');el.id='warp';el.innerHTML='<canvas width="15" height="15" style="width:64px"></canvas><small>第 '+(i+1)+' 区　/　'+regions[i][0]+'</small>'+regions[i][1];document.body.append(el);c=el.firstChild.getContext('2d');stamp(hero,0,0);c=ctx;tone(430);
+setTimeout(()=>{S.r=i;build();save();tone(800)},420);setTimeout(()=>{el.remove();transition=false},1160)}
+function preview(){let region=S.r,spot=player,old=dest;document.querySelectorAll('.maps canvas').forEach((el,j)=>{S.r=j;build();el.getContext('2d').drawImage(bg,0,0,164,104)});S.r=region;build();player=spot;dest=old}
+

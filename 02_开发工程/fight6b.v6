@@ -1,0 +1,105 @@
+}
+const counts=[2,2,5,3,4,3,4,4,1,6,6,2,3,1,2,4,4,3,6,3,2,3,2,3,3,2,2];
+const mobs=['电弧蜂','熔铁灵','霜巨灵','枫火狐','蔷薇妖','潮汐蟹','幽船长','星尘兽','石像卫士'];
+function briefing(id,exam=false){
+Q=quests[id];inExam=exam;auto=false;let a=run={time:0,n:0,angle:0,aim:0,px:90,tx:90,hp:3,warn:7,mark:90,bits:id===1?'0011':id===2?'00000000':'0000',slide:exam?'123746058':'123506478',history:[],clean:new Set(),art:sceneArt(Q.r),autoAt:1,burst:0,total:counts[id],note:'',hits:0,dodges:0,paused:false,ended:false,projectiles:[]};if(id===23)a.recommend=bestSlide(a.slide);
+pop.classList.add('stage');show((exam?'终焉魔王 · '+fight.queue.length*10+' HP':'远征 · '+regions[Q.r][1])+'　/　'+titles[id],'<section class="live"><div class="tools4"><span class="gold">'+Q.name+'</span><span id="shields"></span><div>'+btn('暂停','pauseGame()')+btn('情报','intel()')+(exam?'':btn('演示','autoplay()'))+(S.gear[1]&&(!exam||S.gear[1]===2&&fight.used<3)?btn('AI 剑','winLab(true)'):'')+'</div></div><div class="battlefield"><canvas id="fieldV4" width="1200" height="680"></canvas><div id="paused" hidden></div></div><div class="message4"><b id="orders"></b><div id="result4"></div></div></section>');pop.classList.add('stage');
+let el=$('fieldV4');el.onpointerdown=grab;el.onpointermove=moveDrag;el.onpointerup=drop;el.onpointercancel=()=>a.drag=null;el.oncontextmenu=e=>e.preventDefault();renderFight(0)}
+function intel(){pauseGame(true)}
+function pauseGame(read=false){let a=run;if(a.ended)return;a.drag=null;a.paused=!a.paused;keys.clear();$('paused').hidden=!a.paused;$('paused').innerHTML='<div><b>'+people[Q.id]+' · '+source(Q)+'</b><p>'+Q.info+'</p><p>'+(read?Q.hint:talks[Q.id][1])+'</p>'+btn('返回现场','pauseGame()','primary')+'</div>'}
+function autoplay(){if(inExam||run.ended)return;auto=!auto;run.autoAt=run.time+.65;run.drag=null;document.querySelector('.tools4 button:nth-child(3)').textContent=auto?'接管':'演示'}
+function pos(e){let b=$('fieldV4').getBoundingClientRect();return [(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*340/b.height]}
+function inside(o,x,y){return Math.abs(o.x-x)<=o.w/2+3&&Math.abs(o.y-y)<=o.h/2+3}
+function grab(e){let a=run;if(auto||a.paused||a.ended||a.drag)return;let [x,y]=pos(e);e.currentTarget.setPointerCapture(e.pointerId);let o=a.objects.find(o=>inside(o,x,y));
+if(y>=251){o={k:'walk'};a.tx=x}
+if([1,7].includes(Q.id)&&Math.hypot(x-300,y-145)<120&&y<248)o={k:0};
+if(Q.id===22&&!a.n&&inside(a.objects[0],x,y))o={k:0};
+if(o)a.drag={...o,x,y,sx:x,sy:y,p:e.pointerId}}
+function moveDrag(e){let d=run.drag;if(!d||d.p!==e.pointerId)return;let [x,y]=pos(e),a=run;
+if(d.k==='walk')a.tx=x;
+else if(Q.id===1||Q.id===7){let diff=Math.atan2(y-145,x-300)-Math.atan2(d.y-145,d.x-300);a.angle+=Math.atan2(Math.sin(diff),Math.cos(diff))}
+else if(Q.id===22&&!a.n){let j=Math.floor((x-220)/23),k=Math.floor((y-55)/23);if(j>=0&&j<8&&k>=0&&k<8)a.clean.add(j+8*k)}
+else if(Q.id===26&&d.k===8)a.aim=Math.max(0,Math.min(4,Math.round((x-120)/63)));
+d.x=x;d.y=y}
+function drop(e){let a=run,d=a.drag;if(!d||d.p!==e.pointerId)return;moveDrag(e);a.drag=null;if(d.k==='walk')return;
+let x=d.x,y=d.y,dx=x-d.sx,dy=y-d.sy,k=d.k,id=Q.id,to=a.zones.find(o=>inside(o,x,y))?.k;
+if(id===1||id===7){let ok=a.angle*(id===1&&a.n===0?-1:1)>1.23;a.angle=0;if(!ok)return feedback('沿齿盘外沿按提示方向转过四分之一圈。');to=0}
+else if(id===2){if(Math.abs(dy)<14)return;let b=dy<0?'1':'0';a.bits=a.bits.slice(0,k)+b+a.bits.slice(k+1);to=0}
+else if(id===8){if(dy<=14)return;to=0}
+else if(id===9){if(Math.abs(dy)<18)return;to=Math.sign(dy)}
+else if(id===13){to=a.aim=Math.max(0,Math.min(4,Math.round((x-100)/100)))}
+else if(id===22&&!a.n){if(a.clean.size<24)return;to=0}
+else if(id===24)to=dx>24&&dx>dy?2:dy>22?1:undefined;
+else if(id===26&&k===8)return;
+if(to===undefined||Math.hypot(dx,dy)<6&&id!==13)return feedback('请拖到目标位置后再放手。');
+resolveMove(k,to)}
+function feedback(s){run.note=s;run.until=run.time+2.95}
+function resolveMove(k,to){let a=run,id=Q.id;if(a.ended)return;
+let valid=k===a.next[0]&&to===a.next[1];
+if(id===0)valid=(to===1||to===2)&&a.bits[to]==='0';
+if(id===2)valid=true;
+if(id===23)valid=slideMoves(a.slide).includes(k);
+if(id===26)valid=[0,2].includes(k)&&!a.history.includes(k);
+if(!valid){tone(168);if(inExam){a.ended=true;return strike(1)}
+a.hp=Math.max(0,a.hp-1);a.hit=a.time+.24;return feedback('再试一次 · '+(id===18?'只搬队首中较小的货箱。':id===8?'拉动刹车时，扫描头还没对准 6。':Q.hint))}
+if(id===0)a.bits=a.bits.slice(0,to)+'1'+a.bits.slice(to+1);
+if(id===1)a.bits=a.n?'1101':'1100';
+if(id===2){if(auto)a.bits=a.bits.slice(0,k)+Q.solution[k]+a.bits.slice(k+1);a.n=[...a.bits].filter((v,j)=>v==='1'&&v===Q.solution[j]).length}
+else if(id===23){a.slide=shiftTile(a.slide,k);a.recommend=bestSlide(a.slide);a.n++;a.total=a.slide===Q.solution?a.n:a.n+1}
+else a.n++;
+a.history.push(k);a.hp=Math.min(3,a.hp+1);a.projectiles.push({x:a.px,start:a.time});tone(520+a.n*55);feedback(['线路导通','寄存器 '+a.bits,'读数已更新','传动接通','物件已入库','齿轮已咬合','投递成功','时钟推进','命中 6','吊笼抵达','木板已插入','水滴已吸收','加工完成','抓取成功','索桥连接成功','卸货成功','发车成功','已点亮节点 '+to,'入库 '+k,'光束命中','投进 3 号桶','信号送达','扫描完成','星块已移动','纸带已改写','预测被推翻','多项式归位'][id]+'　◆　反击命中');
+if(id===2?a.bits===Q.solution:id===23?a.slide===Q.solution:a.n>=a.total){a.ended=true;a.finish=a.time+.77}else{a.autoAt=a.time+1;renderFight(0)}}
+function renderFight(dt){
+let a=run;if(a.paused)return;a.time+=dt;let u=a.time,r=Q.r;let el=$('fieldV4');c=el.getContext('2d');c.setTransform(2,0,0,2,0,0);c.imageSmoothingEnabled=false;c.drawImage(a.art,0,0);ambience(r,u);
+if(!a.ended)devices();else{textAt('破阵成功',300,128,33,sun);textAt(Q.name,300,176,19);for(let j=0;j<36;j++){let v=1-(a.finish-u)/.77;rect(300+Math.sin(j*2)*v*225,140+Math.cos(j*2)*v*120,5,5,j%2?mint:sun)}}
+if(keys.has('a')||keys.has('d'))a.tx=a.px+(keys.has('d')?80:-80);
+a.tx=Math.max(25,Math.min(502,a.tx));a.px+=Math.sign(a.tx-a.px)*Math.min(Math.abs(a.tx-a.px),dt*210);
+if(!a.ended&&u>a.warn-2.6){
+if(!a.warned){a.mark=a.px;a.warned=true;if(auto)a.tx=a.px>245?a.px-115:a.px+115}
+let p=1-(a.warn-u)/2.6;rect(a.mark-40,284,80,54,'#f732568a');textAt('⚠',a.mark,302,22,sun);orb(548+(a.mark-548)*p,258-70*Math.sin(p*Math.PI),ember,9);
+if(p>=1){if(Math.abs(a.px-a.mark)<40){a.hp=Math.max(0,a.hp-1);a.hit=u+.25;a.hits++;tone(138);feedback(a.hp?'受击！拖动地面或按 A / D 离开红区。':'护盾破裂，正在恢复。进度保留。');if(!a.hp)a.recover=u+2}else{a.hp=Math.min(3,a.hp+1);if(!auto)a.dodges++;feedback('闪避成功 · 护盾恢复'+(!auto&&!inExam&&!S.done.includes(Q.id)?'，首通奖励 +'+Math.min(a.dodges*2,6)+' 金币':''))}a.warn=u+(inExam?5:7);a.warned=false}}
+if(!a.hp&&(!a.recover||u>a.recover)){a.hp=2;a.recover=0}
+for(let o of a.projectiles){let f=(u-o.start)*1.9;if(f<=1){let x=o.x+(550-o.x)*f;stroke(x-27,263,x,263,mint,4);orb(x,263,sun,6)}else if(f<1.38)textAt('−1',546,227-(f-1)*34,18,sun)}
+a.projectiles=a.projectiles.filter(o=>u-o.start<1);
+let px=Math.round(a.px);oval(px,284,16,4,'#16203a99');stamp(hero,px-15,252+Math.round(Math.sin(6*u)*2),2);if(a.hit>u)rect(px-18,246,36,40,'#ff344c77');if(a.hp===3)orb(px+17,256,mint,4);
+let my=249+Math.round(Math.sin(3*u)*4);if(!inExam){let flap=Math.round(Math.sin(15*u)*5);for(let dir of [-1,1]){let x=550+dir*20;if(r===0||r===4)oval(x,my+flap,10,6,'#fffbda');if(r===1){rect(x-6,my+12,13,16,night);wheel(x,my+15,8,u*dir,ember)}if(r===2||r===7)for(let h=0;h<12;h++)rect(x-h/2,my+h+flap,h+1,2,r===2?ice:'#eac5ff');if(r===3){for(let h=0;h<16;h++)rect(550+dir*12-h/2,my-9+h,h+2,2,'#f99444');oval(x+dir*3,my+21,11,6,ember)}if(r===5){stroke(x,my+21,x+dir*9,my+flap+9,ember,5);oval(x+dir*9,my+flap+7,8,7,ember);rect(x+dir*9-2,my+flap,4,6,night)}if(r===8){box(x,my+17,12,20,'#758d91',night);rect(x-4,my+16,8,3,mint)}}}if(inExam)stamp(demon,534,my,2);else{let tint=['#ffb74b','#ff5934','#8adeff','#ff8c4e','#fc96c3','#fb6861','#b385f5','#a69bff','#81cb91'][r];oval(550,my+14,18,15,night);oval(550,my+13,16,13,tint);rect(535,my+9,28,9,night);rect(539,my+10,5,4,sun);rect(550,my+10,5,4,sun);rect(532,my-3,7,8,tint);rect(560,my-3,7,8,tint)}
+if(!inExam){if(r===6){rect(531,my-3,39,6,night);rect(540,my-11,20,10,night);rect(546,my-10,7,7,ice)}if(r===7)stroke(528,my+26,574,my+1,'#e9b8fe',3);if(r===0)rect(542,my+23,17,3,night);if(r===8)rect(534,my-2,32,7,'#9bb29d')}
+textAt(inExam?'魔王':mobs[r],547,309,13);rect(491,322,96,8,night);rect(493,324,Math.max(0,Math.round(92*(1-Math.min(a.n/a.total,1)))),4,ember);
+textAt('A / D 或拖地面躲开红区',244,311,13,ice);c=ctx;
+$('orders').textContent=a.guide;$('shields').textContent='护盾 '+'◆'.repeat(a.hp)+'◇'.repeat(3-a.hp)+'　'+a.n+' / '+a.total;
+$('result4').textContent=u<a.until?a.note:(auto?'自动演示中 · 随时接管':Q.info);
+if(a.ended){if(u>=a.finish)winLab(false);return}
+if(auto&&u>=a.autoAt){if(Q.id===8&&a.scan!==2)return;resolveMove(...a.next)}}
+function winLab(ai=false){if(!run.rewarded){run.rewarded=true;strike(ai?-1:0)}}
+const gearNames=['疾行靴','AI 之剑','寻宝徽章'],prices=[[0,20,40],[36,60],[18,36]];
+function guild(){show('冒险者协会 · '+S.coins+' 金币','<p>欢迎归队，远征者。完成第一项主线即可接受精英委托。每份委托首通奖励 32 金币。</p><div class="line">'+['双灯逻辑电路','手写查找伪代码','八数码速解'].map((s,i)=>btn((S.guild.includes(i)?'✓ ':'')+s,'contract('+i+')','accent')).join('')+'</div><h3>装备铺 · 购买后自动穿戴</h3>'+gearNames.map((name,j)=>{let l=S.gear[j],cost=prices[j][l];return '<div class="row"><b>'+name+'　Lv.'+l+'</b>'+(cost===undefined?'已满级':cost===0?'首通领取':btn('升级 · '+cost+' 金币','buy('+j+')'))+'</div><p class="note">'+['每级提升移动速度。','一级可离线解答主线，二级可在魔王战每轮代答三题。','每级让新完成的主线多得 2 金币。'][j]+'</p>'}).join('')+'<p id="msg"></p>')}
+function buy(j){let cost=prices[j][S.gear[j]];if(!cost||S.coins<cost){$('msg').textContent='金币不足，完成任务或寻找宝箱吧。';return}S.coins-=cost;S.gear[j]++;save();tone();guild()}
+let gates,slide,count;
+function contract(j){if(!S.done.length){$('msg').textContent='先拿下一项主线，证明你的实力。';return}
+if(j===0){gates=['OR','OR','OR'];circuit()}
+if(j===1)cabinet('协会委托 · 失落的查找卷轴','<div class="tag">Chap04 · P62–66　顺序查找</div><p>请写一段伪代码，从下标 0 开始查找第一个等于 x 的元素。找不到返回 −1。协会将用空数组、重复值和缺失值验收。</p><p class="note">采用本卷轴的固定语法，补全问号。n 是长度，i 是下标。可用数字、i、n、x、A[i]、+、&lt;、=。每行一条。</p><textarea id="code" spellcheck="false">i ← ?\nwhile i &lt; ?\n  if A[i] = ? then return ?\n  i ← i + ?\nreturn ?</textarea><div id="msg"></div><div class="actions">'+btn('运行验收','verifyCode()','primary')+btn('提示',"$('msg').textContent='先检查 i 小于长度，再比较当前值。命中返回下标，否则前进一步。'".replaceAll("'","&quot;"))+'</div>');
+if(j===2){slide='123746058';count=0;rapid()}}
+function rapid(){cabinet('协会委托 · 幻境速解','<div class="tag">Chap10 · P61–74　搜索树</div><p>在 4 步内排成 123 / 456 / 78□。试着让数字逐步靠近目标位置。</p><div class="board"><div class="tiles puzzle">'+[...slide].map((s,j)=>btn(s==='0'?'　':s,'moveFast('+j+')')).join('')+'</div>已移动 '+count+' 步　·　距离估计 '+[...slide].reduce((a,v,j)=>v==='0'?a:a+Math.abs(j%3-(v-1)%3)+Math.abs(Math.floor(j/3)-Math.floor((v-1)/3)),0)+'</div>'+btn('重试','contract(2)')+(count>=4?'　步数已用完。':''))}
+function moveFast(j){if(!slideMoves(slide).includes(j)||count>=4)return;slide=shiftTile(slide,j);count++;if(slide==='123456780')award(2);else rapid()}
+function circuit(){let logic=(a,b,op)=>op==='AND'?a&b:op==='OR'?a|b:a^b;
+let rows=[0,1,2,3,4,5,6,7].map(n=>{let a=n>>2,b=n>>1&1,d=n&1,v=logic(logic(a,b,gates[0]),d,gates[1]),w=logic(a,b,gates[2]);return [a,b,d,v,w,(a^b^d)==v&&(a&b)==w]});
+cabinet('协会委托 · 双灯逻辑电路','<div class="tag">Chap01 · P7–13　布尔运算</div><p>警报灯在 A、B、C 中有奇数个 1 时亮。安全灯仅在 A 和 B 都为 1 时亮。切换三个门，让八组输入全部通过。</p><div class="board">'+['A 和 B → 中间信号','中间信号和 C → 警报','A 和 B → 安全'].map((s,i)=>'<div class="row">'+s+btn(gates[i],'cycle('+i+')')+'</div>').join('')+'<pre> A B C   警报  安全\n'+rows.map(([a,b,d,v,w,ok])=>' '+a+' '+b+' '+d+'    '+v+'     '+w+'   '+(ok?'✓':'×')).join('\n')+'</pre></div>'+btn('交付电路',rows.every(r=>r[5])?'award(0)':'circuit();toastFail()','primary')+'<div id="msg"></div>')}
+function cycle(j){gates[j]=({OR:'AND',AND:'XOR',XOR:'OR'})[gates[j]];circuit()}
+function toastFail(){$('msg').textContent='还有输入未通过。异或能记录 1 的个数是奇数还是偶数。'}
+function verifyCode(){
+let a=$('code').value.replaceAll('←','=').replaceAll('<-','=').replaceAll('==','=').replace(/\s/g,'').toLowerCase(),m=a.match(/^i=(-?\d+)whilei<(n|\d+)ifa\[i\]=(x|i|n)thenreturn(i|x|n|-?\d+)i=i\+(\d+)return(-?\d+)$/);
+if(!m){$('msg').textContent='请按模板填写所有问号，保留变量名和五行结构。';return}
+for(let [A,x] of [[[],2],[[4,4],4],[[8,3,5],5],[[2,7,7],7],[[2,3],9]]){let n=A.length,i=+m[1],stop=m[2]==='n'?n:+m[2],res=+m[6],value=v=>({i,x,n})[v]??Number(v);
+while(i<stop){if(i<0||i>=n||+m[5]===0){res='越界或循环无法前进';break}if(A[i]===value(m[3])){res=value(m[4]);break}i+=+m[5]}
+if(res!==A.indexOf(x)){$('msg').textContent='样例 ['+A+'] 查 '+x+'，期望 '+A.indexOf(x)+'，得到 '+res;return}}
+if(m[2]!=='n'){$('msg').textContent='上界需要随数组长度变化。';return}award(1)}
+function award(j){let fresh=!S.guild.includes(j);if(fresh){S.guild.push(j);S.coins+=32}save();tone(1050);show('讨伐报告 · 委托达成','<p>'+['两次异或得到三个输入的奇偶性。与门只在两输入都为 1 时亮。','五组样例通过。先判断边界再访问元素，顺序扫描能找到首个匹配位置。','每移动一格只改变一个数字的位置。各数字横纵距离之和能帮助估计还要走多少步。'][j]+'</p><h3>金币 +'+(fresh?32:0)+'</h3>'+btn('返回协会','guild()'))}
+let fight=null;
+function boss(){if(S.done.length<27)return show('终焉魔王 · 封印中','<p>还差 '+(27-S.done.length)+' 项主线。每项主线对应一道期末试题。集齐 27 枚印记后，训练剑即可挑战。</p>'+btn('查看地图','atlas()'));
+if(fight)return battle();
+cabinet('终焉魔王 · 期末试炼','<p>27 道题，每题首次答对造成 10 点伤害，答错的题回到队尾。错题会持续出现，直到你击破全部护甲。二级 AI 之剑可代答三次，单独记录。</p>'+btn('拔剑迎战','fight={queue:shuffle(quests),miss:[],used:0};battle()','accent'))}
+function battle(){let f=fight,q=f.queue[0];if(!q){let gain=S.win?0:60;S.win=true;S.coins+=gain;save();let mistakes=[...new Set(f.miss)];fight=null;return show('讨伐报告 · 魔王已击败','<h3>首轮独立答对 '+(27-new Set(f.firstMiss).size-f.firstAI)+' / 27　·　金币 +'+gain+'</h3><p>累计错答 '+f.miss.length+' 次，代答 '+f.used+' 次。</p>'+mistakes.map(id=>'<p><b>'+quests[id].name+'</b>　'+quests[id].hint+'</p>').join('')+btn('返回原野','closePop()'))}
+if(!f.firstMiss){f.firstMiss=[];f.firstAI=0;f.attempts=0}
+briefing(q.id,true)}
+function strike(j){let f=fight,q=f.queue.shift();if(j<0){f.used++;if(f.attempts<27)f.firstAI++}if(j>0){f.miss.push(q.id);if(f.attempts<27)f.firstMiss.push(q.id);f.queue.push(q)}f.attempts++;tone(j>0?155:830);pop.classList.remove('hit');void pop.offsetWidth;pop.classList.add('hit');cabinet(j>0?'护甲未破 · 稍后重试':'命中！魔王 −10 HP','<div class="bar"><div style="width:'+f.queue.length/27*100+'%"></div></div><p>'+q.name+'<br><b>'+q.hint+'</b></p><p>'+q.info+'</p><small>'+source(q)+'</small><div class="actions">'+btn(f.queue.length?'继续出击':'领取报告','battle()','primary')+'</div>')}
+

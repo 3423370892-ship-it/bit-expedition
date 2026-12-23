@@ -1,0 +1,31 @@
+const {chromium}=require('playwright');(async()=>{let b=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});try{let p=await b.newPage({viewport:{width:1280,height:760}});p.setDefaultTimeout(4200);p.on('pageerror',e=>console.log(e.message));await p.goto(require("url").pathToFileURL(process.cwd()+"/inside.html").href);let snap=async f=>{await p.waitForTimeout(470);await p.screenshot({path:f+'.png'})};await snap('v5');console.log(await p.evaluate(()=>{
+let results=[];for(let id of order5){enter5(id);let press=(...labels)=>labels.forEach(l=>{let b=[...st.querySelectorAll('.apparatus button:not(:disabled)')].find(b=>b.innerText.includes(l));if(!b)throw Error('missing '+l+' at '+id);b.click()});let inp=(key,val)=>$(key).value=val;
+try{switch(id){
+case 0:press('记录','A','记录','B','记录','A','记录');break;
+case 1:press('取反','加 1','补码');break;
+case 2:for(let j of [1,2,4,6,7,0])st.querySelectorAll('.pin5')[j].click();break;
+case 3:press('载入','寄存器','ALU','屏幕');break;
+case 4:press('LOAD','ADD','STORE','HALT','运行');break;
+case 5:for(let j=0;j<4;j++)press('取指','译码','执行');break;
+case 6:press('提交','内核','home','提交','内核');break;
+case 7:for(let j=0;j<2;j++)press('执行','执行','中断','恢复');press('执行');break;
+case 8:press('比较','比较','比较','改查','比较','比较','比较','比较');break;
+case 9:press('调用','调用','调用','返回','返回','返回','返回');break;
+case 10:for(let j=0;j<6;j++)press('比较');press('换升序','比较','比较','比较');break;
+case 11:press('按值','按引用');break;
+case 12:press('词法','语法');inp('edit5','x = 4 + 3');press('词法','语法','生成');break;
+case 13:press('42');inp('addr',1012);press('读内存');break;
+case 14:press('X.next ← B','A.next ← X');break;
+case 15:press('画圆','画方','画三角','撤销','撤销');break;
+case 16:press('加入','加入','加入','打印','加入','打印','打印','打印');break;
+case 17:press('左','右','左','父');break;
+case 18:press('乙','甲','乙','甲','乙','甲');break;
+case 19:press('顺序','顺序','F');break;
+case 20:inp('bucket',3);press('插入','插入','查找','核对 83','核对 123');break;
+case 21:press('隐藏','同时','同时','不足');break;
+case 22:press('计算');change5('limit',60);press('验证');break;
+case 23:press('7','4','5','8');break;
+case 24:press('右移','右移','停机');break;
+case 25:press('预测停','预测不');break;
+case 26:change5('limit',10);press('记录');change5('limit',20);press('记录');break;
+}if(!passed5)results.push('fail '+id+notice5)}catch(e){results.push(e.message)}}return [results,S.done.length]}));await p.evaluate(()=>enter5(5));await snap('cpu5');for(let width of [390,320,1024]){await p.setViewportSize({width,height:820});console.log(width,await p.evaluate(()=>order5.filter(i=>{enter5(i);return st.scrollWidth>st.clientWidth+1||st.querySelector('.apparatus').scrollWidth>st.querySelector('.apparatus').clientWidth+1})));if(width===390){await p.evaluate(()=>enter5(0));await snap('phone5')}}await p.reload();await p.waitForSelector('.apparatus');console.log('saved',await p.evaluate(()=>S.done.length));await p.evaluate(()=>{enter5(3);$('x').value=16;$('y').value=29;let press=s=>[...document.querySelectorAll('.apparatus button')].find(b=>b.innerText.includes(s)).click();press('载入');press('寄存器');press('ALU');press('屏幕');enter5(5);for(let j=0;j<4;j++)['取指','译码','执行'].forEach(press);if(lab5.out!==45)throw Error('CPU');enter5(6);if(!$('station').innerText.includes('result.txt 45'))throw Error('OS');roam5()});await p.evaluate(()=>go(points[3]));await p.waitForSelector('#face');await p.getByText('课件实验',{exact:true}).click();console.log('returned',await p.locator('#station h1').innerText())}finally{await b.close()}})()

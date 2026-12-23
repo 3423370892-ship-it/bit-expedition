@@ -1,0 +1,25 @@
+let last=0;function frame(ms){
+requestAnimationFrame(frame);let dt=Math.min(.045,(ms-last)/1000);last=ms;t=ms/1000;if(pop.open)return;
+let v=dt*(100+S.gear[0]*36),dx=+keys.has('d')-keys.has('a'),dy=+keys.has('s')-keys.has('w');walking=!!(dx||dy||dest);if(dest){let a=dest.path.at(-1);if(!a){let p=dest.p;dest=null;if(p&&distance(p)<36)activate(p)}else{dx=a[0]-player.x;dy=a[1]-player.y;if(Math.hypot(dx,dy)<=v){player.x=a[0];player.y=a[1];dest.path.pop();dx=dy=0}}}
+if(dx)face=Math.sign(dx);let l=Math.hypot(dx,dy)||1;dx*=v/l;dy*=v/l;
+if(walk(player.x+dx,player.y))player.x+=dx;if(walk(player.x,player.y+dy))player.y+=dy;
+let w=game.width,h=game.height;camX=Math.round(player.x-w/2);camY=Math.round(player.y-h*.55);c=ctx;c.fillStyle=outer(S.r);c.fillRect(0,0,w,h);c.save();c.translate(-camX,-camY);c.drawImage(bg,0,0);
+for(let j=0;j<48;j++){let x=(j*137+t*9)%w+camX,y=j*73%h+camY;if(!land(x,y))rect(x,y,9,1,'#bffbff99');else{rect(x,y+Math.sin(t+j)*5,2,2,'#fffcb3aa')}}
+if(S.r===2||S.r===3||S.r===4||S.r===7)for(let n=0;n<70;n++){let px=(n*73+t*8)%w+camX,py=(n*159+t*24)%h+camY;rect(px+Math.sin(t+n)*6,py,3,2,S.r===2?'#ffffffcc':S.r===3?'#ee6433':S.r===4?'#ffcff2':'#b3ffff')}
+for(let k=0;k<4;k++)oval(312+Math.sin(t+k)*4,185-((k*9+t*9)%36),3+k,3+k,'#fffdec88');
+if(dest)dest.path.forEach(([x,y],j)=>{if(j%2===0)oval(x,y,2,2,'#fff3ac')});
+let goal=points.find(p=>p.q&&p.q===next());if(goal){let angle=Math.round(Math.atan2(goal.y-player.y,goal.x-player.x)*4/Math.PI);let d=distance(goal);$('brief').innerHTML='主线 ◆ '+goal.q.name+'<small>'+['→','↘','↓','↙','←','↖','↑','↗'][(angle+8)%8]+' '+Math.round(d/5)+' 格　·　'+(d<40?'按 E 互动':dest?.p===goal?'寻路中':'点击追踪')+'　'+(list().length-list().filter(q=>!S.done.includes(q.id)).length)+'/'+list().length+'</small>'}
+let m=$('mini').getContext('2d');m.drawImage(bg,0,0,164,104);m.fillStyle='#10183735';m.fillRect(0,0,164,104);
+points.forEach((p,j)=>{let {x,y,kind,q}=p,b=Math.round(Math.sin(t*3+j)*2),done=q&&S.done.includes(q.id),active=q&&q===next(),s=$('labels').children[j],lx=(x-camX)/w*100,ly=(y-camY-(kind==='guild'?80:kind==='quest'?47:37))/h*100;
+s.style.cssText='left:'+lx+'%;top:'+Math.max(5,ly)+'%;display:'+(lx<3||lx>97||ly<0||ly>95?'none':'block');s.textContent=(active?'◆ ':done?'✓ ':'')+p.label;s.className=active?'target':'';
+m.fillStyle=ink;m.fillRect(x/5-3,y/5-3,7,7);m.fillStyle=active?'#fff122':done?'#87ff7d':kind==='boss'?'#ff5151':'white';m.fillRect(x/5-2,y/5-2,5,5);
+if(kind==='guild')return;oval(x,y,15,4,'#15263950');
+if(q){let k=done?'#63dd95':active?'#ffda41':'#a6e2fa';oval(x,y-3,14,5,ink);oval(x,y-5,12,4,k);rect(x-8,y-23,16,18,ink);rect(x-6,y-21,12,14,'#576686');rect(x-3,y-18,6,7,k);if(active){for(let z=0;z<8;z++)rect(x+Math.sin(z*23+t)*15,y-(z*7+t*16)%40,2,2,k);stamp(star,x-10,y-43+b,2)}else{rect(x-2,y-35+b,5,7,k);rect(x-2,y-26+b,5,2,k)}}
+if(kind==='boss')stamp(demon,x-15,y-30+b,2);
+if(kind==='gate'){oval(x,y-18,14,18,ink);oval(x,y-18,12,16,'#bc90ff');oval(x,y-18,9,13,'#6035a7');oval(x,y-18,5+b,10,'#8defff')}
+if(kind==='loot'){stamp(boxPic,x-13,y-20,2);if(S.loot.includes(S.r))rect(x-11,y-16,22,8,ink)}
+});
+let x=Math.round(player.x),y=Math.round(player.y),b=walking?Math.round(Math.sin(t*19)*2):Math.round(Math.sin(t*3));oval(x,y,14,4,'#11213a55');rect(x-9,y-5,7,5+Math.min(0,b),ink);rect(x+2,y-5,7,5-Math.max(0,b),ink);stamp(hero,x-15,y-34+b,2,face<0);
+if(S.gear[1]){rect(x+13,y-24+b,4,21,'#45c5fa');rect(x+14,y-24+b,2,16,'white');rect(x+10,y-10+b,10,3,'#ffde44')}
+m.fillStyle='#182544';m.fillRect(x/5-4,y/5-4,9,9);m.fillStyle='#67f5ff';m.fillRect(x/5-3,y/5-3,7,7);c.restore()}
+

@@ -1,0 +1,73 @@
+const me6={x:223,y:275},keys=new Set();let route6=[],arrive6=null,view6={},flash6=null,trail6=[],loot6=[],focused6=null,combo6=0,beep6=0,old6=0,planned6=null;
+const near6=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp6=(x,a,b)=>Math.max(a,Math.min(b,x));
+function spot6(x,y){let best=Infinity,ret;
+function trySpot(u,v){let d=(u-x)**2+(v-y)**2;if(d<best){ret={x:u,y:v};best=d}}
+for(let X of xs6)trySpot(X,clamp6(y,133,420));for(let Y of row6)trySpot(clamp6(x,45,764),Y);return ret}
+function path6(a,b){
+let options=[],ys=row6,vs=xs6;
+function add(...ps){let p=[a,...ps,b].filter((v,j,l)=>!j||near6(v,l[j-1])>.01),d=0;for(let i=1;i<p.length;i++){let m=p[i-1],n=p[i];if(!((m.x===n.x&&vs.includes(n.x))||(m.y===n.y&&ys.includes(n.y))))return;d+=near6(m,n)}options.push({p,d})}
+add();for(let x of vs)add({x,y:a.y},{x,y:b.y});for(let y of ys)add({y,x:a.x},{y,x:b.x});
+for(let y of ys)for(let x of vs){add({x,y:a.y},{x,y},{x:b.x,y});add({x:a.x,y},{x,y},{x,y:b.y})}
+return options.sort((a,b)=>a.d-b.d)[0]?.p||[a]}
+function along6(path,ratio){let full=path.slice(1).reduce((d,v,i)=>d+near6(path[i],v),0)*ratio;for(let j=1;j<path.length;j++){let a=path[j-1],b=path[j],d=near6(a,b);if(full<=d)return {x:a.x+(b.x-a.x)*full/d,y:a.y+(b.y-a.y)*full/d};full-=d}return path.at(-1)}
+function travel6(i,id=null){if(pop.open)pop.close();keys.clear();flash6=null;let p=nodes6[i];route6=path6({...me6},p).slice(1);arrive6=i;planned6=id;if(!route6.length)land6()}
+function land6(){let i=arrive6,j=planned6;arrive6=planned6=null;if(i!==null&&near6(me6,nodes6[i])<6){store6();if(j!==null)enter5(j);else dock6(i)}}
+function follow6(){let n=target6();if(n!==null)travel6(n);else mapBook6()}
+function closest6(){return nodes6.find(n=>near6(me6,n)<=23)}
+function interact6(){let n=closest6();if(n)dock6(n.i);else follow6()}
+function boardKey6(e){let k=keyOf(e);if(pop.open)return;
+if(!st.hidden){if(k==='escape')back6();return}
+if('wasd'.split('').includes(k)){keys.add(k);arrive6=planned6=null;route6=[];flash6=null;e.preventDefault()}
+if(!e.repeat&&k==='e')interact6();if(!e.repeat&&k==='m')mapBook6();if(k==='escape'){route6=[];arrive6=null;flash6=null}}
+function manual6(speed){
+let k=[...keys].at(-1),dx=k==='a'?-1:k==='d'?1:0,dy=k==='s'?1:k==='w'?-1:0;
+if(!k)return;
+let list=dx?row6:xs6,prop=dx?'y':'x',v=me6[prop],target=list.reduce((a,b)=>Math.abs(v-a)<Math.abs(v-b)?a:b);
+if(Math.abs(target-v)>12){let cur=dx?me6.y:me6.x,sign=dx?1:1;let dirs=[...keys];if(dx&&dirs.includes('w')||!dx&&dirs.includes('a'))sign=-1;else if(!(dx&&dirs.includes('s')||!dx&&dirs.includes('d')))sign=Math.sign(target-v);me6[prop]=clamp6(cur+sign*speed,list[0],list.at(-1));return}
+me6[prop]=target;if(dx){face6=dx;me6.x=clamp6(me6.x+dx*speed,45,764)}else me6.y=clamp6(me6.y+dy*speed,133,420)}
+function update6(dt){
+let speed=dt*(156+S.gear[0]*26);if(keys.size)manual6(speed);
+while(route6.length&&speed>0){let end=route6[0],d=near6(me6,end),v=Math.min(speed,d);if(end.x!==me6.x)face6=Math.sign(end.x-me6.x);
+if(v===d){me6.x=end.x;me6.y=end.y;route6.shift();if(!route6.length&&arrive6!==null)land6()}
+else{me6.x+=(end.x-me6.x)*v/d;me6.y+=(end.y-me6.y)*v/d}speed-=v}
+for(let z of loot6)if(!z.got&&near6(z,me6)<14){z.got=true;S.coins++;combo6++;tone(640+100*combo6);save();say6('拾取信号碎片　+'+combo6+' 金币',770)}
+}
+function resize6(){let w=board6.clientWidth,h=board6.clientHeight,ratio=Math.min(devicePixelRatio,2);board6.width=Math.round(w*ratio);board6.height=Math.round(h*ratio);view6={w,h,ratio,scale:Math.max(Math.min(w/774,h/455),Math.min(w/435,h/342,1.04),.91)}}
+function pointer6(e){let b=board6.getBoundingClientRect(),{scale,x,y}=view6,u=(e.clientX-b.left-x)/scale,v=(e.clientY-b.top-y)/scale;
+let a=nodes6.find(p=>Math.abs(u-p.x)<71&&v>p.y-115&&v<p.y+13);if(a)return travel6(a.i);
+arrive6=planned6=null;flash6=null;route6=path6({...me6},spot6(u,v)).slice(1)}
+function routeInk6(path,color,weight=2){trace6(path.map(p=>[p.x,p.y]),color,weight)}
+function tag6(){let node=nodes6.map(n=>'<button class="marker6" onclick="travel6('+n.i+')" id="tag6_'+n.i+'"></button>').join('');$('tags6').innerHTML=node}
+function draw6(ms){
+requestAnimationFrame(draw6);let dt=Math.min(.045,(ms-old6)/1000);old6=ms;t6=ms/1000;t=t6;
+if(!st.hidden||pop.open){if(pop.open&&$('fieldV4'))renderFight(dt);return}
+update6(dt);
+let {w,h,ratio,scale}=view6;if(!w||!h)return;let jump=flash6?Math.min(1,(ms-flash6.time)/flash6.len):0;
+let packet=flash6?along6(flash6.path,jump):null,cam=packet||me6;
+let ox=w>=810*scale?(w-810*scale)/2:clamp6(w/2-cam.x*scale,w-810*scale,0),oy=h>=458*scale?(h-458*scale)/2:clamp6(h*.6-cam.y*scale,h-458*scale,0);
+view6.x=ox;view6.y=oy;c=screen6;c.setTransform(ratio,0,0,ratio,0,0);c.imageSmoothingEnabled=false;r(0,0,w,h,'#092d31');
+for(let i=0;i<h;i+=12)r(0,i,w,1,'#174345');
+c.save();c.translate(ox,oy);c.scale(scale,scale);c.drawImage(base6,0,0);
+for(let s of [629,693]){c.save();c.translate(s,69);c.rotate(t6*(S.done.some(i=>[22,21,23].includes(i))?6:2));for(let j=0;j<8;j++){c.rotate(Math.PI/4);c.beginPath();c.moveTo(0,-4);c.quadraticCurveTo(1,-16,10,-18);c.lineTo(15,-12);c.lineTo(3,1);c.fillStyle='#66849b';c.fill();r(9,-15,4,2,cyan)}dot(0,0,7,ink);dot(0,0,4,'#92b4bd');c.restore()}
+let p=target6();
+for(let n of nodes6){let u=n.x,v=n.y-62,done=n.ids.every(i=>S.done.includes(i)),power=S.done.some(i=>n.ids.includes(i)),active=n.i===p;
+let el=$('tag6_'+n.i),posX=ox+u*scale,posY=oy+(v-41)*scale;
+el.style.left=posX+'px';el.style.top=Math.max(25,posY)+'px';el.hidden=posX<-30||posX>w+30||posY< -60||posY>h;
+let style='marker6'+(active?' target6':done?' done6':'');if(el.className!==style)el.className=style;
+let name=(active?'◆ ':done?'✓ ':'')+n.name+'<small>'+n.code+'</small>';if(el.dataset.key!==name){el.dataset.key=name;el.innerHTML=name}
+if(active||power){let k=active?amber:lime;diode(u+71,v+25,k);dot(u,n.y,4,k);if(active){let b=Math.round(Math.sin(t6*5)*2);for(let j=0;j<5;j++)r(u-6+j,n.y-17+j+b,13-j*2,1,k);c.strokeStyle=k;c.lineWidth=1.5;c.beginPath();c.arc(u,n.y,11+Math.sin(t6*4)*2,0,7);c.stroke()}}
+}
+print6(B6.file==null?'$ _':'$ '+B6.file+' saved',655,211,10,lime);
+if(B6.result!=null)print6('= '+B6.result,401,227,9,amber);
+if(B6.pair)for(let j=0;j<2;j++)print6(String(B6.pair[j]),401,55+j*34,10,amber);
+if(B6.file!=null)print6(String(B6.file),699,361,8,ice);
+for(let i=0;i<10;i++){let z=(t6*34+i*89)%720;r(45+z,row6[i%3]-1,5,2,'#a4efca')}
+if(trail6.length)routeInk6(trail6,'#52efbd',2);
+if(route6.length){c.setLineDash([4,5]);c.lineDashOffset=-ms/42;routeInk6([me6,...route6],amber,3);c.setLineDash([])}
+for(let z of loot6)if(!z.got){let y=z.y+Math.sin(t6*4+z.x)*2;dot(z.x,y,6,ink);dot(z.x,y,4,amber);r(z.x-1,y-2,2,5,'#fff7af')}
+let px=Math.round(me6.x),py=Math.round(me6.y),b=Math.round(Math.sin(t6*(keys.size||route6.length?19:3))*(route6.length||keys.size?2:1));
+c.fillStyle='#06192899';c.beginPath();c.ellipse(px,py,15,5,0,0,7);c.fill();r(px-9,py-6,7,6+Math.min(b,0),ink);r(px+2,py-6,7,6-Math.max(b,0),ink);stamp(hero,px-15,py-34+b,2,face6<0);
+if(S.gear[1]){r(px+14,py-25+b,3,20,cyan);r(px+10,py-11+b,11,3,amber)}
+if(packet){for(let j=0;j<6;j++){let z=along6(flash6.path,Math.max(0,jump-j*.022));dot(z.x,z.y,7-j,'#bcfff1')};dot(packet.x,packet.y,5,amber);let txt=flash6.label,d=Math.max(46,txt.length*8+14),X=clamp6(packet.x,60,748);tile(X-d/2,packet.y-46,d,19,'#142838',amber);print6(txt,X,packet.y-36,10,amber);if(jump===1){say6(flash6.end);flash6=null}}
+c.restore();if(w<610&&h>550){let mw=Math.min(170,w*.41),mh=mw*.565,tx=w-mw-12,ty=h-mh-15;c.drawImage(base6,tx,ty,mw,mh);c.strokeStyle='#77ccb9';c.strokeRect(tx,ty,mw,mh);for(let n of nodes6){dot(tx+n.x*mw/810,ty+n.y*mh/458,n.i===p?4:2,n.i===p?amber:'#f7eab6')}dot(tx+me6.x*mw/810,ty+me6.y*mh/458,4,cyan);textAt('主板定位',tx+mw/2,ty-10,12,ice);textAt('沿线路移动 · 点击芯片互动',w/2,Math.max(16,oy/2),14,ice)}let label=arrive6!==null?'寻路中…':closest6()?'E · '+closest6().code:'追踪目标';if($('engage6').textContent!==label)$('engage6').textContent=label}
+
