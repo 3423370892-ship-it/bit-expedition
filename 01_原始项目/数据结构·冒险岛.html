@@ -44,7 +44,7 @@ for(let x=0;x<360;x+=3){let h=6+rand(5);r(x,98,3,h+2,'#533f39');r(x,98,3,h,'#419
 for(let x of [4,10,17,52,59,294,312,340,352]){r(x,93,1,4,'#267458');r(x-1,92,3,3,x%2?'white':'#ff8171');r(x,93,1,1,gold)}
 });ctx.drawImage(c,0,0)}
 
-// [名称, 场景名, 英文, 课件, 概念, 优势, 局限, 动手挑战, 规则, 正确序列, 成功语, 场景题, 选项, 正确项, 解释, 课件页]
+// [名称, 场景名, 英文, 课程资料, 概念, 优势, 局限, 动手挑战, 规则, 正确序列, 成功语, 场景题, 选项, 正确项, 解释, 课程资料页]
 const data=[
 ['数组','数组草原','Array','7 · 10–13、26–28','同类型元素连续存放。本关从 0 开始编号，下标表示离开头有几格。','知道下标就能直接定位。','固定长度数组扩容不便，用它存有序列表时，中间插入常要搬动后面的元素。','点击下标为 3 的宝箱','看宝箱上方的编号，箱子正面的数字是存放的值。',[3],'下标 3 是第 4 格，读到的值是 42。','哪种任务最适合用固定长度数组？',['按座位号查固定座位的票价','在名单中间频繁插入新名字'],0,'座位号可以直接当下标。名单中间插入时，连续存放的后续元素通常要向后移动。','10–13、26–28'],
 ['链表','链表溪谷','Linked List','7 · 29–37','每个节点存放数据和通向下一个节点的指针，节点可以分散存放。','知道前驱节点时，在它后面插入只需改接指针。','指针占空间，找第几个节点通常要从头沿链接走。','从头节点出发，沿箭头走到 C','依次点击经过的每个节点。注意箭头会拐弯。',[0,1,2],'A → B → C，节点在画面上的左右位置不决定访问顺序。','已找到 B，要在 B 和 C 之间插入 X，怎么做？',['把 C 和后面所有节点搬开','让 X 指向 C，再让 B 指向 X'],1,'保留通往 C 的链接，再改接 B。无需搬动其他节点，但找到 B 可能要走很多步。','29–37'],
@@ -275,7 +275,7 @@ function renderHole(msg,bad){
 }
 
 function pop(title,html){$('heading').textContent=title;$('content').innerHTML=html;$('modal').showModal();$('modal').scrollTop=0}
-function book(end=false){pop(end?'冒险完成 · 8 / 8':'知识图鉴', (end?'<p>你获得了 '+ (done.length*10+holes.length*5) +' 枚金币！展开任意条目，复习它适合解决什么问题、又有哪些局限。</p>':'')+data.map((d,j)=>'<details '+(j===i?'open':'')+'><summary>'+d[0]+' · '+d[2]+(holes.includes(j)?' 🔒':'')+'</summary><p>'+d[4]+'</p><p><b>优势　</b>'+d[5]+'</p><p><strong>局限　</strong>'+d[6]+'</p><p class="muted">🧩 局限机制：'+MECH[j].name+'</p><p class="muted">课件 Chap0'+d[15].replace(' · ','，PDF 第 ')+' 页</p><button class="btn" onclick="modal.close();start('+j+')">练习本关</button><br></details>').join('')+'<p class="muted">哈希关把课件中的 40 个桶简化为 5 个，计算规则相同。</p>'+(end?'<button class="btn action" onclick="again()">清空进度，重新冒险</button>':''))}
+function book(end=false){pop(end?'冒险完成 · 8 / 8':'知识图鉴', (end?'<p>你获得了 '+ (done.length*10+holes.length*5) +' 枚金币！展开任意条目，复习它适合解决什么问题、又有哪些局限。</p>':'')+data.map((d,j)=>'<details '+(j===i?'open':'')+'><summary>'+d[0]+' · '+d[2]+(holes.includes(j)?' 🔒':'')+'</summary><p>'+d[4]+'</p><p><b>优势　</b>'+d[5]+'</p><p><strong>局限　</strong>'+d[6]+'</p><p class="muted">🧩 局限机制：'+MECH[j].name+'</p><p class="muted">课程资料 '+d[15].replace(' · ',' · 第 ')+' 页</p><button class="btn" onclick="modal.close();start('+j+')">练习本关</button><br></details>').join('')+'<p class="muted">哈希关把课程资料中的 40 个桶简化为 5 个，计算规则相同。</p>'+(end?'<button class="btn action" onclick="again()">清空进度，重新冒险</button>':''))}
 function again(){done=[];holes=[];try{localStorage.removeItem('dsIsland2');localStorage.removeItem('dsIsland2holes')}catch{};$('modal').close();start(0)}
 function help(){pop('玩法说明','<p>先读猫头鹰的任务，再点击场景里的彩色方块。按提示完成操作后，选择适合这种结构的使用场景。</p><p><b>局限机制</b>：场景下面带 🧩 的那一条按钮可以动手试——数组满了插不进去、栈底要先把上面弹光、哈希冲突让桶里排长队……每种结构"做不到 / 做起来很贵"的事都在这里演示。</p><p><b>局限洞</b>：每关通关后，任务下方的虚线卡片会亮起来，答对一个小问题就把这种结构的局限记进图鉴，额外拿 5 枚金币。</p><p>每关首次通关获得 10 枚金币。答错可以再试，不扣分。点击下方路线可以自由选关，也可以随时打开知识图鉴。</p><p>进度保存在当前浏览器中。切换浏览器或移动文件后可能需要重新开始。</p>')}
 soundToggle(true);start(i)
